@@ -12,7 +12,7 @@ import { seo } from "../site";
 const FAQ: QA[] = [
   ["What is the best way to reach Algova?", "Send us a message using the contact form on this page. Choose the topic that fits your question so it reaches the right team."],
   ["Will Algova ever ask for my password or OTP?", "Never. Algova will never ask for your broker password, OTP, PIN or bank details. Report any such request to us through the contact form."],
-  ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number and approximate investment budget, and we'll reach out when your spot opens."],
+  ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget, and we'll reach out when your spot opens."],
 ];
 
 export const meta = () => [...seo("/contact"), faqLd(FAQ)];

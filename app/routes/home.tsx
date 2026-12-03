@@ -15,7 +15,7 @@ const HOME_FAQ: QA[] = [
   ["Do I need stock market knowledge to use Algova?", "No. Strategy research, selection and execution are handled by Algova. You choose how much to invest in your own broker account, and you can follow every trade in the app."],
   ["Where is my money kept?", "Your funds stay in your own broker account. Algova connects to your broker to place trades on your behalf; it does not hold your money."],
   ["Are returns guaranteed?", "No. All stock market investments carry risk and no trading system can guarantee profits. Algova uses disciplined risk management to manage, not eliminate, that risk."],
-  ["How do I get early access?", "Join the waitlist with your name, mobile number and approximate investment budget. We'll contact you as soon as your spot opens."],
+  ["How do I get early access?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget. We'll contact you as soon as your spot opens."],
 ];
 
 export const meta = () => [...seo("/"), faqLd(HOME_FAQ)];

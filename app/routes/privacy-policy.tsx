@@ -44,7 +44,7 @@ const clauses: Clause[] = [
       <>
         <h3>Information you provide to us</h3>
         <ul>
-          <li><strong>Waitlist:</strong> your full name, mobile number, approximate investment budget and, if you choose to tell us, the stock broker you use.</li>
+          <li><strong>Waitlist:</strong> your full name, mobile number, the stock broker you use and approximate investment budget.</li>
           <li><strong>Contact form:</strong> your name, mobile number, the topic you select and the contents of your message.</li>
           <li><strong>Account registration:</strong> identity and contact details required to create and operate your Algova account.</li>
           <li><strong>Communications:</strong> information you share when you correspond with us or participate in our programs.</li>

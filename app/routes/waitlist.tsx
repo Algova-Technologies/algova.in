@@ -19,7 +19,7 @@ const BUDGETS: { icon: LucideIcon; label: string; note: string; value: string }[
   { icon: Crown, label: "Above ₹10L", note: "Premium", value: "Above Rs 10,00,000" },
 ];
 
-// Optional; tells us which broker integrations to prioritise. Must match firestore.rules.
+// Tells us which broker integrations to prioritise. Must match firestore.rules.
 const BROKERS = ["Zerodha", "Upstox", "Angel One", "Groww", "ICICI Direct", "HDFC Securities", "Kotak Securities", "Dhan", "5paisa", "Other", "No demat account yet"];
 
 const PERKS: [LucideIcon, string, string][] = [
@@ -29,19 +29,17 @@ const PERKS: [LucideIcon, string, string][] = [
   [Headset, "Guided onboarding", "Our team helps you connect your broker and get set up."],
 ];
 
-type Key = "name" | "mobile" | "budget";
-const EMPTY: Record<Key, string> = { name: "", mobile: "", budget: "" };
+type Key = "name" | "mobile" | "broker" | "budget";
+const EMPTY: Record<Key, string> = { name: "", mobile: "", broker: "", budget: "" };
 const RULES: Record<Key, (v: string) => string | undefined> = {
   name: nameRule,
   mobile: mobileRule,
+  broker: (v) => (BROKERS.includes(v) ? undefined : "Please select your stock broker."),
   budget: (v) => (BUDGETS.some((b) => b.value === v) ? undefined : "Please choose your investment budget."),
 };
 
 export default function Waitlist() {
-  const { status, onSubmit } = useFormSubmit("waitlist", (data) => {
-    data.set("mobile", `+91${data.get("mobile")}`);
-    if (!data.get("broker")) data.delete("broker");
-  });
+  const { status, onSubmit } = useFormSubmit("waitlist", (data) => data.set("mobile", `+91${data.get("mobile")}`));
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
 
@@ -127,9 +125,9 @@ export default function Waitlist() {
                   </div>
                 </Field>
 
-                <Field label="Your Stock Broker" htmlFor="broker" optional>
-                  <select id="broker" name="broker" defaultValue="" className={inputClass}>
-                    <option value="">Select your broker</option>
+                <Field label="Your Stock Broker" htmlFor="broker" error={shown("broker")}>
+                  <select {...field("broker")} onChange={(e) => (set("broker", e.target.value), setTouched((t) => ({ ...t, broker: true })))} className={inputClass}>
+                    <option value="" disabled>Select your broker</option>
                     {BROKERS.map((b) => <option key={b}>{b}</option>)}
                   </select>
                 </Field>
@@ -185,7 +183,7 @@ export default function Waitlist() {
       <Section title="What Happens Next?" subtitle="From waitlist to your first trade">
         <Steps
           steps={[
-            { title: "Join the waitlist", text: "Share your name, mobile number and approximate investment budget." },
+            { title: "Join the waitlist", text: "Share your name, mobile number, stock broker and approximate investment budget." },
             { title: "We reach out", text: "Our team contacts you when your spot opens and answers any questions." },
             { title: "Set up & connect", text: "Install the app, sign up, and securely connect your broker account." },
           ]}
