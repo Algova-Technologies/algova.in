@@ -1,5 +1,6 @@
 import Faq, { faqLd, type QA } from "../components/Faq";
 import PageHero from "../components/PageHero";
+import { CtaGlow, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import SmartLink from "../components/SmartLink";
 import { seo } from "../site";
@@ -71,6 +72,7 @@ export default function Faqs() {
   return (
     <>
       <PageHero title="FAQ's" subtitle="Clear your doubts, let us help you with FAQ's." />
+      <CtaStrip text="Skip the questions, join the waitlist." sub="Early members get free joining coins." />
       <Section title="F.A.Q" subtitle="Frequently Asked Questions">
         <nav aria-label="FAQ topics" className="mb-12 flex flex-wrap justify-center gap-3">
           {GROUPS.map((g) => (
@@ -91,6 +93,9 @@ export default function Faqs() {
           <SmartLink to="/contact/" className="text-brand hover:underline">Contact page</SmartLink>.
         </p>
       </Section>
+
+      <CtaGlow title="All clear? Reserve your spot" />
+      <CtaTiles />
     </>
   );
 }

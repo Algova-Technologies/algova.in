@@ -1,3 +1,4 @@
+import { CtaStrip } from "./WaitlistCta";
 export type Clause = { title: string; body: React.ReactNode };
 
 type Props = {
@@ -55,6 +56,7 @@ export default function Legal({ title, updated, intro, summary, clauses }: Props
             </section>
           ))}
       </article>
+      <CtaStrip text="Questions answered? Join the waitlist." sub="Early access and free joining coins for early members." />
     </div>
   );
 }

@@ -19,6 +19,15 @@
 
 @keyframes float { 50% { transform: translateY(-8px); } }
 @keyframes bar { 50% { transform: scaleY(0.55); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes flow { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
 
 html {
   scroll-behavior: smooth;
@@ -55,11 +64,4 @@ html {
 }
 .dark .hero-bg::after {
   background: radial-gradient(50% 45% at 50% 0%, rgb(99 102 241 / 0.25), transparent 75%);
-}
-
-/* CTA banner: dark surface with a single brand glow. */
-.cta-bg {
-  background:
-    radial-gradient(60% 120% at 50% 0%, rgb(99 102 241 / 0.45), transparent 70%),
-    #09090b;
 }

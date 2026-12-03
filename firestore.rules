@@ -6,13 +6,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function data() { return request.resource.data; }
     function text(f, min, max) { return data()[f] is string && data()[f].size() >= min && data()[f].size() <= max; }
-    function email() { return text('email', 5, 254) && data().email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'); }
     function stamped() { return data().createdAt == request.time; }
 
     match /waitlist/{id} {
-      allow create: if data().keys().hasOnly(['name', 'mobile', 'email', 'budget', 'createdAt'])
-        && data().keys().hasAll(['name', 'mobile', 'email', 'budget', 'createdAt'])
-        && text('name', 2, 100) && email() && text('budget', 1, 60)
+      allow create: if data().keys().hasOnly(['name', 'mobile', 'budget', 'createdAt'])
+        && data().keys().hasAll(['name', 'mobile', 'budget', 'createdAt'])
+        && text('name', 2, 60) && data().name.matches("^[\\p{L} .'-]+$")
+        && data().budget in ['Rs 50,000 - Rs 1,00,000', 'Rs 1,00,000 - Rs 2,50,000', 'Rs 2,50,000 - Rs 5,00,000',
+                             'Rs 5,00,000 - Rs 10,00,000', 'Above Rs 10,00,000']
         && data().mobile is string && data().mobile.matches('^\\+91[6-9][0-9]{9}$')
         && stamped();
     }

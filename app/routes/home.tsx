@@ -3,9 +3,9 @@ import Button from "../components/Button";
 import Faq, { faqLd, type QA } from "../components/Faq";
 import Steps from "../components/Steps";
 import SmartLink from "../components/SmartLink";
-import CallToAction from "../components/CallToAction";
 import Card from "../components/Card";
 import FeatureBox from "../components/FeatureBox";
+import { CtaGlow, CtaMarquee, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { GET_STARTED_URL, seo } from "../site";
 
@@ -14,7 +14,7 @@ const HOME_FAQ: QA[] = [
   ["Do I need stock market knowledge to use Algova?", "No. Strategy research, selection and execution are handled by Algova. You choose how much to invest in your own broker account, and you can follow every trade in the app."],
   ["Where is my money kept?", "Your funds stay in your own broker account. Algova connects to your broker to place trades on your behalf; it does not hold your money."],
   ["Are returns guaranteed?", "No. All stock market investments carry risk and no trading system can guarantee profits. Algova uses disciplined risk management to manage, not eliminate, that risk."],
-  ["How do I get early access?", "Join the waitlist with your name, mobile number, email and approximate investment budget. We'll contact you as soon as your spot opens."],
+  ["How do I get early access?", "Join the waitlist with your name, mobile number and approximate investment budget. We'll contact you as soon as your spot opens."],
 ];
 
 export const meta = () => [...seo("/"), faqLd(HOME_FAQ)];
@@ -154,7 +154,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CallToAction />
+      <CtaGlow />
 
       <Section id="how-it-works" title="How it Works" subtitle="Start in three simple steps">
         <Steps
@@ -168,6 +168,8 @@ export default function Home() {
           <SmartLink to="/how-it-works/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">See the full process →</SmartLink>
         </p>
       </Section>
+
+      <CtaStrip />
 
       <Section id="why-trust" title="Why Trust Algova?" subtitle="People trust Algova, find out why you should too!">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,6 +187,8 @@ export default function Home() {
             </Card>
         </div>
       </Section>
+
+      <CtaTiles />
 
       <Section id="algo-trading" title="Algo Trading" subtitle="What is Algo Trading and its Benefits">
         <div className="mx-auto mb-10 max-w-4xl space-y-4 text-center text-lg leading-8 text-zinc-500 dark:text-zinc-400">
@@ -207,6 +211,8 @@ export default function Home() {
         </div>
       </Section>
 
+      <CtaMarquee />
+
       <Section id="pillars" title="Why Trust Algova" subtitle="Algova is here for you and for everyone around you">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map(({ icon, title, text }) => <Card key={title} icon={icon} title={title}>{text}</Card>)}
@@ -220,6 +226,8 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      <CtaSpotlight />
 
       <Section id="pricing" title="Pricing" subtitle="Algova is here for you and everyone around you">
         <div className="grid gap-6 md:grid-cols-2">
@@ -253,6 +261,8 @@ export default function Home() {
           </Card>
         </div>
       </Section>
+
+      <CtaStrip text="Pick your plan when your spot opens." sub="User and Business accounts are both available to waitlist members." />
 
       <Section id="faq" title="FAQ" subtitle="Quick answers before you start">
         <div className="mx-auto max-w-3xl">

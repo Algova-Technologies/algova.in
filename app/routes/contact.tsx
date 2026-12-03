@@ -1,9 +1,10 @@
 import { Bug, CircleCheck, CircleX, Handshake, Headset, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import Faq, { faqLd, type QA } from "../components/Faq";
-import { Field, FormError, Honeypot, inputClass, SubmitButton, Success } from "../components/FormField";
+import { Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
 import IconBox from "../components/IconBox";
 import PageHero from "../components/PageHero";
+import { CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { useFormSubmit } from "../components/useFormSubmit";
 import { seo } from "../site";
@@ -11,7 +12,7 @@ import { seo } from "../site";
 const FAQ: QA[] = [
   ["What is the best way to reach Algova?", "Send us a message using the contact form on this page. Choose the topic that fits your question so it reaches the right team."],
   ["Will Algova ever ask for my password or OTP?", "Never. Algova will never ask for your broker password, OTP, PIN or bank details. Report any such request to us through the contact form."],
-  ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number, email and approximate investment budget, and we'll reach out when your spot opens."],
+  ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number and approximate investment budget, and we'll reach out when your spot opens."],
 ];
 
 export const meta = () => [...seo("/contact"), faqLd(FAQ)];
@@ -24,17 +25,8 @@ const ID: Record<Key, string> = { name: "name", mobile: "mobile", topic: "topic"
 
 // Every field is mandatory. Firestore rules repeat the essential checks, so the database stays clean even if this is bypassed.
 const RULES: Record<Exclude<Key, "captcha">, (v: string) => string | undefined> = {
-  name: (v) =>
-    !v ? "Please enter your full name."
-    : v.length < 2 || v.length > 60 ? "Name must be 2 to 60 characters."
-    : !/^\p{L}+(?:[ .'-]+\p{L}+)*\.?$/u.test(v) ? "Use letters only, with spaces, dots, apostrophes or hyphens between words."
-    : undefined,
-  mobile: (v) =>
-    !v ? "Please enter your mobile number."
-    : !/^\d{10}$/.test(v) ? `Mobile number must be 10 digits (${v.length}/10).`
-    : !/^[6-9]/.test(v) ? "Indian mobile numbers start with 6, 7, 8 or 9."
-    : /^(\d)\1{9}$/.test(v) ? "Please enter a real mobile number."
-    : undefined,
+  name: nameRule,
+  mobile: mobileRule,
   topic: (v) => (TOPICS.includes(v) ? undefined : "Please choose a topic."),
   message: (v) =>
     !v ? "Please write your message."
@@ -235,6 +227,8 @@ export default function Contact() {
         </div>
       </Section>
 
+      <CtaStrip text="Want early access instead?" sub="Join the waitlist and we'll contact you when your spot opens." />
+
       <Section id="security" title="Responsible Disclosure" subtitle="Report a security issue privately">
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-800">
@@ -261,6 +255,8 @@ export default function Contact() {
       <Section title="FAQ" subtitle="Quick answers">
         <div className="mx-auto max-w-3xl"><Faq items={FAQ} /></div>
       </Section>
+
+      <CtaTiles />
     </>
   );
 }

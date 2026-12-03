@@ -4,6 +4,7 @@ import Card from "../components/Card";
 import CheckList from "../components/CheckList";
 import IconBox from "../components/IconBox";
 import PageHero from "../components/PageHero";
+import { CtaGlow, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { seo } from "../site";
 
@@ -88,6 +89,8 @@ export default function About() {
         </div>
       </Section>
 
+      <CtaStrip text="Be part of Algova from day one." sub="Join the waitlist for early access and free joining coins." />
+
       <Section title="What We Believe" subtitle="The ideas that shape Algova">
         <div className="grid gap-6 md:grid-cols-3">
           <Card title="Technology for everyone" icon={Cpu}>
@@ -107,6 +110,8 @@ export default function About() {
           {POINTS.map((p) => <IconBox key={p.title} icon={Heart} title={p.title}>{p.text}</IconBox>)}
         </div>
       </Section>
+
+      <CtaTiles title="Ready to start? Here's what early members get" />
 
       <Section title="How We Work" subtitle="Research, discipline and care at every step">
         <div className="grid items-start gap-10 md:grid-cols-2">
@@ -151,6 +156,8 @@ export default function About() {
         </div>
       </Section>
 
+      <CtaGlow title="Like what you see?" text="Reserve your spot on the waitlist and we'll reach out when it opens." />
+
       <Section id="mission" title="Our Mission & Vision" subtitle="Insights of our DNA">
         <div className="grid gap-12 md:grid-cols-2">
           <div>
@@ -163,6 +170,8 @@ export default function About() {
           </div>
         </div>
       </Section>
+
+      <CtaSpotlight />
 
       <Section title="FAQ" subtitle="Common questions about Algova">
         <div className="mx-auto max-w-3xl"><Faq items={FAQ} /></div>
