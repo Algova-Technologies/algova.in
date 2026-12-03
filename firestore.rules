@@ -9,12 +9,14 @@ service cloud.firestore {
     function stamped() { return data().createdAt == request.time; }
 
     match /waitlist/{id} {
-      allow create: if data().keys().hasOnly(['name', 'mobile', 'budget', 'createdAt'])
+      allow create: if data().keys().hasOnly(['name', 'mobile', 'budget', 'broker', 'createdAt'])
         && data().keys().hasAll(['name', 'mobile', 'budget', 'createdAt'])
         && text('name', 2, 60) && data().name.matches("^[\\p{L} .'-]+$")
         && data().budget in ['Rs 50,000 - Rs 1,00,000', 'Rs 1,00,000 - Rs 2,50,000', 'Rs 2,50,000 - Rs 5,00,000',
                              'Rs 5,00,000 - Rs 10,00,000', 'Above Rs 10,00,000']
         && data().mobile is string && data().mobile.matches('^\\+91[6-9][0-9]{9}$')
+        && (!('broker' in data()) || data().broker in ['Zerodha', 'Upstox', 'Angel One', 'Groww', 'ICICI Direct', 'HDFC Securities',
+                                                     'Kotak Securities', 'Dhan', '5paisa', 'Other', 'No demat account yet'])
         && stamped();
     }
 

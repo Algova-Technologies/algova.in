@@ -19,11 +19,11 @@ export const mobileRule = (v: string) =>
   : undefined;
 
 // Pass `error` to show a message under the input; give the input aria-invalid and aria-describedby={`${htmlFor}-error`}.
-export function Field({ label, htmlFor, error, children }: { label: React.ReactNode; htmlFor: string; error?: string; children: React.ReactNode }) {
+export function Field({ label, htmlFor, error, optional, children }: { label: React.ReactNode; htmlFor: string; error?: string; optional?: boolean; children: React.ReactNode }) {
   return (
     <div>
       <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-        {label} <span className="text-zinc-400">*</span>
+        {label} <span className="text-zinc-400">{optional ? "(optional)" : "*"}</span>
       </label>
       {children}
       {error && (

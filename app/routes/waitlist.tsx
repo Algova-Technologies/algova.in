@@ -19,6 +19,9 @@ const BUDGETS: { icon: LucideIcon; label: string; note: string; value: string }[
   { icon: Crown, label: "Above ₹10L", note: "Premium", value: "Above Rs 10,00,000" },
 ];
 
+// Optional; tells us which broker integrations to prioritise. Must match firestore.rules.
+const BROKERS = ["Zerodha", "Upstox", "Angel One", "Groww", "ICICI Direct", "HDFC Securities", "Kotak Securities", "Dhan", "5paisa", "Other", "No demat account yet"];
+
 const PERKS: [LucideIcon, string, string][] = [
   [Zap, "Early access", "Be among the first to use Algova when new spots open."],
   [Coins, "Free coins", "Waitlist members are first in line for free joining coins."],
@@ -35,7 +38,10 @@ const RULES: Record<Key, (v: string) => string | undefined> = {
 };
 
 export default function Waitlist() {
-  const { status, onSubmit } = useFormSubmit("waitlist", (data) => data.set("mobile", `+91${data.get("mobile")}`));
+  const { status, onSubmit } = useFormSubmit("waitlist", (data) => {
+    data.set("mobile", `+91${data.get("mobile")}`);
+    if (!data.get("broker")) data.delete("broker");
+  });
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
 
@@ -119,6 +125,13 @@ export default function Waitlist() {
                       className={`${inputClass} rounded-l-none`}
                     />
                   </div>
+                </Field>
+
+                <Field label="Your Stock Broker" htmlFor="broker" optional>
+                  <select id="broker" name="broker" defaultValue="" className={inputClass}>
+                    <option value="">Select your broker</option>
+                    {BROKERS.map((b) => <option key={b}>{b}</option>)}
+                  </select>
                 </Field>
 
                 <fieldset aria-describedby={shown("budget") ? "budget-error" : undefined}>
