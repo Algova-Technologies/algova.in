@@ -1,6 +1,20 @@
-node_modules
-/build
-/.react-router
+# Dependencies
+node_modules/
+
+# Build output (deployed to the gh-pages branch by `npm run deploy`)
+build/
+.react-router/
+
+# Secrets: copy .env.example to .env
 .env
-firestore-debug.log
+.env.*
+!.env.example
+
+# Firebase CLI / emulator
+.firebase/
 *.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

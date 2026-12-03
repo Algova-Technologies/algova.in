@@ -3,7 +3,6 @@
 
 export const SITE_URL = "https://algova.in";
 export const SITE_NAME = "Algova";
-export const SLOGAN = "Connect. Invest. Relax.";
 
 export const GET_STARTED_URL = "/waitlist/";
 
@@ -70,7 +69,7 @@ const byPath = Object.fromEntries(PAGES.map((p) => [p.path, p]));
 export const href = (path: string) => (path === "/" ? "/" : `${path}/`);
 export const canonical = (path: string) => SITE_URL + href(path);
 
-export const ORGANIZATION = {
+const ORGANIZATION = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE_NAME,
