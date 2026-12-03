@@ -6,7 +6,7 @@ export default function IconBox({ icon, title, children }: { icon?: LucideIcon; 
   return (
     <div>
       {icon && <IconTile icon={icon} />}
-      <h4 className="mb-1.5 text-base font-semibold text-zinc-900 dark:text-white">{title}</h4>
+      <h4 className="mb-1.5 text-lg font-semibold text-zinc-900 dark:text-white">{title}</h4>
       {children && <div className="text-sm leading-6 text-zinc-500 dark:text-zinc-400">{children}</div>}
     </div>
   );

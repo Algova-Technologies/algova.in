@@ -15,10 +15,10 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 export default function Legal({ title, updated, intro, summary, clauses }: Props) {
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-32 pb-16">
+    <div lang="en" className="mx-auto max-w-6xl px-5 pt-32 pb-16">
       <header className="mb-10 border-b border-zinc-200 pb-8 dark:border-zinc-700">
         <p className="mb-2 text-sm font-medium text-brand dark:text-indigo-400">Legal</p>
-        <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 md:text-5xl dark:text-white">{title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl md:text-5xl dark:text-white">{title}</h1>
         <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
           Last updated: <time>{updated}</time> &nbsp;·&nbsp; Applies to algova.in and the Algova app
         </p>

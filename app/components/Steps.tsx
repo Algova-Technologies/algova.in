@@ -7,7 +7,7 @@ export default function Steps({ steps }: { steps: Step[] }) {
       {steps.map((s, i) => (
         <li key={s.title} className="rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">
           <span className="text-xs tabular-nums text-zinc-400">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 mb-1.5 text-base font-semibold text-zinc-900 dark:text-white">{s.title}</h3>
+          <h3 className="mt-3 mb-1.5 text-lg font-semibold text-zinc-900 dark:text-white">{s.title}</h3>
           <p className="text-sm leading-6 text-zinc-500 dark:text-zinc-400">{s.text}</p>
         </li>
       ))}

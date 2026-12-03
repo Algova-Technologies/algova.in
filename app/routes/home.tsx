@@ -1,138 +1,108 @@
 import { Atom, BadgeCheck, BriefcaseBusiness, ChartColumn, Check, Crosshair, FileText, Gem, GraduationCap, HeartHandshake, ShieldCheck, ShieldHalf, Headset, LifeBuoy, Plug, Rocket, Send, Sparkles, Sprout, Wallet, WandSparkles, Workflow, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
 import Button from "../components/Button";
-import Faq, { faqLd, type QA } from "../components/Faq";
+import Faq, { faqLd } from "../components/Faq";
 import Steps from "../components/Steps";
 import SmartLink from "../components/SmartLink";
 import Card from "../components/Card";
 import FeatureBox from "../components/FeatureBox";
 import { CtaGlow, CtaMarquee, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
-import { GET_STARTED_URL, seo } from "../site";
-import { PILLARS } from "../pillars";
+import { GET_STARTED_URL, langOf, seo } from "../site";
+import { usePillars } from "../pillars";
+import { useT } from "../i18n";
+import TEXT from "../content/home";
 
-const HOME_FAQ: QA[] = [
-  ["What is Algova?", "Algova is an automated algo trading platform. Once you connect your stock broker account, Algova's research-backed algorithms place and manage trades for you, with full reports on every trade."],
-  ["Do I need stock market knowledge to use Algova?", "No. Strategy research, selection and execution are handled by Algova. You choose how much to invest in your own broker account, and you can follow every trade in the app."],
-  ["Where is my money kept?", "Your funds stay in your own broker account. Algova connects to your broker to place trades on your behalf; it does not hold your money."],
-  ["Are returns guaranteed?", "No. All stock market investments carry risk and no trading system can guarantee profits. Algova uses disciplined risk management to manage, not eliminate, that risk."],
-  ["How do I get early access?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget. We'll contact you as soon as your spot opens."],
-];
+export const meta = ({ location }: { location: { pathname: string } }) => [...seo(location.pathname), faqLd(TEXT[langOf(location.pathname)].faq.items)];
 
-export const meta = () => [...seo("/"), faqLd(HOME_FAQ)];
-
-const WHY = [
-  { icon: Atom, title: "Trust and Transparency Environment" },
-  { icon: Workflow, title: "Fully Automated Platform" },
-  { icon: Gem, title: "Award Winning Research Team" },
-  { icon: Headset, title: "Dedicated RM Support" },
-  { icon: Send, title: "Paperless Account Opening" },
-  { icon: LifeBuoy, title: "Prompt Support" },
-];
-
-const ADVANTAGES = [
-  "Consistency",
-  "Backtesting and Optimization",
-  "Time-saving",
-  "Improved Order Placement",
-  "Enhanced Market Monitoring",
-  "Risk Control",
-];
-
-const SERVICES = [
-  { icon: ChartColumn, title: "Best Trading Engine", text: "A distributed engine fed by multiple market data providers." },
-  { icon: WandSparkles, title: "Algo Trading Magic", text: "Trades run on predefined rules for price and trend, with no manual steps." },
-  { icon: ChartNoAxesCombined, title: "Rigorous Backtesting", text: "Every strategy is tested against historical data before it trades." },
-];
-
-const GLANCE: [LucideIcon, string][] = [
-  [GraduationCap, "No trading knowledge needed"],
-  [Wallet, "Start with a small investment"],
-  [Workflow, "Fully automated trading"],
-  [FileText, "Reports on every trade"],
-];
+// Icons pair with the text arrays in content/home.ts by position.
+const WHY_ICONS = [Atom, Workflow, Gem, Headset, Send, LifeBuoy];
+const GLANCE_ICONS: LucideIcon[] = [GraduationCap, Wallet, Workflow, FileText];
+const TRUST_ICONS = [HeartHandshake, BadgeCheck, Sparkles];
+const ALGO_ICONS = [Rocket, Crosshair, ShieldHalf];
+const SERVICE_ICONS = [ChartColumn, WandSparkles, ChartNoAxesCombined];
 
 const BARS = [40, 65, 50, 80, 60, 90, 72];
 
 // Hero visual: an app-style preview built from Tailwind (no image request). Illustrative, shows no returns.
 function HeroPreview() {
+  const t = useT(TEXT).preview;
   return (
     <div className="relative mx-auto w-full max-w-md">
       <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-linear-to-br from-brand/25 via-indigo-400/10 to-emerald-400/20 blur-2xl" />
       <div className="rounded-3xl border border-zinc-200 bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-zinc-900 dark:text-white">Your Algova</span>
+          <span className="text-sm font-semibold text-zinc-900 dark:text-white">{t.title}</span>
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" /><span className="relative size-2 rounded-full bg-emerald-500" /></span>
-            Strategy live
+            {t.live}
           </span>
         </div>
         <div className="mt-5 flex items-center gap-3 rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
           <span className="grid size-9 place-items-center rounded-xl bg-brand/10 text-brand dark:bg-indigo-500/15 dark:text-indigo-400"><Plug className="size-4" /></span>
-          <span className="flex-1 text-sm text-zinc-700 dark:text-zinc-200">Broker account connected</span>
+          <span className="flex-1 text-sm text-zinc-700 dark:text-zinc-200">{t.connected}</span>
           <Check className="size-4 text-emerald-500" />
         </div>
-        <p className="mt-5 mb-3 text-xs text-zinc-500">Automated trades this week</p>
+        <p className="mt-5 mb-3 text-xs text-zinc-500">{t.week}</p>
         <div aria-hidden className="flex h-28 items-end gap-2">
           {BARS.map((h, i) => (
             <span key={i} className="flex-1 origin-bottom animate-bar rounded-t-md bg-linear-to-t from-brand to-indigo-400" style={{ height: `${h}%`, animationDelay: `${i * 0.2}s` }} />
           ))}
         </div>
         <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-medium">
-          {["Connect", "Invest", "Relax"].map((t) => (
-            <span key={t} className="rounded-xl border border-zinc-200 py-2 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">{t}</span>
+          {t.steps.map((s) => (
+            <span key={s} className="rounded-xl border border-zinc-200 py-2 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200">{s}</span>
           ))}
         </div>
       </div>
       <div className="absolute -bottom-5 -left-4 flex animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
-        <FileText className="size-4 text-brand dark:text-indigo-400" /> <span className="text-zinc-700 dark:text-zinc-200">Daily report ready</span>
+        <FileText className="size-4 text-brand dark:text-indigo-400" /> <span className="text-zinc-700 dark:text-zinc-200">{t.report}</span>
       </div>
       <div className="absolute -top-4 -right-3 flex animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg [animation-delay:-3s] dark:border-zinc-800 dark:bg-zinc-900">
-        <ShieldCheck className="size-4 text-emerald-500" /> <span className="text-zinc-700 dark:text-zinc-200">Funds stay with your broker</span>
+        <ShieldCheck className="size-4 text-emerald-500" /> <span className="text-zinc-700 dark:text-zinc-200">{t.funds}</span>
       </div>
     </div>
   );
 }
 
 export default function Home() {
+  const t = useT(TEXT);
+  const pillars = usePillars();
   return (
     <>
       <section className="hero-bg overflow-x-clip px-5 pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div className="text-center lg:text-left">
-            <h1 className="text-5xl font-semibold tracking-tight text-zinc-900 md:text-7xl dark:text-white">
-              Connect. Invest. <span className="text-brand dark:text-indigo-400">Relax.</span>
+            <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl md:text-7xl dark:text-white">
+              {t.hero.title} <span className="text-brand dark:text-indigo-400">{t.hero.accent}</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-pretty text-zinc-500 lg:mx-0 dark:text-zinc-400">
-              Elevate your earnings effortlessly with Algova. Research-backed, automated algo trading for a steady part-time
-              income, designed for everyone.
+            <p className="mx-auto mt-6 max-w-xl text-base leading-7 sm:text-lg sm:leading-8 text-pretty text-zinc-500 lg:mx-0 dark:text-zinc-400">
+              {t.hero.text}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Button to={GET_STARTED_URL}>Get Started</Button>
+              <Button to={GET_STARTED_URL}>{t.hero.cta}</Button>
               <SmartLink to="/how-it-works/" className="rounded-full px-5 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900">
-                How it works
+                {t.hero.how}
               </SmartLink>
             </div>
             <p className="mt-8 text-xs text-zinc-500">
-              <ShieldCheck className="mr-1.5 inline size-4 align-[-4px] text-emerald-500" />Your funds always stay in your own broker account.
+              <ShieldCheck className="mr-1.5 inline size-4 align-[-4px] text-emerald-500" />{t.hero.safe}
             </p>
           </div>
           <HeroPreview />
         </div>
       </section>
 
-      <Section id="about" title="What is Algova?" subtitle="Algova is a modern path to your financial freedom">
+      <Section id="about" title={t.about.title} subtitle={t.about.subtitle}>
         <div className="grid items-center gap-8 md:grid-cols-[7fr_5fr]">
-          <div className="space-y-4 text-lg leading-8 text-zinc-500 dark:text-zinc-400">
-            <p>We at Algova are dedicated to helping you earn consistently and generate a substantial income using the stock exchange.</p>
-            <p>Consider Algova an earning solution for your side income or even a daily livelihood. We work tirelessly to ensure that you get the opportunity to grow your wealth and enjoy a steady and reliable income.</p>
-            <p>Achieve financial success with minimal investment and no stock trading knowledge.</p>
+          <div className="space-y-4 text-base leading-7 sm:text-lg sm:leading-8 text-zinc-500 dark:text-zinc-400">
+            {t.about.paras.map((p) => <p key={p}>{p}</p>)}
             <p>
-              All the magical trading takes place using Algo Trading technology.{" "}
-              <a href="#algo-trading" className="text-brand hover:underline">Read more</a>
+              {t.about.magic}{" "}
+              <a href="#algo-trading" className="text-brand hover:underline">{t.about.readMore}</a>
             </p>
           </div>
           <ul className="grid gap-3 rounded-3xl bg-linear-to-br from-brand to-indigo-400 p-6 text-white shadow-xl shadow-brand/20">
-            {GLANCE.map(([Icon, t]) => (
+            {t.about.glance.map((g, i) => [GLANCE_ICONS[i], g] as const).map(([Icon, t]) => (
               <li key={t} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-medium backdrop-blur transition hover:bg-white/20">
                 <Icon className="size-5 shrink-0" /> {t}
               </li>
@@ -140,127 +110,98 @@ export default function Home() {
           </ul>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Card title="Reliable Income Source">Build a part-time income stream alongside your main work.</Card>
-          <Card title="Made for Everyone">The same care for every customer, from first-time investors to businesses.</Card>
-          <Card title="Transparent Operations">Every trade and decision is visible to you.</Card>
+          {t.about.cards.map(([title, text]) => <Card key={title} title={title}>{text}</Card>)}
         </div>
       </Section>
 
       <CtaGlow />
 
-      <Section id="how-it-works" title="How it Works" subtitle="Start in three simple steps">
-        <Steps
-          steps={[
-            { title: "Connect", text: "Download the Algova app, sign up, and securely link your existing stock broker account." },
-            { title: "Invest", text: "Add the amount you want to invest to your broker account. Your funds always stay with your broker." },
-            { title: "Relax", text: "Algova's algorithms trade for you while you track every trade, report and result in the app." },
-          ]}
-        />
+      <Section id="how-it-works" title={t.how.title} subtitle={t.how.subtitle}>
+        <Steps steps={t.how.steps.map(([title, text]) => ({ title, text }))} />
         <p className="mt-8 text-center">
-          <SmartLink to="/how-it-works/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">See the full process →</SmartLink>
+          <SmartLink to="/how-it-works/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">{t.how.more}</SmartLink>
         </p>
       </Section>
 
       <CtaStrip />
 
-      <Section id="why-trust" title="Why Trust Algova?" subtitle="People trust Algova, find out why you should too!">
+      <Section id="why-trust" title={t.trust.title} subtitle={t.trust.subtitle}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY.map((w) => <FeatureBox key={w.title} {...w} />)}
+          {t.trust.why.map((title, i) => <FeatureBox key={title} icon={WHY_ICONS[i]} title={title} />)}
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <Card icon={HeartHandshake} title="Empowering Your Financial Journey with Algova">
-              Algova trades for you using research-backed strategies, whether you are new to investing or experienced.
-            </Card>
-            <Card icon={BadgeCheck} title="A Reliable Partner for Steady Income">
-              Our team keeps strategies tuned to changing market conditions, with risk controls built in.
-            </Card>
-            <Card icon={Sparkles} title="Innovative Technology, Minimal Effort">
-              Algova analyses the market and places trades for you. No trading knowledge or screen time needed.
-            </Card>
+          {t.trust.cards.map(([title, text], i) => <Card key={title} icon={TRUST_ICONS[i]} title={title}>{text}</Card>)}
         </div>
       </Section>
 
       <CtaTiles />
 
-      <Section id="algo-trading" title="Algo Trading" subtitle="What is Algo Trading and its Benefits">
+      <Section id="algo-trading" title={t.algo.title} subtitle={t.algo.subtitle}>
         <div className="mx-auto mb-10 max-w-4xl space-y-4 text-left text-base leading-7 text-zinc-500 sm:text-center sm:text-lg sm:leading-8 dark:text-zinc-400">
-          <p>Algo Trading, or Algorithmic Trading, revolutionizes investment strategies by using sophisticated algorithms to execute trades at unparalleled speed and efficiency.</p>
-          <p>This technology-driven approach minimizes human error and maximizes profit potential, making it an ideal solution for investors seeking to leverage market trends without the need for constant monitoring. Embrace the future of trading with Algo Trading, where precision, speed, and strategic automation unlock new realms of financial opportunity.</p>
+          {t.algo.paras.map((p) => <p key={p}>{p}</p>)}
         </div>
         <div className="grid gap-6 md:grid-cols-3">
-          <Card title="Efficient and Fast" icon={Rocket}>Trades are placed in fractions of a second, without emotional delays.</Card>
-          <Card title="Increased Accuracy" icon={Crosshair}>Orders follow predefined rules, removing manual entry mistakes.</Card>
-          <Card title="Diversification and Risk Management" icon={ShieldHalf}>Spreading across strategies and instruments helps manage risk.</Card>
+          {t.algo.cards.map(([title, text], i) => <Card key={title} title={title} icon={ALGO_ICONS[i]}>{text}</Card>)}
         </div>
       </Section>
 
-      <Section id="advantages" title="Taking Advantage of Algo Trading" subtitle="Algova is built around algo trading technology">
+      <Section id="advantages" title={t.adv.title} subtitle={t.adv.subtitle}>
         <p className="mx-auto mb-10 max-w-4xl text-left text-zinc-500 sm:text-center dark:text-zinc-400">
-          Algo Trading offers the definitive edge in financial markets, combining high-speed trade execution with advanced analytics to reduce risks and enhance profitability. Experience the advantages of precision, efficiency, and automated strategy optimization that transform investment outcomes.
+          {t.adv.text}
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ADVANTAGES.map((t) => <FeatureBox key={t} icon={Check} title={t} />)}
+          {t.adv.items.map((a) => <FeatureBox key={a} icon={Check} title={a} />)}
         </div>
       </Section>
 
       <CtaMarquee />
 
-      <Section id="pillars" title="Why Trust Algova" subtitle="Algova is here for you and for everyone around you">
+      <Section id="pillars" title={t.pillars.title} subtitle={t.pillars.subtitle}>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PILLARS.map(({ icon, title, text }) => <Card key={title} icon={icon} title={title}>{text}</Card>)}
+          {pillars.map(({ icon, title, text }) => <Card key={title} icon={icon} title={title}>{text}</Card>)}
         </div>
       </Section>
 
-      <Section id="services" title="Services" subtitle="The effortless magical world of Algova">
+      <Section id="services" title={t.services.title} subtitle={t.services.subtitle}>
         <div className="grid gap-6 md:grid-cols-3">
-          {SERVICES.map(({ icon, title, text }) => (
-            <Card key={title} title={title} icon={icon}>{text}</Card>
+          {t.services.items.map(([title, text], i) => (
+            <Card key={title} title={title} icon={SERVICE_ICONS[i]}>{text}</Card>
           ))}
         </div>
       </Section>
 
       <CtaSpotlight />
 
-      <Section id="pricing" title="Pricing" subtitle="Algova is here for you and everyone around you">
+      <Section id="pricing" title={t.pricing.title} subtitle={t.pricing.subtitle}>
         <div className="grid gap-6 md:grid-cols-2">
-          <Card title="User Account" icon={Sprout}>
+          <Card title={t.pricing.user.title} icon={Sprout}>
             <PriceList
               color="text-brand dark:text-indigo-400"
               items={[
-                <>Free Investment <span className="text-zinc-400">(up to ₹10,000)</span></>,
+                <>{t.pricing.user.free} <span className="text-zinc-400">{t.pricing.user.upTo}</span></>,
                 null,
-                "Daily, Weekly, Monthly Reports",
-                "Details about current strategy",
-                "Chat Support",
+                ...t.pricing.user.items,
               ]}
-              rates={["0 Coins = 1 Trade (investment below ₹10,000)", "5 Coins = 1 Trade (investment above ₹10,000)"]}
+              rates={t.pricing.user.rates}
             />
           </Card>
-          <Card title="Business Account" icon={BriefcaseBusiness} className="border-brand/40 ring-4 ring-brand/5 dark:border-indigo-500/40">
+          <Card title={t.pricing.business.title} icon={BriefcaseBusiness} className="border-brand/40 ring-4 ring-brand/5 dark:border-indigo-500/40">
             <PriceList
               color="text-brand dark:text-indigo-400"
-              items={[
-                "Minimum investment ₹10,000",
-                null,
-                "Only pay for profitable trades",
-                "Daily, Weekly, Monthly Reports",
-                "Receive reports on email",
-                "Details about current strategy",
-                "Live Chat Support",
-              ]}
-              rates={["10 Coins = 1 Profitable Trade"]}
+              items={[t.pricing.business.min, null, ...t.pricing.business.items]}
+              rates={t.pricing.business.rates}
             />
           </Card>
         </div>
       </Section>
 
-      <CtaStrip text="Pick your plan when your spot opens." sub="User and Business accounts are both available to waitlist members." />
+      <CtaStrip text={t.pricing.strip.text} sub={t.pricing.strip.sub} />
 
-      <Section id="faq" title="FAQ" subtitle="Quick answers before you start">
+      <Section id="faq" title={t.faq.title} subtitle={t.faq.subtitle}>
         <div className="mx-auto max-w-3xl">
-          <Faq items={HOME_FAQ} />
+          <Faq items={t.faq.items} />
           <p className="mt-8 text-center">
-            <SmartLink to="/faqs/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">Read all FAQs →</SmartLink>
+            <SmartLink to="/faqs/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">{t.faq.all}</SmartLink>
           </p>
         </div>
       </Section>

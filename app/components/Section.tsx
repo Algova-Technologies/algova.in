@@ -8,7 +8,7 @@ export default function Section({ id, title, subtitle, className = "", children 
           <header className="mx-auto mb-12 max-w-2xl text-center md:mb-14">
             <h2 className="text-sm font-medium text-brand dark:text-indigo-400">{title}</h2>
             {subtitle && (
-              <p className="mt-3 text-3xl font-semibold tracking-tight text-balance text-zinc-900 md:text-4xl dark:text-white">{subtitle}</p>
+              <p className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl text-zinc-900 md:text-4xl dark:text-white">{subtitle}</p>
             )}
           </header>
         )}

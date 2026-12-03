@@ -8,6 +8,8 @@ import PageHero from "./components/PageHero";
 import Button from "./components/Button";
 import CallToAction from "./components/CallToAction";
 import ContactCards from "./components/ContactCards";
+import { useLang, useT } from "./i18n";
+import COMMON from "./content/common";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.png" },
@@ -20,7 +22,7 @@ const themeScript = `try{if(localStorage.theme==="dark")document.documentElement
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={useLang()} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,17 +53,15 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const t = useT(COMMON).error;
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   if (!notFound) console.error(error);
   return (
     <>
-      <title>{notFound ? "Page not found | Algova" : "Error | Algova"}</title>
+      <title>{notFound ? t.notFoundTitle : t.errorTitle}</title>
       <meta name="robots" content="noindex" />
-      <PageHero
-        title={notFound ? "404" : "Something went wrong"}
-        subtitle={notFound ? "The page you're looking for doesn't exist." : "Please try again in a moment."}
-      >
-        <Button to="/">Back to Home</Button>
+      <PageHero title={notFound ? "404" : t.wrong} subtitle={notFound ? t.notFound : t.retry}>
+        <Button to="/">{t.home}</Button>
       </PageHero>
     </>
   );

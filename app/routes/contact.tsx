@@ -1,59 +1,47 @@
 import { Bug, CircleCheck, CircleX, Handshake, Headset, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import Faq, { faqLd, type QA } from "../components/Faq";
+import Faq, { faqLd } from "../components/Faq";
 import { Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
 import IconBox from "../components/IconBox";
 import PageHero from "../components/PageHero";
 import { CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { useFormSubmit } from "../components/useFormSubmit";
-import { seo } from "../site";
+import { langOf, seo } from "../site";
+import { useT } from "../i18n";
+import TEXT from "../content/contact";
+import COMMON from "../content/common";
 
-const FAQ: QA[] = [
-  ["What is the best way to reach Algova?", "Send us a message using the contact form on this page. Choose the topic that fits your question so it reaches the right team."],
-  ["Will Algova ever ask for my password or OTP?", "Never. Algova will never ask for your broker password, OTP, PIN or bank details. Report any such request to us through the contact form."],
-  ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget, and we'll reach out when your spot opens."],
-];
+export const meta = ({ location }: { location: { pathname: string } }) => [...seo(location.pathname), faqLd(TEXT[langOf(location.pathname)].faq.items)];
 
-export const meta = () => [...seo("/contact"), faqLd(FAQ)];
-
+// Stored values (must match firestore.rules); labels come from content/contact.ts in the same order.
 const TOPICS = ["General question", "Account & app support", "Privacy & data request", "Partnership", "Security report", "Grievance"];
 
 type Key = "name" | "mobile" | "topic" | "message" | "captcha";
 const KEYS: Key[] = ["name", "mobile", "topic", "message", "captcha"];
 const ID: Record<Key, string> = { name: "name", mobile: "mobile", topic: "topic", message: "message-text", captcha: "captcha" };
 
-// Every field is mandatory. Firestore rules repeat the essential checks, so the database stays clean even if this is bypassed.
-const RULES: Record<Exclude<Key, "captcha">, (v: string) => string | undefined> = {
-  name: nameRule,
-  mobile: mobileRule,
-  topic: (v) => (TOPICS.includes(v) ? undefined : "Please choose a topic."),
-  message: (v) =>
-    !v ? "Please write your message."
-    : v.length < 3 ? `Please write at least 3 characters (${v.length}/3).`
-    : v.length > 500 ? `Message can be at most 500 characters (${v.length}/500).`
-    : /(.)\1{9,}/.test(v) ? "Please remove repeated characters."
-    : undefined,
-};
-
-const SEC_IN = ["algova.in and its subdomains", "The Algova Android app", "Algova APIs used by the website and app"];
-const SEC_OUT = [
-  "Denial-of-service or load testing",
-  "Social engineering, phishing or physical attacks",
-  "Third-party services and brokers we integrate with",
-  "Automated scanner reports without a working proof of concept",
-];
-const SEC_RULES = [
-  "Only test accounts you own or may use.",
-  "Don't access, change or delete others' data.",
-  "Don't disrupt services or place real trades.",
-  "Comply with the Information Technology Act, 2000.",
-];
+const SIDE_ICONS = [Headset, ShieldCheck, Handshake];
 
 const digit = () => 1 + Math.floor(Math.random() * 9);
 const EMPTY: Record<Key, string> = { name: "", mobile: "", topic: "", message: "", captcha: "" };
 
 export default function Contact() {
+  const t = useT(TEXT);
+  const f = t.form;
+  const common = useT(COMMON).form;
+  // Every field is mandatory. Firestore rules repeat the essential checks, so the database stays clean even if this is bypassed.
+  const RULES: Record<Exclude<Key, "captcha">, (v: string) => string | undefined> = {
+    name: (v) => nameRule(v, common),
+    mobile: (v) => mobileRule(v, common),
+    topic: (v) => (TOPICS.includes(v) ? undefined : f.err.topic),
+    message: (v) =>
+      !v ? f.err.messageEmpty
+      : v.length < 3 ? f.err.messageShort(v.length)
+      : v.length > 500 ? f.err.messageLong(v.length)
+      : /(.)\1{9,}/.test(v) ? f.err.repeated
+      : undefined,
+  };
   // The mobile number is the entry ID, so the database refuses a second message from the same number.
   const { status, onSubmit } = useFormSubmit(
     "contact",
@@ -87,11 +75,11 @@ export default function Contact() {
     const v = values[k].trim();
     errors[k] =
       k === "captcha"
-        ? !v ? "Please answer the question." : sum && Number(v) === sum[0] + sum[1] ? undefined : "That answer isn't right."
+        ? !v ? f.err.captchaEmpty : sum && Number(v) === sum[0] + sum[1] ? undefined : f.err.captchaWrong
         : RULES[k](v);
   }
   if (!errors.mobile && usedMobiles.includes(values.mobile))
-    errors.mobile = "We've already received a message from this mobile number. Our team will get back to you soon.";
+    errors.mobile = f.err.duplicate;
   const ready = KEYS.every((k) => !errors[k]) && !!sum;
 
   const field = (k: Key) => ({
@@ -122,20 +110,20 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero title="Contact Algova" subtitle="Hi, we're always here to help you!" />
+      <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />
 
-      <Section id="message" title="Send Us a Message" subtitle="We'll get back to you as soon as we can">
+      <Section id="message" title={f.title} subtitle={f.subtitle}>
         <div className="grid items-start gap-10 lg:grid-cols-[3fr_2fr]">
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
             {status === "done" ? (
-              <Success title="Message sent!">Thank you for writing to us. Our team will get back to you soon.</Success>
+              <Success title={f.sentTitle}>{f.sentText}</Success>
             ) : (
               <form onSubmit={submit} noValidate className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Full Name" htmlFor="name" error={shown("name")}>
-                    <input {...field("name")} maxLength={60} autoComplete="name" placeholder="e.g. Rahul Sharma" />
+                  <Field label={common.fullName} htmlFor="name" error={shown("name")}>
+                    <input {...field("name")} maxLength={60} autoComplete="name" placeholder={common.namePlaceholder} />
                   </Field>
-                  <Field label="Mobile Number" htmlFor="mobile" error={shown("mobile")}>
+                  <Field label={common.mobile} htmlFor="mobile" error={shown("mobile")}>
                     <div className="flex">
                       <span className="grid place-items-center rounded-l-xl border border-r-0 border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                         +91
@@ -152,31 +140,31 @@ export default function Contact() {
                     </div>
                   </Field>
                 </div>
-                <Field label="Topic" htmlFor="topic" error={shown("topic")}>
+                <Field label={f.topic} htmlFor="topic" error={shown("topic")}>
                   <select {...field("topic")}>
-                    <option value="" disabled>Select a topic</option>
-                    {TOPICS.map((t) => <option key={t}>{t}</option>)}
+                    <option value="" disabled>{f.topicPlaceholder}</option>
+                    {TOPICS.map((v, i) => <option key={v} value={v}>{f.topics[i]}</option>)}
                   </select>
                 </Field>
-                <Field label="Message" htmlFor="message-text" error={shown("message")}>
+                <Field label={f.message} htmlFor="message-text" error={shown("message")}>
                   <div className="relative">
                     <textarea
                       {...field("message")}
                       className={`${inputClass} pb-7`}
                       maxLength={500}
                       rows={6}
-                      placeholder="Describe your question or issue in a few sentences. Please don't include passwords, OTPs or bank details."
+                      placeholder={f.messagePlaceholder}
                     />
                     <span className="pointer-events-none absolute right-3 bottom-2.5 text-xs text-zinc-400">{values.message.length}/500</span>
                   </div>
                 </Field>
-                <Field htmlFor="captcha" error={shown("captcha")} label={<>Security check: what is {sum ? `${sum[0]} + ${sum[1]}` : "…"}?</>}>
+                <Field htmlFor="captcha" error={shown("captcha")} label={f.captcha(sum ? `${sum[0]} + ${sum[1]}` : "…")}>
                   <div className="flex gap-2">
-                    <input {...field("captcha")} className={`${inputClass} max-w-32`} inputMode="numeric" maxLength={2} autoComplete="off" placeholder="Answer" />
+                    <input {...field("captcha")} className={`${inputClass} max-w-32`} inputMode="numeric" maxLength={2} autoComplete="off" placeholder={f.answer} />
                     <button
                       type="button"
                       onClick={newCaptcha}
-                      aria-label="Show a different question"
+                      aria-label={f.newQuestion}
                       className="grid size-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-zinc-900 dark:border-zinc-800 dark:hover:text-white"
                     >
                       <RefreshCw className="size-4" />
@@ -185,75 +173,66 @@ export default function Contact() {
                 </Field>
                 <Honeypot />
                 <FormError status={status} />
-                <SubmitButton status={status} disabled={!ready}>Send Message</SubmitButton>
+                <SubmitButton status={status} disabled={!ready}>{f.send}</SubmitButton>
                 <p className="text-center text-sm text-zinc-400">
-                  {ready ? "Please don't include passwords, OTPs or bank details in your message." : "Complete all fields correctly to send your message."}
+                  {ready ? f.safeNote : f.incomplete}
                 </p>
               </form>
             )}
           </div>
 
           <div className="space-y-8">
-            <IconBox icon={Headset} title="Customer support">Questions about your account, the app, trades or reports.</IconBox>
-            <IconBox icon={ShieldCheck} title="Privacy & grievances">Data requests, privacy questions and grievances about our service.</IconBox>
-            <IconBox icon={Handshake} title="Partnerships">Brokers, media and organisations that want to work with us.</IconBox>
-            <IconBox icon={Bug} title="Security reports">Found a vulnerability? Choose "Security report" and read our <a href="#security" className="text-brand hover:underline">disclosure policy</a>.</IconBox>
+            {t.side.map(([title, text], i) => <IconBox key={title} icon={SIDE_ICONS[i]} title={title}>{text}</IconBox>)}
+            <IconBox icon={Bug} title={t.security.title}>
+              {t.security.text[0]}<a href="#security" className="text-brand hover:underline">{t.security.text[1]}</a>{t.security.text[2]}
+            </IconBox>
           </div>
         </div>
       </Section>
 
-      <Section title="Before You Write" subtitle="Help us resolve your query faster">
+      <Section title={t.before.title} subtitle={t.before.subtitle}>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
-            <h3 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">Include these details</h3>
+            <h3 className="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{t.before.include}</h3>
             <ul className="list-disc space-y-2 pl-5 text-zinc-500 dark:text-zinc-400">
-              <li>The mobile number registered with Algova, if you have an account</li>
-              <li>A clear description of your question or issue</li>
-              <li>The date and time of the trade or event, if relevant</li>
-              <li>What you expected to happen, and what happened instead</li>
+              {t.before.includeItems.map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-800">
-            <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-zinc-900 dark:text-white">
-              <ShieldAlert className="size-4 text-amber-500" /> Stay safe
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white">
+              <ShieldAlert className="size-4 text-amber-500" /> {t.before.safe}
             </h3>
             <ul className="list-disc space-y-2 pl-5 text-zinc-600 dark:text-zinc-400">
-              <li>Never share your broker password, OTP or PIN with anyone, including Algova staff.</li>
-              <li>We never ask you to transfer money to a personal account.</li>
-              <li>Be wary of anyone promising guaranteed returns in Algova's name.</li>
-              <li>Report suspicious messages claiming to be from Algova using the form above.</li>
+              {t.before.safeItems.map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
         </div>
       </Section>
 
-      <CtaStrip text="Want early access instead?" sub="Join the waitlist and we'll contact you when your spot opens." />
+      <CtaStrip text={t.strip.text} sub={t.strip.sub} />
 
-      <Section id="security" title="Responsible Disclosure" subtitle="Report a security issue privately">
+      <Section id="security" title={t.disclosure.title} subtitle={t.disclosure.subtitle}>
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-800">
-            <h3 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">In scope</h3>
-            <ul className="space-y-3">{SEC_IN.map((t) => <li key={t} className="flex gap-2"><CircleCheck className="mt-1 size-4 shrink-0 text-emerald-500" />{t}</li>)}</ul>
+            <h3 className="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{t.disclosure.inScope}</h3>
+            <ul className="space-y-3">{t.disclosure.inItems.map((x) => <li key={x} className="flex gap-2"><CircleCheck className="mt-1 size-4 shrink-0 text-emerald-500" />{x}</li>)}</ul>
           </div>
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-800">
-            <h3 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">Out of scope</h3>
-            <ul className="space-y-3">{SEC_OUT.map((t) => <li key={t} className="flex gap-2"><CircleX className="mt-1 size-4 shrink-0 text-red-500" />{t}</li>)}</ul>
+            <h3 className="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{t.disclosure.outScope}</h3>
+            <ul className="space-y-3">{t.disclosure.outItems.map((x) => <li key={x} className="flex gap-2"><CircleX className="mt-1 size-4 shrink-0 text-red-500" />{x}</li>)}</ul>
           </div>
           <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-800">
-            <h3 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">Rules</h3>
-            <ul className="list-disc space-y-2 pl-5">{SEC_RULES.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3 className="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{t.disclosure.rules}</h3>
+            <ul className="list-disc space-y-2 pl-5">{t.disclosure.ruleItems.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-left text-zinc-500 sm:text-center dark:text-zinc-400">
-          Report through the form above with "Security report" as the topic, including affected URLs or screens, impact and
-          reproduction steps. We will acknowledge your report, keep you updated, credit valid findings if you wish, and will not
-          pursue legal action against researchers acting in good faith under this policy. Please do not disclose issues publicly
-          before they are fixed.
+          {t.disclosure.text}
         </p>
       </Section>
 
-      <Section title="FAQ" subtitle="Quick answers">
-        <div className="mx-auto max-w-3xl"><Faq items={FAQ} /></div>
+      <Section title={t.faq.title} subtitle={t.faq.subtitle}>
+        <div className="mx-auto max-w-3xl"><Faq items={t.faq.items} /></div>
       </Section>
 
       <CtaTiles />

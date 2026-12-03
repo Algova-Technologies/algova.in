@@ -11,7 +11,7 @@ service cloud.firestore {
     match /waitlist/{id} {
       allow create: if data().keys().hasOnly(['name', 'mobile', 'budget', 'broker', 'createdAt'])
         && data().keys().hasAll(['name', 'mobile', 'budget', 'broker', 'createdAt'])
-        && text('name', 2, 60) && data().name.matches("^[\\p{L} .'-]+$")
+        && text('name', 2, 60) && data().name.matches("^[\\p{L}\\p{M} .'-]+$")
         && data().budget in ['Rs 50,000 - Rs 1,00,000', 'Rs 1,00,000 - Rs 2,50,000', 'Rs 2,50,000 - Rs 5,00,000',
                              'Rs 5,00,000 - Rs 10,00,000', 'Above Rs 10,00,000']
         && data().mobile is string && data().mobile.matches('^\\+91[6-9][0-9]{9}$')
@@ -25,7 +25,7 @@ service cloud.firestore {
       allow create: if data().keys().hasOnly(['name', 'mobile', 'topic', 'message', 'createdAt'])
         && data().keys().hasAll(['name', 'mobile', 'topic', 'message', 'createdAt'])
         && mobile.matches('^[6-9][0-9]{9}$') && data().mobile == '+91' + mobile
-        && text('name', 2, 60) && data().name.matches("^[\\p{L} .'-]+$")
+        && text('name', 2, 60) && data().name.matches("^[\\p{L}\\p{M} .'-]+$")
         && data().topic in ['General question', 'Account & app support', 'Privacy & data request', 'Partnership',
                             'Security report', 'Grievance']
         && text('message', 3, 500)

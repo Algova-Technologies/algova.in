@@ -1,18 +1,15 @@
-import { Link } from "react-router";
+import SmartLink from "./SmartLink";
+import { useT } from "../i18n";
+import COMMON from "../content/common";
 
 export default function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2" aria-label="Algova home">
-      <img src="/logo.png" alt="" width={32} height={27} className="w-8" />
+    <SmartLink to="/" className="flex items-center gap-3" aria-label={useT(COMMON).nav.home}>
+      <img src="/logo.png" alt="" width={52} height={52} className="size-11 shrink-0 sm:size-13" />
       <span className="flex flex-col leading-none">
-        <span className="flex items-center gap-2">
-          <span className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">Algova</span>
-          <span className="rounded-full border border-zinc-200 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-zinc-500 uppercase dark:border-zinc-700 dark:text-zinc-400">
-            Beta
-          </span>
-        </span>
-        <span className="mt-1 text-xs font-medium text-brand dark:text-indigo-400">Connect. Invest. Relax.</span>
+        <span className="text-2xl font-semibold sm:text-[28px] tracking-tight text-zinc-900 dark:text-white">Algova</span>
+        <span className="mt-0.5 text-xs font-medium tracking-wide whitespace-nowrap text-brand dark:text-indigo-400">Connect. Invest. Relax.</span>
       </span>
-    </Link>
+    </SmartLink>
   );
 }

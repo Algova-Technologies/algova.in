@@ -1,8 +1,8 @@
-import { Link } from "react-router";
+import Link from "../components/SmartLink"; // keeps the visitor's language
 import Legal, { type Clause } from "../components/Legal";
 import { seo } from "../site";
 
-export const meta = () => seo("/privacy-policy");
+export const meta = ({ location }: { location: { pathname: string } }) => seo(location.pathname);
 
 const clauses: Clause[] = [
   {

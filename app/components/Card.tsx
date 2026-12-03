@@ -11,7 +11,7 @@ export default function Card({ title, icon, className = "", children }: Props) {
     >
       <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 size-48 rounded-full bg-brand/10 opacity-0 blur-3xl transition duration-500 group-hover:opacity-100 dark:bg-indigo-500/20" />
       {icon && <IconTile icon={icon} />}
-      <h3 className="mb-2 text-base font-semibold text-zinc-900 dark:text-white">{title}</h3>
+      <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">{title}</h3>
       <div className="text-sm leading-6 text-zinc-500 dark:text-zinc-400">{children}</div>
     </div>
   );

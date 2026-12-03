@@ -13,8 +13,27 @@ export const SOCIAL = {
   linkedin: "https://www.linkedin.com/in/hialgova",
 };
 
+export const LANGS = ["en", "hi", "mr"] as const;
+export type Lang = (typeof LANGS)[number];
+export const LANG_NAMES: Record<Lang, string> = { en: "English", hi: "हिन्दी", mr: "मराठी" };
+const OG_LOCALE: Record<Lang, string> = { en: "en_IN", hi: "hi_IN", mr: "mr_IN" };
+
+// English lives at /, other languages under /hi/ and /mr/. Links keep the visitor's language.
+export const langOf = (pathname: string): Lang => {
+  const seg = pathname.split("/")[1];
+  return seg === "hi" || seg === "mr" ? seg : "en";
+};
+// "/hi/about/" -> "/about/"
+export const stripLang = (pathname: string) => (langOf(pathname) === "en" ? pathname : pathname.slice(3) || "/");
+// "/about/" -> "/hi/about/" (internal paths only)
+export const withLang = (to: string, lang: Lang) => (lang === "en" || !to.startsWith("/") ? to : `/${lang}${to}`);
+
+type Text = { label: string; title?: string; description?: string };
+
 export type Page = {
   path: string;
+  legal?: boolean; // legal pages are never translated: same English text in every language
+  t?: Partial<Record<Lang, Text>>;
   file: string; // route module, relative to app/
   legacy?: string; // old .html URL, redirected by scripts/postbuild.ts
   label: string;
@@ -25,31 +44,41 @@ export type Page = {
 export const PAGES: Page[] = [
   { path: "/", file: "routes/home.tsx", legacy: "index.html", label: "Home",
     title: "Algova | Automated Algo Trading for Part-Time Income",
-    description: "Algova is automated algo trading for everyone. Earn a steady part-time income from the stock market with no trading knowledge required." },
+    description: "Algova is automated algo trading for everyone. Earn a steady part-time income from the stock market with no trading knowledge required.",
+    t: { hi: {label: "होम", title: "Algova | पार्ट-टाइम आय के लिए ऑटोमेटेड एल्गो ट्रेडिंग", description: "Algova सभी के लिए ऑटोमेटेड एल्गो ट्रेडिंग है। बिना ट्रेडिंग ज्ञान के शेयर बाज़ार से नियमित पार्ट-टाइम आय कमाएँ।"}, mr: {label: "होम", title: "Algova | पार्ट-टाइम उत्पन्नासाठी ऑटोमेटेड अल्गो ट्रेडिंग", description: "Algova म्हणजे सर्वांसाठी ऑटोमेटेड अल्गो ट्रेडिंग. ट्रेडिंगचे ज्ञान नसतानाही शेअर बाजारातून नियमित पार्ट-टाइम उत्पन्न मिळवा."} } },
   { path: "/how-it-works", file: "routes/how-it-works.tsx", legacy: "how_it_works.html", label: "How it Works",
     title: "How Algova Works | Connect, Invest, Relax | Algova",
-    description: "Connect your broker, invest, and relax while Algova's algorithms trade for you. See our research philosophy and work ethics." },
+    description: "Connect your broker, invest, and relax while Algova's algorithms trade for you. See our research philosophy and work ethics.",
+    t: { hi: {label: "यह कैसे काम करता है", title: "Algova कैसे काम करता है | जुड़ें, निवेश करें, आराम करें | Algova", description: "अपना ब्रोकर जोड़ें, निवेश करें और आराम करें, Algova के एल्गोरिदम आपके लिए ट्रेड करते हैं। हमारी रिसर्च फ़िलॉसफ़ी और कार्य-नीति देखें।"}, mr: {label: "हे कसे काम करते", title: "Algova कसे काम करते | जोडा, गुंतवा, निश्चिंत राहा | Algova", description: "तुमचा ब्रोकर जोडा, गुंतवणूक करा आणि निश्चिंत राहा, Algova चे अल्गोरिदम तुमच्यासाठी ट्रेड करतात. आमचे रिसर्च तत्त्वज्ञान आणि कार्यनीती पाहा."} } },
   { path: "/about", file: "routes/about.tsx", legacy: "about.html", label: "About",
     title: "About Algova | Algo Trading for Everyone",
-    description: "Algova empowers people to earn financial freedom hassle-free through research-backed, transparent algo trading." },
+    description: "Algova empowers people to earn financial freedom hassle-free through research-backed, transparent algo trading.",
+    t: { hi: {label: "हमारे बारे में", title: "Algova के बारे में | सभी के लिए एल्गो ट्रेडिंग", description: "Algova रिसर्च-आधारित, पारदर्शी एल्गो ट्रेडिंग के ज़रिए लोगों को बिना झंझट आर्थिक आज़ादी पाने में मदद करता है।"}, mr: {label: "आमच्याबद्दल", title: "Algova बद्दल | सर्वांसाठी अल्गो ट्रेडिंग", description: "Algova संशोधनावर आधारित, पारदर्शक अल्गो ट्रेडिंगद्वारे लोकांना त्रासाशिवाय आर्थिक स्वातंत्र्य मिळवण्यास मदत करते."} } },
   { path: "/contact", file: "routes/contact.tsx", legacy: "contact.html", label: "Contact",
     title: "Contact Algova | Send Us a Message",
-    description: "Contact Algova for account support, privacy requests, partnerships or security reports using our contact form. Safety tips and quick answers included." },
+    description: "Contact Algova for account support, privacy requests, partnerships or security reports using our contact form. Safety tips and quick answers included.",
+    t: { hi: {label: "संपर्क", title: "Algova से संपर्क करें | हमें संदेश भेजें", description: "अकाउंट सहायता, प्राइवेसी अनुरोध, पार्टनरशिप या सिक्योरिटी रिपोर्ट के लिए हमारे संपर्क फ़ॉर्म से Algova से संपर्क करें। सुरक्षा सुझाव और त्वरित उत्तर भी शामिल हैं।"}, mr: {label: "संपर्क", title: "Algova शी संपर्क साधा | आम्हाला संदेश पाठवा", description: "अकाउंट सहाय्य, प्रायव्हसी विनंती, भागीदारी किंवा सिक्युरिटी रिपोर्टसाठी आमच्या संपर्क फॉर्मद्वारे Algova शी संपर्क साधा. सुरक्षा टिप्स आणि झटपट उत्तरेही दिली आहेत."} } },
   { path: "/waitlist", file: "routes/waitlist.tsx", legacy: "login.html", label: "Join Waitlist",
     title: "Join the Algova Waitlist | Early Access",
-    description: "Join the Algova waitlist for early access to automated algo trading. Share your details and we'll reach out when your spot opens." },
+    description: "Join the Algova waitlist for early access to automated algo trading. Share your details and we'll reach out when your spot opens.",
+    t: { hi: {label: "वेटलिस्ट जॉइन करें", title: "Algova वेटलिस्ट जॉइन करें | अर्ली एक्सेस", description: "ऑटोमेटेड एल्गो ट्रेडिंग के अर्ली एक्सेस के लिए Algova वेटलिस्ट जॉइन करें। अपनी जानकारी दें, आपकी जगह खुलते ही हम संपर्क करेंगे।"}, mr: {label: "वेटलिस्टमध्ये सामील व्हा", title: "Algova वेटलिस्टमध्ये सामील व्हा | अर्ली ॲक्सेस", description: "ऑटोमेटेड अल्गो ट्रेडिंगच्या अर्ली ॲक्सेससाठी Algova वेटलिस्टमध्ये सामील व्हा. तुमची माहिती द्या, तुमची जागा उघडताच आम्ही संपर्क करू."} } },
   { path: "/faqs", file: "routes/faqs.tsx", legacy: "faqs.html", label: "FAQ's",
     title: "FAQs | Algo Trading, Stock Trading & Brokers | Algova",
-    description: "Answers to common questions about algo trading, stock trading, brokers and APIs." },
-  { path: "/privacy-policy", file: "routes/privacy-policy.tsx", legacy: "privacy-policy.html", label: "Privacy Policy",
-    title: "Privacy Policy | How Algova Protects Your Data", description: "How Algova collects, uses, shares and protects your personal data, and the rights you have over it." },
-  { path: "/terms-and-conditions", file: "routes/terms-and-conditions.tsx", legacy: "terms-conditions.html", label: "Terms & Conditions",
-    title: "Terms and Conditions | Using Algova's Website", description: "The terms and conditions that govern your use of the Algova website and services." },
-  { path: "/risk-disclosure", file: "routes/risk-disclosure.tsx", label: "Risk Disclosure",
+    description: "Answers to common questions about algo trading, stock trading, brokers and APIs.",
+    t: { hi: {label: "सामान्य प्रश्न", title: "सामान्य प्रश्न | एल्गो ट्रेडिंग, स्टॉक ट्रेडिंग और ब्रोकर | Algova", description: "एल्गो ट्रेडिंग, स्टॉक ट्रेडिंग, ब्रोकर और API से जुड़े आम सवालों के जवाब।"}, mr: {label: "वारंवार विचारले जाणारे प्रश्न", title: "वारंवार विचारले जाणारे प्रश्न | अल्गो ट्रेडिंग, स्टॉक ट्रेडिंग आणि ब्रोकर | Algova", description: "अल्गो ट्रेडिंग, स्टॉक ट्रेडिंग, ब्रोकर आणि API बद्दलच्या सामान्य प्रश्नांची उत्तरे."} } },
+  { path: "/privacy-policy", legal: true, file: "routes/privacy-policy.tsx", legacy: "privacy-policy.html", label: "Privacy Policy",
+    title: "Privacy Policy | How Algova Protects Your Data", description: "How Algova collects, uses, shares and protects your personal data, and the rights you have over it.",
+    t: { hi: {label: "प्राइवेसी पॉलिसी"}, mr: {label: "गोपनीयता धोरण"} } },
+  { path: "/terms-and-conditions", legal: true, file: "routes/terms-and-conditions.tsx", legacy: "terms-conditions.html", label: "Terms & Conditions",
+    title: "Terms and Conditions | Using Algova's Website", description: "The terms and conditions that govern your use of the Algova website and services.",
+    t: { hi: {label: "नियम और शर्तें"}, mr: {label: "अटी आणि शर्ती"} } },
+  { path: "/risk-disclosure", legal: true, file: "routes/risk-disclosure.tsx", label: "Risk Disclosure",
     title: "Risk Disclosure | Algo Trading Risks | Algova",
-    description: "Understand the risks of stock market and algorithmic trading before investing with Algova: market, technology, model and liquidity risks." },
-  { path: "/disclaimer", file: "routes/disclaimer.tsx", legacy: "disclaimer.html", label: "Disclaimers",
-    title: "Disclaimer | Not Investment Advice | Algova", description: "Algova website disclaimer: general information only, not investment advice, no guarantee of returns, and external links." },
+    description: "Understand the risks of stock market and algorithmic trading before investing with Algova: market, technology, model and liquidity risks.",
+    t: { hi: {label: "जोखिम प्रकटीकरण"}, mr: {label: "जोखीम प्रकटीकरण"} } },
+  { path: "/disclaimer", legal: true, file: "routes/disclaimer.tsx", legacy: "disclaimer.html", label: "Disclaimers",
+    title: "Disclaimer | Not Investment Advice | Algova", description: "Algova website disclaimer: general information only, not investment advice, no guarantee of returns, and external links.",
+    t: { hi: {label: "अस्वीकरण"}, mr: {label: "अस्वीकरण"} } },
 ];
 
 // Pages removed on 2026-12-03. Old URLs (clean and legacy .html) get redirect stubs from scripts/postbuild.ts.
@@ -64,10 +93,15 @@ export const REMOVED = [
 
 const byPath = Object.fromEntries(PAGES.map((p) => [p.path, p]));
 
+// Every page in every language; legal pages included so links never drop the visitor's language.
+export const ROUTES = PAGES.flatMap((p) => LANGS.map((lang) => ({ ...p, lang, path: withLang(p.path, lang).replace(/(.)\/$/, "$1") })));
+
 // Prerendered pages live at /<path>/index.html, so hosts serve them with a trailing slash.
 // Link to that form directly to skip a redirect and match the canonical URL.
-export const href = (path: string) => (path === "/" ? "/" : `${path}/`);
+export const href = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 export const canonical = (path: string) => SITE_URL + href(path);
+
+export const label = (path: string, lang: Lang) => byPath[path].t?.[lang]?.label ?? byPath[path].label;
 
 const ORGANIZATION = {
   "@context": "https://schema.org",
@@ -79,9 +113,17 @@ const ORGANIZATION = {
   sameAs: Object.values(SOCIAL),
 };
 
-export function seo(path: string) {
+// `pathname` is the URL being rendered, e.g. "/mr/about/".
+export function seo(pathname: string) {
+  const lang = langOf(pathname);
+  const path = stripLang(pathname).replace(/(.)\/$/, "$1");
   const p = byPath[path];
-  const url = canonical(path);
+  // Legal pages are English everywhere: point search engines at the English copy.
+  const own = p.legal ? "en" : lang;
+  const tr = p.t?.[own];
+  const title = tr?.title ?? p.title;
+  const description = tr?.description ?? p.description;
+  const url = canonical(withLang(path, own));
   const image = `${SITE_URL}/logo.png`;
   // Breadcrumbs help Google show "algova.in › Page" in results.
   const breadcrumb =
@@ -91,41 +133,42 @@ export function seo(path: string) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
-            { "@type": "ListItem", position: 2, name: p.label, item: url },
+            { "@type": "ListItem", position: 1, name: label("/", own), item: canonical(withLang("/", own)) },
+            { "@type": "ListItem", position: 2, name: label(path, own), item: url },
           ],
         };
+  const alternates = p.legal
+    ? []
+    : [
+        ...LANGS.map((l) => ({ tagName: "link", rel: "alternate", hrefLang: l, href: canonical(withLang(path, l)) })),
+        { tagName: "link", rel: "alternate", hrefLang: "x-default", href: canonical(path) },
+      ];
   return [
     { "script:ld+json": breadcrumb },
-    { title: p.title },
-    { name: "description", content: p.description },
+    { title },
+    { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: url },
+    ...alternates,
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: SITE_NAME },
-    { property: "og:locale", content: "en_IN" },
-    { property: "og:title", content: p.title },
-    { property: "og:description", content: p.description },
+    { property: "og:locale", content: OG_LOCALE[own] },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
     { property: "og:image:alt", content: "Algova logo" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: p.title },
-    { name: "twitter:description", content: p.description },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
   ];
 }
 
-const pick = (...paths: string[]) => paths.map((path) => ({ to: href(path), label: byPath[path].label }));
-
-export const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about/", label: "About" },
-  { to: "/how-it-works/", label: "How it Works?" },
-  { to: "/contact/", label: "Contact" },
-];
+// Paths are English; components add the language prefix (see withLang).
+export const NAV = ["/", "/about", "/how-it-works", "/contact"];
 
 export const LINK_GROUPS = [
-  { title: "Company", links: pick("/", "/about", "/how-it-works", "/waitlist") },
-  { title: "Assistance", links: pick("/faqs", "/contact") },
-  { title: "Policy", links: pick("/privacy-policy", "/terms-and-conditions", "/risk-disclosure", "/disclaimer") },
-];
+  { key: "company", paths: ["/", "/about", "/how-it-works", "/waitlist"] },
+  { key: "assistance", paths: ["/faqs", "/contact"] },
+  { key: "policy", paths: ["/privacy-policy", "/terms-and-conditions", "/risk-disclosure", "/disclaimer"] },
+] as const;

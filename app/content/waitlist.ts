@@ -1,0 +1,111 @@
+const en = {
+  hero: { title: "Join the Waitlist", subtitle: "Be among the first to experience effortless algo trading with Algova." },
+  why: "Why join early?",
+  whySub: "Benefits reserved for our first members.",
+  perks: [
+    ["Early access", "Be among the first to use Algova when new spots open."],
+    ["Free coins", "Waitlist members are first in line for free joining coins."],
+    ["Joining coupon", "A coupon for our free introductory service period."],
+    ["Guided onboarding", "Our team helps you connect your broker and get set up."],
+  ] as [string, string][],
+  privacy: "Your details are used only to contact you about Algova.",
+  doneTitle: "You're on the list!",
+  doneText: "Thank you for your interest. Our team will reach out to you soon.",
+  broker: "Your Stock Broker",
+  brokerPlaceholder: "Select your broker",
+  // Labels for the two non-brand broker options (stored values stay English).
+  brokerOther: "Other",
+  brokerNone: "No demat account yet",
+  budget: "Approximate Investment Budget",
+  budgetAbove: "Above ₹10L",
+  // Same order as BUDGETS in routes/waitlist.tsx.
+  budgetNotes: ["Starter", "Growing", "Established", "Advanced", "Premium"],
+  err: { broker: "Please select your stock broker.", budget: "Please choose your investment budget." },
+  join: "Join Waitlist",
+  incomplete: "Fill in all fields correctly to join.",
+  agree: ["By joining, you agree to be contacted about Algova as described in our ", "Privacy Policy", "."],
+  risk: "Investments in the securities market are subject to market risks.",
+  next: {
+    title: "What Happens Next?",
+    subtitle: "From waitlist to your first trade",
+    steps: [
+      ["Join the waitlist", "Share your name, mobile number, stock broker and approximate investment budget."],
+      ["We reach out", "Our team contacts you when your spot opens and answers any questions."],
+      ["Set up & connect", "Install the app, sign up, and securely connect your broker account."],
+    ] as [string, string][],
+  },
+};
+
+const hi: typeof en = {
+  hero: { title: "वेटलिस्ट जॉइन करें", subtitle: "Algova के साथ आसान एल्गो ट्रेडिंग का अनुभव करने वाले पहले लोगों में शामिल हों।" },
+  why: "जल्दी क्यों जॉइन करें?",
+  whySub: "हमारे पहले सदस्यों के लिए खास फ़ायदे।",
+  perks: [
+    ["अर्ली एक्सेस", "नई जगहें खुलते ही Algova इस्तेमाल करने वाले पहले लोगों में शामिल हों।"],
+    ["फ्री कॉइन्स", "फ्री जॉइनिंग कॉइन्स के लिए वेटलिस्ट सदस्य सबसे आगे होते हैं।"],
+    ["जॉइनिंग कूपन", "हमारी फ्री शुरुआती सर्विस अवधि के लिए एक कूपन।"],
+    ["गाइडेड ऑनबोर्डिंग", "ब्रोकर जोड़ने और सेटअप करने में हमारी टीम आपकी मदद करती है।"],
+  ],
+  privacy: "आपकी जानकारी का उपयोग सिर्फ़ Algova के बारे में आपसे संपर्क करने के लिए होता है।",
+  doneTitle: "आप लिस्ट में शामिल हो गए!",
+  doneText: "आपकी रुचि के लिए धन्यवाद। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+  broker: "आपका स्टॉक ब्रोकर",
+  brokerPlaceholder: "अपना ब्रोकर चुनें",
+  brokerOther: "अन्य",
+  brokerNone: "अभी डीमैट अकाउंट नहीं है",
+  budget: "अनुमानित निवेश बजट",
+  budgetAbove: "₹10L से ज़्यादा",
+  budgetNotes: ["शुरुआत", "बढ़ते हुए", "स्थापित", "एडवांस्ड", "प्रीमियम"],
+  err: { broker: "कृपया अपना स्टॉक ब्रोकर चुनें।", budget: "कृपया अपना निवेश बजट चुनें।" },
+  join: "वेटलिस्ट जॉइन करें",
+  incomplete: "जॉइन करने के लिए सभी फ़ील्ड सही से भरें।",
+  agree: ["जॉइन करके आप सहमत होते हैं कि हमारी ", "प्राइवेसी पॉलिसी", " के अनुसार Algova के बारे में आपसे संपर्क किया जा सकता है।"],
+  risk: "प्रतिभूति बाज़ार में निवेश बाज़ार जोखिमों के अधीन है।",
+  next: {
+    title: "आगे क्या होगा?",
+    subtitle: "वेटलिस्ट से आपके पहले ट्रेड तक",
+    steps: [
+      ["वेटलिस्ट जॉइन करें", "अपना नाम, मोबाइल नंबर, स्टॉक ब्रोकर और अनुमानित निवेश बजट बताएँ।"],
+      ["हम संपर्क करेंगे", "आपकी जगह खुलते ही हमारी टीम आपसे संपर्क करेगी और आपके सवालों के जवाब देगी।"],
+      ["सेटअप करें और जोड़ें", "ऐप इंस्टॉल करें, साइन अप करें और अपना ब्रोकर अकाउंट सुरक्षित रूप से जोड़ें।"],
+    ],
+  },
+};
+
+const mr: typeof en = {
+  hero: { title: "वेटलिस्टमध्ये सामील व्हा", subtitle: "Algova सोबत सहज अल्गो ट्रेडिंगचा अनुभव घेणाऱ्या पहिल्या लोकांपैकी एक व्हा." },
+  why: "लवकर का सामील व्हावे?",
+  whySub: "आमच्या पहिल्या सदस्यांसाठी खास फायदे.",
+  perks: [
+    ["अर्ली ॲक्सेस", "नवीन जागा उघडताच Algova वापरणाऱ्या पहिल्या लोकांपैकी एक व्हा."],
+    ["मोफत कॉइन्स", "मोफत जॉइनिंग कॉइन्ससाठी वेटलिस्ट सदस्य सर्वात पुढे असतात."],
+    ["जॉइनिंग कूपन", "आमच्या मोफत सुरुवातीच्या सर्व्हिस कालावधीसाठी कूपन."],
+    ["मार्गदर्शित ऑनबोर्डिंग", "ब्रोकर जोडण्यासाठी आणि सेटअपसाठी आमची टीम तुम्हाला मदत करते."],
+  ],
+  privacy: "तुमची माहिती फक्त Algova बद्दल तुमच्याशी संपर्क साधण्यासाठी वापरली जाते.",
+  doneTitle: "तुम्ही यादीत सामील झालात!",
+  doneText: "तुमच्या रुचीबद्दल धन्यवाद. आमची टीम लवकरच तुमच्याशी संपर्क करेल.",
+  broker: "तुमचा स्टॉक ब्रोकर",
+  brokerPlaceholder: "तुमचा ब्रोकर निवडा",
+  brokerOther: "इतर",
+  brokerNone: "अजून डीमॅट अकाउंट नाही",
+  budget: "अंदाजे गुंतवणूक बजेट",
+  budgetAbove: "₹10L पेक्षा जास्त",
+  budgetNotes: ["सुरुवात", "वाढते", "स्थिर", "ॲडव्हान्स्ड", "प्रीमियम"],
+  err: { broker: "कृपया तुमचा स्टॉक ब्रोकर निवडा.", budget: "कृपया तुमचे गुंतवणूक बजेट निवडा." },
+  join: "वेटलिस्टमध्ये सामील व्हा",
+  incomplete: "सामील होण्यासाठी सर्व फील्ड योग्यरित्या भरा.",
+  agree: ["सामील होऊन तुम्ही मान्य करता की आमच्या ", "गोपनीयता धोरणात", " सांगितल्यानुसार Algova बद्दल तुमच्याशी संपर्क साधला जाऊ शकतो."],
+  risk: "सिक्युरिटीज मार्केटमधील गुंतवणूक बाजारातील जोखमींच्या अधीन आहे.",
+  next: {
+    title: "पुढे काय होईल?",
+    subtitle: "वेटलिस्टपासून तुमच्या पहिल्या ट्रेडपर्यंत",
+    steps: [
+      ["वेटलिस्टमध्ये सामील व्हा", "तुमचे नाव, मोबाइल नंबर, स्टॉक ब्रोकर आणि अंदाजे गुंतवणूक बजेट सांगा."],
+      ["आम्ही संपर्क करू", "तुमची जागा उघडताच आमची टीम तुमच्याशी संपर्क करेल आणि तुमच्या प्रश्नांची उत्तरे देईल."],
+      ["सेटअप करा आणि जोडा", "ॲप इन्स्टॉल करा, साइन अप करा आणि तुमचे ब्रोकर अकाउंट सुरक्षितपणे जोडा."],
+    ],
+  },
+};
+
+export default { en, hi, mr };

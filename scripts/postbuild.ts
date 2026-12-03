@@ -1,16 +1,23 @@
 // Called from buildEnd in react-router.config.ts: sitemap.xml, robots.txt, and redirect stubs so
 // old .html URLs (already indexed by Google) land on the new clean URLs.
 import { existsSync, copyFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { PAGES, REMOVED, SITE_URL, canonical, href } from "../app/site";
+import { LANGS, PAGES, REMOVED, SITE_URL, canonical, href, withLang } from "../app/site";
 
 export default function postbuild(out: string) {
 const today = new Date().toISOString().slice(0, 10);
 
+// Translated pages list their language versions; legal pages exist only in English (other-language copies point to it).
+const urls = PAGES.flatMap((p) =>
+  (p.legal ? (["en"] as const) : LANGS).map((lang) => {
+    const alt = p.legal ? "" : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${canonical(withLang(p.path, l))}"/>`).join("");
+    return `  <url><loc>${canonical(withLang(p.path, lang))}</loc>${alt}<lastmod>${today}</lastmod><priority>${p.path === "/" ? "1.0" : "0.8"}</priority></url>`;
+  }),
+);
 writeFileSync(
   `${out}/sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${canonical(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.path === "/" ? "1.0" : "0.8"}</priority></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
 </urlset>
 `,
 );
@@ -40,5 +47,5 @@ for (const r of REMOVED) {
 const fallback = `${out}/__spa-fallback.html`;
 if (existsSync(fallback)) copyFileSync(fallback, `${out}/404.html`);
 
-console.log(`postbuild: sitemap (${PAGES.length} URLs), robots.txt, legacy redirects`);
+console.log(`postbuild: sitemap (${urls.length} URLs), robots.txt, legacy redirects`);
 }

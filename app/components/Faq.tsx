@@ -6,7 +6,7 @@ export type QA = [question: string, answer: string];
 export default function Faq({ items, title }: { items: QA[]; title?: string }) {
   return (
     <div>
-      {title && <h3 className="mb-2 text-base font-semibold text-zinc-900 dark:text-white">{title}</h3>}
+      {title && <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">{title}</h3>}
       {items.map(([q, a]) => (
         <details key={q} className="group border-b border-zinc-200 dark:border-zinc-800">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-zinc-900 dark:text-zinc-100 [&::-webkit-details-marker]:hidden">
