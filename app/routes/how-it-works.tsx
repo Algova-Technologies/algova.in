@@ -190,7 +190,7 @@ export default function HowItWorks() {
       <CtaTiles title="Have everything? Join now" />
 
       <Section title="Our Work Ethics" subtitle="At Algova, work ethics are our utmost priority.">
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           <Card icon={Microscope} title="Our Research Philosophy">
             <dl className="space-y-3">
               <div><dt className="font-semibold text-zinc-700 dark:text-zinc-200">Fundamentals</dt><dd>Deep study of the company profile.</dd></div>

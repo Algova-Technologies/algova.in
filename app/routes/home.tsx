@@ -1,4 +1,4 @@
-import { Atom, BadgeCheck, Brain, BriefcaseBusiness, ChartColumn, Check, Crosshair, Eye, FileText, FlaskConical, Gem, GraduationCap, HeartHandshake, Layers, ShieldCheck, ShieldHalf, Headset, LifeBuoy, Plug, Rocket, Send, Sparkles, Sprout, Target, Wallet, WandSparkles, Workflow, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
+import { Atom, BadgeCheck, BriefcaseBusiness, ChartColumn, Check, Crosshair, FileText, Gem, GraduationCap, HeartHandshake, ShieldCheck, ShieldHalf, Headset, LifeBuoy, Plug, Rocket, Send, Sparkles, Sprout, Wallet, WandSparkles, Workflow, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
 import Button from "../components/Button";
 import Faq, { faqLd, type QA } from "../components/Faq";
 import Steps from "../components/Steps";
@@ -8,6 +8,7 @@ import FeatureBox from "../components/FeatureBox";
 import { CtaGlow, CtaMarquee, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { GET_STARTED_URL, seo } from "../site";
+import { PILLARS } from "../pillars";
 
 const HOME_FAQ: QA[] = [
   ["What is Algova?", "Algova is an automated algo trading platform. Once you connect your stock broker account, Algova's research-backed algorithms place and manage trades for you, with full reports on every trade."],
@@ -35,15 +36,6 @@ const ADVANTAGES = [
   "Improved Order Placement",
   "Enhanced Market Monitoring",
   "Risk Control",
-];
-
-const PILLARS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Brain, title: "Intense Research", text: "Every strategy is backed by thorough research." },
-  { icon: Target, title: "Optimal Strategies", text: "Carefully designed strategies, tuned and reviewed regularly." },
-  { icon: ShieldCheck, title: "Risk Management", text: "Position sizing and risk limits are built into every strategy." },
-  { icon: FlaskConical, title: "Backtesting", text: "Strategies are tested on historical data and shadow-traded before going live." },
-  { icon: Layers, title: "No Strategy Selection", text: "We choose, test and update the strategies, so you don't have to." },
-  { icon: Eye, title: "Complete Transparency", text: "Trade history, performance and daily, weekly and monthly reports in the app." },
 ];
 
 const SERVICES = [
@@ -147,7 +139,7 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           <Card title="Reliable Income Source">Build a part-time income stream alongside your main work.</Card>
           <Card title="Made for Everyone">The same care for every customer, from first-time investors to businesses.</Card>
           <Card title="Transparent Operations">Every trade and decision is visible to you.</Card>
@@ -175,7 +167,7 @@ export default function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WHY.map((w) => <FeatureBox key={w.title} {...w} />)}
         </div>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
             <Card icon={HeartHandshake} title="Empowering Your Financial Journey with Algova">
               Algova trades for you using research-backed strategies, whether you are new to investing or experienced.
             </Card>
@@ -195,7 +187,7 @@ export default function Home() {
           <p>Algo Trading, or Algorithmic Trading, revolutionizes investment strategies by using sophisticated algorithms to execute trades at unparalleled speed and efficiency.</p>
           <p>This technology-driven approach minimizes human error and maximizes profit potential, making it an ideal solution for investors seeking to leverage market trends without the need for constant monitoring. Embrace the future of trading with Algo Trading, where precision, speed, and strategic automation unlock new realms of financial opportunity.</p>
         </div>
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           <Card title="Efficient and Fast" icon={Rocket}>Trades are placed in fractions of a second, without emotional delays.</Card>
           <Card title="Increased Accuracy" icon={Crosshair}>Orders follow predefined rules, removing manual entry mistakes.</Card>
           <Card title="Diversification and Risk Management" icon={ShieldHalf}>Spreading across strategies and instruments helps manage risk.</Card>
@@ -220,7 +212,7 @@ export default function Home() {
       </Section>
 
       <Section id="services" title="Services" subtitle="The effortless magical world of Algova">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {SERVICES.map(({ icon, title, text }) => (
             <Card key={title} title={title} icon={icon}>{text}</Card>
           ))}

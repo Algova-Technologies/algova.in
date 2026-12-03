@@ -1,4 +1,4 @@
-import { BadgeCheck, CircleX, Cpu, Eye, Heart, Rocket, Scale, Users } from "lucide-react";
+import { BadgeCheck, CircleX, Cpu, Eye, Rocket, Scale, Users } from "lucide-react";
 import Faq, { faqLd, type QA } from "../components/Faq";
 import Card from "../components/Card";
 import CheckList from "../components/CheckList";
@@ -7,6 +7,7 @@ import PageHero from "../components/PageHero";
 import { CtaGlow, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
 import { seo } from "../site";
+import { PILLARS } from "../pillars";
 
 const FAQ: QA[] = [
   ["Is Algova a broker?", "No. Algova is an algo trading platform that connects to your existing stock broker account. Your trades are placed through your broker and your funds stay in your broker account."],
@@ -56,15 +57,6 @@ const VISION = [
 ];
 
 
-const POINTS = [
-  { title: "Intense Research", text: "Algo trading strategies and decisions are supported by thorough and comprehensive research, ensuring a solid foundation for trading success." },
-  { title: "Optimal Strategies", text: "Algo trading platforms provide access to carefully designed and fine-tuned trading strategies to maximize profitability and minimize risk." },
-  { title: "Risk Management", text: "We use a combination of risk management tools that give you a sense of security and confidence in investing with us, so we can protect your capital and maintain a sustainable trading strategy." },
-  { title: "Backtesting", text: "Algova has one of the best built-in backtesting (shadow trading) tools: it evaluates trading strategies by simulating them on historical data, giving valuable insight into their potential performance." },
-  { title: "No Strategy Selection", text: "We handle the strategy selection for you - we have thoroughly researched, tested, and implemented the best strategies, which we continuously update for optimal performance." },
-  { title: "Complete Transparency", text: "We provide easy access to all relevant data, including trade history, strategy performance, account performance, and detailed daily, weekly and monthly reports in a user-friendly format." },
-];
-
 export default function About() {
   return (
     <>
@@ -107,7 +99,7 @@ export default function About() {
 
       <Section title="Why Trust Algova" subtitle="Algova is here for you and for everyone around you">
         <div className="grid gap-8 md:grid-cols-2">
-          {POINTS.map((p) => <IconBox key={p.title} icon={Heart} title={p.title}>{p.text}</IconBox>)}
+          {PILLARS.map((p) => <IconBox key={p.title} icon={p.icon} title={p.title}>{p.text}</IconBox>)}
         </div>
       </Section>
 
