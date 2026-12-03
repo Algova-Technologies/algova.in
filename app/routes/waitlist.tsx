@@ -125,11 +125,11 @@ export default function Waitlist() {
                   <legend className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                     Approximate Investment Budget <span className="text-zinc-400">*</span>
                   </legend>
-                  <div className="grid grid-cols-6 gap-2 sm:gap-3">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-6 sm:gap-3">
                     {BUDGETS.map(({ icon: Icon, label, note, value }) => (
                       <label
                         key={value}
-                        className="group relative col-span-2 flex cursor-pointer flex-col items-center first:col-span-3 nth-2:col-span-3 gap-2 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10"
+                        className="group relative flex cursor-pointer flex-col items-center gap-2 last:col-span-2 sm:col-span-2 sm:first:col-span-3 sm:nth-2:col-span-3 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10"
                       >
                         <input
                           type="radio"

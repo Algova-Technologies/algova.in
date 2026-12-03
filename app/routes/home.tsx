@@ -38,18 +38,18 @@ const ADVANTAGES = [
 ];
 
 const PILLARS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Brain, title: "Intense Research", text: "Algo trading strategies and decisions are supported by thorough and comprehensive research, ensuring a solid foundation for trading success." },
-  { icon: Target, title: "Optimal Strategies", text: "Algo trading platforms provide access to carefully designed and fine-tuned trading strategies to maximize profitability and minimize risk." },
-  { icon: ShieldCheck, title: "Risk Management", text: "We use a combination of risk management tools that give you a sense of security and confidence in investing with us, so we can protect your capital and maintain a sustainable trading strategy." },
-  { icon: FlaskConical, title: "Backtesting", text: "Algova has one of the best built-in backtesting (shadow trading) tools: it evaluates trading strategies by simulating them on historical data, giving valuable insight into their potential performance." },
-  { icon: Layers, title: "No Strategy Selection", text: "We handle the strategy selection for you - we have thoroughly researched, tested, and implemented the best strategies, which we continuously update for optimal performance." },
-  { icon: Eye, title: "Complete Transparency", text: "We provide easy access to all relevant data, including trade history, strategy performance, account performance, and detailed daily, weekly and monthly reports in a user-friendly format." },
+  { icon: Brain, title: "Intense Research", text: "Every strategy is backed by thorough research." },
+  { icon: Target, title: "Optimal Strategies", text: "Carefully designed strategies, tuned and reviewed regularly." },
+  { icon: ShieldCheck, title: "Risk Management", text: "Position sizing and risk limits are built into every strategy." },
+  { icon: FlaskConical, title: "Backtesting", text: "Strategies are tested on historical data and shadow-traded before going live." },
+  { icon: Layers, title: "No Strategy Selection", text: "We choose, test and update the strategies, so you don't have to." },
+  { icon: Eye, title: "Complete Transparency", text: "Trade history, performance and daily, weekly and monthly reports in the app." },
 ];
 
 const SERVICES = [
-  { icon: ChartColumn, title: "Best Trading Engine", text: "A powerful algo trading engine built on distributed architecture with multiple data providers around the world in Stocks. So you get the best possible automated trading experience." },
-  { icon: WandSparkles, title: "Algo Trading Magic", text: "Algorithms that are designed to execute trades based on predefined criteria, such as price movements or market trends, without the need for human intervention." },
-  { icon: ChartNoAxesCombined, title: "Rigorous Backtesting", text: "Rigorous backtesting is a critical process in finance where trading strategies are tested using historical data to determine their viability and effectiveness." },
+  { icon: ChartColumn, title: "Best Trading Engine", text: "A distributed engine fed by multiple market data providers." },
+  { icon: WandSparkles, title: "Algo Trading Magic", text: "Trades run on predefined rules for price and trend, with no manual steps." },
+  { icon: ChartNoAxesCombined, title: "Rigorous Backtesting", text: "Every strategy is tested against historical data before it trades." },
 ];
 
 const GLANCE: [LucideIcon, string][] = [
@@ -148,9 +148,9 @@ export default function Home() {
           </ul>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          <Card title="Reliable Income Source">We will help you establish a reliable part-time income source, so you always have a reliable financial companion.</Card>
-          <Card title="Made for Everyone">We serve each customer with the same care and love, from small individual investors to large corporate clients.</Card>
-          <Card title="Transparent Operations">Transparent Operations ensure all trading activities and decisions are open and clear to our clients, fostering trust at the highest level of integrity and accountability.</Card>
+          <Card title="Reliable Income Source">Build a part-time income stream alongside your main work.</Card>
+          <Card title="Made for Everyone">The same care for every customer, from first-time investors to businesses.</Card>
+          <Card title="Transparent Operations">Every trade and decision is visible to you.</Card>
         </div>
       </Section>
 
@@ -177,13 +177,13 @@ export default function Home() {
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <Card icon={HeartHandshake} title="Empowering Your Financial Journey with Algova">
-              Embark on a transformative financial journey with Algova, where your trust is rewarded with remarkable wealth growth opportunities. Our commitment to advanced Algo Trading technology sets us apart, enabling you to harness the power of the stock exchange for consistent earnings. Whether you're looking for a side income or a primary livelihood, Algova is designed for novices and seasoned investors alike.
+              Algova trades for you using research-backed strategies, whether you are new to investing or experienced.
             </Card>
             <Card icon={BadgeCheck} title="A Reliable Partner for Steady Income">
-              At Algova, we understand the value of trust and reliability in financial investments. Our dedicated team works tirelessly to ensure that our Algo Trading strategies are finely tuned to the dynamic nature of the stock market, offering you a steady and reliable source of income. Our technology-driven approach minimizes risks and maximizes returns, allowing you to enjoy a worry-free investment experience.
+              Our team keeps strategies tuned to changing market conditions, with risk controls built in.
             </Card>
             <Card icon={Sparkles} title="Innovative Technology, Minimal Effort">
-              Choosing Algova means choosing innovation and ease. Our cutting-edge Algo Trading technology does the heavy lifting for you, analyzing market trends and executing trades at optimal times to ensure the best possible outcomes. This magical trading process requires no effort on your part, making it the perfect solution for those without stock trading knowledge or the time for market analysis.
+              Algova analyses the market and places trades for you. No trading knowledge or screen time needed.
             </Card>
         </div>
       </Section>
@@ -196,9 +196,9 @@ export default function Home() {
           <p>This technology-driven approach minimizes human error and maximizes profit potential, making it an ideal solution for investors seeking to leverage market trends without the need for constant monitoring. Embrace the future of trading with Algo Trading, where precision, speed, and strategic automation unlock new realms of financial opportunity.</p>
         </div>
         <div className="grid gap-6 lg:grid-cols-3">
-          <Card title="Efficient and Fast" icon={Rocket}>Algo trading enables efficient and fast execution of trades, taking advantage of market opportunities and minimizing the impact of human emotions or delays.</Card>
-          <Card title="Increased Accuracy" icon={Crosshair}>Algo trading eliminates the potential for human errors in manual trading, ensuring precise and accurate trade execution based on predefined algorithms.</Card>
-          <Card title="Diversification and Risk Management" icon={ShieldHalf}>Algo trading allows for diversification across multiple strategies, markets, and instruments, reducing risk and enhancing overall portfolio performance.</Card>
+          <Card title="Efficient and Fast" icon={Rocket}>Trades are placed in fractions of a second, without emotional delays.</Card>
+          <Card title="Increased Accuracy" icon={Crosshair}>Orders follow predefined rules, removing manual entry mistakes.</Card>
+          <Card title="Diversification and Risk Management" icon={ShieldHalf}>Spreading across strategies and instruments helps manage risk.</Card>
         </div>
       </Section>
 
