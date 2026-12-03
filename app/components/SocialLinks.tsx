@@ -22,9 +22,9 @@ const ICONS = {
 
 export default function SocialLinks() {
   return (
-    <div className="flex gap-4">
+    <div className="-ml-2 flex gap-1">
       {(Object.keys(SOCIAL) as (keyof typeof SOCIAL)[]).map((k) => (
-        <a key={k} href={SOCIAL[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="text-zinc-400 transition hover:text-zinc-900 dark:hover:text-white">
+        <a key={k} href={SOCIAL[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="p-2 text-zinc-400 transition hover:text-zinc-900 dark:hover:text-white">
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             {ICONS[k]}
           </svg>

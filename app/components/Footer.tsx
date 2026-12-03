@@ -18,10 +18,10 @@ export default function Footer() {
         {LINK_GROUPS.map((g) => (
           <div key={g.title}>
             <h4 className="mb-3 text-sm font-medium text-zinc-900 dark:text-white">{g.title}</h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               {g.links.map((l) => (
                 <li key={l.label}>
-                  <SmartLink to={l.to} className="text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
+                  <SmartLink to={l.to} className="inline-block py-1.5 text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
                     {l.label}
                   </SmartLink>
                 </li>

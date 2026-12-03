@@ -2,7 +2,7 @@ type Props = { id?: string; title?: string; subtitle?: string; className?: strin
 
 export default function Section({ id, title, subtitle, className = "", children }: Props) {
   return (
-    <section id={id} className={`scroll-mt-20 px-5 py-20 md:py-24 ${className}`}>
+    <section id={id} className={`scroll-mt-20 px-5 py-14 md:py-24 ${className}`}>
       <div className="mx-auto max-w-6xl">
         {title && (
           <header className="mx-auto mb-12 max-w-2xl text-center md:mb-14">

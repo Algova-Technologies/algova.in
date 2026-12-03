@@ -273,7 +273,7 @@ export default function PrivacyPolicy() {
         </p>
       }
       summary={[
-        "We collect only the information needed to provide our Services, such as your name, mobile number and email address.",
+        "We collect only the information needed to provide our Services, such as your name and mobile number.",
         "We never ask for or store your broker password, PIN or OTP, and we never hold your funds.",
         "We do not sell or rent your personal data.",
         "You can request access to, correction of or deletion of your data at any time.",

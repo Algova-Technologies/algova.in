@@ -244,7 +244,7 @@ export default function Contact() {
             <ul className="list-disc space-y-2 pl-5">{SEC_RULES.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
         </div>
-        <p className="mx-auto mt-8 max-w-3xl text-center text-zinc-500 dark:text-zinc-400">
+        <p className="mx-auto mt-8 max-w-3xl text-left text-zinc-500 sm:text-center dark:text-zinc-400">
           Report through the form above with "Security report" as the topic, including affected URLs or screens, impact and
           reproduction steps. We will acknowledge your report, keep you updated, credit valid findings if you wish, and will not
           pursue legal action against researchers acting in good faith under this policy. Please do not disclose issues publicly

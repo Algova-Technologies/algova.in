@@ -71,7 +71,7 @@ export default function About() {
       <PageHero title="About Algova" subtitle="We empower people to earn financial freedom hassle-free" />
 
       <Section title="Who We Are" subtitle="Making algo trading accessible to everyone">
-        <div className="mx-auto max-w-4xl space-y-4 text-center text-lg leading-8 text-zinc-500 dark:text-zinc-400">
+        <div className="mx-auto max-w-4xl space-y-4 text-left text-base leading-7 text-zinc-500 sm:text-center sm:text-lg sm:leading-8 dark:text-zinc-400">
           <p>
             Algova is a product of <b className="text-zinc-700 dark:text-zinc-200">Algova Investments Ltd.</b>, built in India
             with a simple belief: the speed, precision and discipline of algorithmic trading should not be limited to large

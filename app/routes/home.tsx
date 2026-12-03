@@ -104,7 +104,7 @@ function HeroPreview() {
 export default function Home() {
   return (
     <>
-      <section className="hero-bg px-5 pt-32 pb-16 md:pt-40 md:pb-24">
+      <section className="hero-bg overflow-x-clip px-5 pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div className="text-center lg:text-left">
             <h1 className="text-5xl font-semibold tracking-tight text-zinc-900 md:text-7xl dark:text-white">
@@ -120,8 +120,8 @@ export default function Home() {
                 How it works
               </SmartLink>
             </div>
-            <p className="mt-8 flex items-center justify-center gap-2 text-xs text-zinc-500 lg:justify-start">
-              <ShieldCheck className="size-4 text-emerald-500" /> Your funds always stay in your own broker account.
+            <p className="mt-8 text-xs text-zinc-500">
+              <ShieldCheck className="mr-1.5 inline size-4 align-[-4px] text-emerald-500" />Your funds always stay in your own broker account.
             </p>
           </div>
           <HeroPreview />
@@ -191,7 +191,7 @@ export default function Home() {
       <CtaTiles />
 
       <Section id="algo-trading" title="Algo Trading" subtitle="What is Algo Trading and its Benefits">
-        <div className="mx-auto mb-10 max-w-4xl space-y-4 text-center text-lg leading-8 text-zinc-500 dark:text-zinc-400">
+        <div className="mx-auto mb-10 max-w-4xl space-y-4 text-left text-base leading-7 text-zinc-500 sm:text-center sm:text-lg sm:leading-8 dark:text-zinc-400">
           <p>Algo Trading, or Algorithmic Trading, revolutionizes investment strategies by using sophisticated algorithms to execute trades at unparalleled speed and efficiency.</p>
           <p>This technology-driven approach minimizes human error and maximizes profit potential, making it an ideal solution for investors seeking to leverage market trends without the need for constant monitoring. Embrace the future of trading with Algo Trading, where precision, speed, and strategic automation unlock new realms of financial opportunity.</p>
         </div>
@@ -203,7 +203,7 @@ export default function Home() {
       </Section>
 
       <Section id="advantages" title="Taking Advantage of Algo Trading" subtitle="Algova is built around algo trading technology">
-        <p className="mx-auto mb-10 max-w-4xl text-center text-zinc-500 dark:text-zinc-400">
+        <p className="mx-auto mb-10 max-w-4xl text-left text-zinc-500 sm:text-center dark:text-zinc-400">
           Algo Trading offers the definitive edge in financial markets, combining high-speed trade execution with advanced analytics to reduce risks and enhance profitability. Experience the advantages of precision, efficiency, and automated strategy optimization that transform investment outcomes.
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
