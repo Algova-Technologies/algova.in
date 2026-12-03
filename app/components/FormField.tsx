@@ -4,7 +4,7 @@ import { useT } from "../i18n";
 import COMMON from "../content/common";
 
 export const inputClass =
-  "w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-brand focus:ring-4 focus:ring-brand/10 aria-invalid:border-red-400 aria-invalid:focus:ring-red-500/10 dark:border-zinc-800 dark:aria-invalid:border-red-500/70 dark:bg-zinc-900 dark:text-zinc-100";
+  "w-full rounded-xl border border-zinc-200 bg-white appearance-none px-3.5 py-2.5 text-base text-zinc-900 outline-none sm:text-sm transition placeholder:text-zinc-400 focus:border-brand focus:ring-4 focus:ring-brand/10 aria-invalid:border-red-400 aria-invalid:focus:ring-red-500/10 dark:border-zinc-800 dark:aria-invalid:border-red-500/70 dark:bg-zinc-900 dark:text-zinc-100";
 
 // Shared field rules: return an error message, or undefined when valid. Firestore rules repeat the essential checks.
 type Msgs = (typeof COMMON)["en"]["form"];

@@ -9,7 +9,7 @@ export default function ThemeToggle() {
   useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
 
   const toggle = () => {
-    const next = !dark;
+    const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.theme = next ? "dark" : "light";

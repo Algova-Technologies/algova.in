@@ -33,8 +33,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="bg-white text-base text-zinc-600 antialiased dark:bg-zinc-950 dark:text-zinc-400">
+        <a href="#main" className="sr-only z-[60] rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 dark:bg-white dark:text-zinc-900">
+          {useT(COMMON).skip}
+        </a>
         <Header />
-        <main>
+        <main id="main" tabIndex={-1} className="outline-none">
           {children}
           <CallToAction />
           <ContactCards />

@@ -25,7 +25,7 @@ export default function SocialLinks() {
     <div className="-ml-2 flex gap-1">
       {(Object.keys(SOCIAL) as (keyof typeof SOCIAL)[]).map((k) => (
         <a key={k} href={SOCIAL[k]} target="_blank" rel="noopener noreferrer" aria-label={k} className="p-2 text-zinc-400 transition hover:text-zinc-900 dark:hover:text-white">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             {ICONS[k]}
           </svg>
         </a>

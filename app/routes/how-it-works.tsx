@@ -37,14 +37,26 @@ export default function HowItWorks() {
     return () => clearTimeout(timer);
   }, [active, auto]);
 
+  // Auto-advancing content must not move for visitors who asked for reduced motion (WCAG 2.2.2).
+  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false); }, []);
+
   const pick = (i: number) => (setActive(i), setAuto(false));
+  // ARIA tabs pattern: arrows, Home and End move between tabs.
+  const onKey = (e: React.KeyboardEvent) => {
+    const n = STEPS.length;
+    const i = { ArrowRight: active + 1, ArrowLeft: active - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (i === undefined) return;
+    e.preventDefault();
+    pick(i % n);
+    document.getElementById(`tab-${i % n}`)?.focus();
+  };
 
   return (
     <>
       <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />
 
       <Section title={t.steps.title} subtitle={t.steps.subtitle} className="pt-4 md:pt-6">
-        <div role="tablist" aria-label={t.steps.tablist} className="relative mx-auto mb-10 grid max-w-3xl grid-cols-3 gap-3">
+        <div role="tablist" aria-label={t.steps.tablist} onKeyDown={onKey} className="relative mx-auto mb-10 grid max-w-3xl grid-cols-3 gap-3">
           <span aria-hidden className="absolute top-7 right-[16.66%] left-[16.66%] -z-10 h-0.5 bg-zinc-200 dark:bg-zinc-800">
             <span className="block h-full bg-brand transition-all duration-500 dark:bg-indigo-400" style={{ width: `${(active / (STEPS.length - 1)) * 100}%` }} />
           </span>
@@ -55,7 +67,9 @@ export default function HowItWorks() {
                 key={i}
                 role="tab"
                 id={`tab-${i}`}
+                type="button"
                 aria-selected={on}
+                tabIndex={on ? 0 : -1}
                 aria-controls={`panel-${i}`}
                 onClick={() => pick(i)}
                 className="group flex flex-col items-center gap-3 rounded-2xl p-2 outline-none focus-visible:ring-4 focus-visible:ring-brand/20"

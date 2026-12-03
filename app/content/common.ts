@@ -5,6 +5,7 @@ const en = {
   nav: { join: "Join Waitlist", language: "Language", openMenu: "Open menu", closeMenu: "Close menu", home: "Algova home", how: "How it Works?" },
   theme: { light: "Switch to light theme", dark: "Switch to dark theme" },
   backToTop: "Back to top",
+  skip: "Skip to content",
   footer: {
     tagline: "Automated algo trading for everyone. Connect. Invest. Relax.",
     groups: { company: "Company", assistance: "Assistance", policy: "Policy" },
@@ -91,6 +92,7 @@ const hi: typeof en = {
   nav: { join: "वेटलिस्ट जॉइन करें", language: "भाषा", openMenu: "मेन्यू खोलें", closeMenu: "मेन्यू बंद करें", home: "Algova होम", how: "यह कैसे काम करता है?" },
   theme: { light: "लाइट थीम पर जाएँ", dark: "डार्क थीम पर जाएँ" },
   backToTop: "ऊपर जाएँ",
+  skip: "मुख्य सामग्री पर जाएँ",
   footer: {
     tagline: "सभी के लिए ऑटोमेटेड एल्गो ट्रेडिंग। जुड़ें। निवेश करें। आराम करें।",
     groups: { company: "कंपनी", assistance: "सहायता", policy: "नीतियाँ" },
@@ -177,6 +179,7 @@ const mr: typeof en = {
   nav: { join: "वेटलिस्टमध्ये सामील व्हा", language: "भाषा", openMenu: "मेनू उघडा", closeMenu: "मेनू बंद करा", home: "Algova होम", how: "हे कसे काम करते?" },
   theme: { light: "लाइट थीम वापरा", dark: "डार्क थीम वापरा" },
   backToTop: "वर जा",
+  skip: "मुख्य मजकुराकडे जा",
   footer: {
     tagline: "सर्वांसाठी ऑटोमेटेड अल्गो ट्रेडिंग. जोडा. गुंतवा. निश्चिंत राहा.",
     groups: { company: "कंपनी", assistance: "सहाय्य", policy: "धोरणे" },

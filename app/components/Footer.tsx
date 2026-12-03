@@ -10,8 +10,8 @@ export default function Footer() {
   const t = useT(COMMON).footer;
   return (
     <footer className="border-t border-zinc-200 px-5 pt-16 pb-10 dark:border-zinc-800">
-      <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-3 lg:grid-cols-[2fr_repeat(3,1fr)]">
-        <div className="space-y-4 sm:col-span-3 lg:col-span-1">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-[2fr_repeat(3,1fr)]">
+        <div className="col-span-2 space-y-4 sm:col-span-3 lg:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm leading-6 text-zinc-500 dark:text-zinc-400">
             {t.tagline}

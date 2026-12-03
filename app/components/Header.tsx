@@ -13,15 +13,15 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 // Native <select> styled as a pill: keyboard and mobile pickers for free.
-function LangSwitch({ className = "" }: { className?: string }) {
+function LangSwitch() {
   const lang = useLang();
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const t = useT(COMMON).nav;
   return (
-    <label className={`relative flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white ${className}`}>
+    <label className={`relative flex items-center size-9 justify-center gap-1.5 rounded-full border border-zinc-200 text-sm sm:size-auto sm:px-2.5 sm:py-1.5 sm:border-transparent dark:border-zinc-700 dark:sm:border-transparent text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white has-focus-visible:outline-2 has-focus-visible:outline-brand`}>
       <Languages className="size-4" />
-      <span>{LANG_NAMES[lang]}</span>
+      <span className="hidden sm:inline">{LANG_NAMES[lang]}</span>
       <select
         aria-label={t.language}
         value={lang}
@@ -42,6 +42,12 @@ export default function Header() {
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -67,8 +73,8 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <LangSwitch className="hidden sm:flex" />
-          <ThemeToggle />
+          <LangSwitch />
+          <div className="hidden lg:block"><ThemeToggle /></div>
           <Link
             to={withLang(GET_STARTED_URL, lang)}
             className="hidden rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700 sm:block dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
@@ -83,7 +89,7 @@ export default function Header() {
             aria-controls="mobile-nav"
             aria-label={open ? t.closeMenu : t.openMenu}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
@@ -94,7 +100,7 @@ export default function Header() {
               {p === "/how-it-works" ? t.how : label(p, lang)}
             </NavLink>
           ))}
-          <LangSwitch className="self-start sm:hidden" />
+          <ThemeToggle />
           <Link to={withLang(GET_STARTED_URL, lang)} className="mt-2 rounded-full bg-zinc-900 px-4 py-2.5 text-center text-sm font-medium text-white dark:bg-white dark:text-zinc-900">
             {t.join}
           </Link>
