@@ -1,0 +1,1 @@
+import{It as e,K as t,M as n,P as r,Q as i,lt as a,xt as o,yt as s}from"./ui-Dbs6J9Ld.js";var c=[e,t,i,s,a,o],l=()=>r(n).pillars.map(([e,t],n)=>({icon:c[n],title:e,text:t}));export{l as t};
