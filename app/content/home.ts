@@ -97,7 +97,7 @@ const en = {
     business: {
       title: "Business Account",
       min: "Minimum investment ₹10,000",
-      items: ["Only pay for profitable trades", "Daily, Weekly, Monthly Reports", "Receive reports on email", "Details about current strategy", "Live Chat Support"],
+      items: ["Only pay for profitable trades", "Daily, Weekly, Monthly Reports", "Details about current strategy", "Live Chat Support"],
       rates: ["10 Coins = 1 Profitable Trade"],
     },
     strip: { text: "Pick your plan when your spot opens.", sub: "User and Business accounts are both available to waitlist members." },
