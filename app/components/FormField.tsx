@@ -1,4 +1,5 @@
-import { CircleCheck, LoaderCircle } from "lucide-react";
+import { CircleCheck, LoaderCircle, RefreshCw } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { Status } from "./useFormSubmit";
 import { useT } from "../i18n";
 import COMMON from "../content/common";
@@ -12,13 +13,15 @@ export const nameRule = (v: string, m: Msgs) =>
   !v ? m.name.empty
   : v.length < 2 || v.length > 60 ? m.name.length
   : !/^\p{L}[\p{L}\p{M}]*(?:[ .'-]+\p{L}[\p{L}\p{M}]*)*\.?$/u.test(v) ? m.name.chars
+  : !/\s/.test(v) ? m.name.full
+  : /(\p{L})\1{2}/iu.test(v) || !/[aeiouy\P{Script=Latin}]/iu.test(v.replace(/[\s.'-]/g, "")) ? m.name.fake
   : undefined;
 
 export const mobileRule = (v: string, m: Msgs) =>
   !v ? m.mobileErr.empty
   : !/^\d{10}$/.test(v) ? m.mobileErr.digits(v.length)
   : !/^[6-9]/.test(v) ? m.mobileErr.start
-  : /^(\d)\1{9}$/.test(v) ? m.mobileErr.fake
+  : /(\d)\1{6}/.test(v) || "01234567890123456789".includes(v) || "98765432109876543210".includes(v) ? m.mobileErr.fake
   : undefined;
 
 // Pass `error` to show a message under the input; give the input aria-invalid and aria-describedby={`${htmlFor}-error`}.
@@ -64,12 +67,61 @@ export function SubmitButton({ status, disabled, children }: { status: Status; d
   );
 }
 
-export function Success({ title, children }: { title: string; children: React.ReactNode }) {
+export function Success({ title, children, icon: Icon = CircleCheck, tone = "text-emerald-500" }: { title: string; children: React.ReactNode; icon?: typeof CircleCheck; tone?: string }) {
   return (
     <div className="py-8 text-center" role="status">
-      <CircleCheck className="mx-auto mb-4 size-12 text-emerald-500" />
+      <Icon className={`mx-auto mb-4 size-12 ${tone}`} />
       <h2 className="mb-2 text-xl font-semibold text-zinc-900 dark:text-white">{title}</h2>
       <p className="text-sm text-zinc-500 dark:text-zinc-400">{children}</p>
     </div>
+  );
+}
+
+// Quick maths question (+, ×, ÷) against scripted submissions. The input has no name, so its value is never sent.
+// ponytail: client-side only; a bot posting straight to Firestore skips it. Firebase App Check closes that gap.
+const digit = () => 1 + Math.floor(Math.random() * 9);
+function question(): [string, number] {
+  const a = digit(), b = digit(), op = Math.floor(Math.random() * 3);
+  return op === 0 ? [`${a} + ${b}`, a + b] : op === 1 ? [`${a} × ${b}`, a * b] : [`${a * b} ÷ ${b}`, a];
+}
+
+export function Captcha({ onValid, force }: { onValid: (ok: boolean) => void; force?: boolean }) {
+  const m = useT(COMMON).form.captcha;
+  const [q, setQ] = useState<[string, number] | null>(null); // set after hydration (prerendered page)
+  const [v, setV] = useState("");
+  const [touched, setTouched] = useState(false);
+  const refresh = () => (setQ(question()), setV(""));
+  useEffect(refresh, []);
+  const ok = !!q && v !== "" && Number(v) === q[1];
+  useEffect(() => onValid(ok), [ok]);
+  const error = touched || force ? (!v ? m.empty : ok ? undefined : m.wrong) : undefined;
+
+  return (
+    <Field htmlFor="captcha" error={error} label={m.label(q ? q[0] : "…")}>
+      <div className="flex gap-2">
+        <input
+          id="captcha"
+          value={v}
+          onChange={(e) => setV(e.target.value.replace(/\D/g, ""))}
+          onBlur={() => setTouched(true)}
+          aria-invalid={!!error}
+          aria-describedby={error ? "captcha-error" : undefined}
+          required
+          className={`${inputClass} max-w-32`}
+          inputMode="numeric"
+          maxLength={2}
+          autoComplete="off"
+          placeholder={m.answer}
+        />
+        <button
+          type="button"
+          onClick={refresh}
+          aria-label={m.refresh}
+          className="grid size-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-zinc-900 dark:border-zinc-800 dark:hover:text-white"
+        >
+          <RefreshCw className="size-4" />
+        </button>
+      </div>
+    </Field>
   );
 }

@@ -58,10 +58,13 @@ const en = {
     mobile: "Mobile Number",
     namePlaceholder: "e.g. Rahul Sharma",
     error: "Sorry, we couldn't send your details right now. Please try again in a few minutes.",
+    captcha: { label: (q: string) => `Security check: what is ${q}?`, answer: "Answer", refresh: "Show a different question", empty: "Please answer the question.", wrong: "That answer isn't right." },
     name: {
       empty: "Please enter your full name.",
       length: "Name must be 2 to 60 characters.",
       chars: "Use letters only, with spaces, dots, apostrophes or hyphens between words.",
+      full: "Please enter your first and last name.",
+      fake: "Please enter your real name.",
     },
     mobileErr: {
       empty: "Please enter your mobile number.",
@@ -145,10 +148,13 @@ const hi: typeof en = {
     mobile: "मोबाइल नंबर",
     namePlaceholder: "जैसे राहुल शर्मा",
     error: "क्षमा करें, अभी आपकी जानकारी नहीं भेजी जा सकी। कृपया कुछ मिनट बाद फिर कोशिश करें।",
+    captcha: { label: (q: string) => `सुरक्षा जाँच: ${q} कितना होता है?`, answer: "उत्तर", refresh: "दूसरा सवाल दिखाएँ", empty: "कृपया सवाल का उत्तर दें।", wrong: "यह उत्तर सही नहीं है।" },
     name: {
       empty: "कृपया अपना पूरा नाम लिखें।",
       length: "नाम 2 से 60 अक्षरों का होना चाहिए।",
       chars: "केवल अक्षरों का उपयोग करें, शब्दों के बीच स्पेस, बिंदु, एपॉस्ट्रॉफ़ी या हाइफ़न रख सकते हैं।",
+      full: "कृपया अपना पहला और अंतिम नाम लिखें।",
+      fake: "कृपया अपना असली नाम लिखें।",
     },
     mobileErr: {
       empty: "कृपया अपना मोबाइल नंबर लिखें।",
@@ -232,10 +238,13 @@ const mr: typeof en = {
     mobile: "मोबाइल नंबर",
     namePlaceholder: "उदा. राहुल शर्मा",
     error: "माफ करा, सध्या तुमची माहिती पाठवता आली नाही. कृपया काही मिनिटांनी पुन्हा प्रयत्न करा.",
+    captcha: { label: (q: string) => `सुरक्षा तपासणी: ${q} किती?`, answer: "उत्तर", refresh: "दुसरा प्रश्न दाखवा", empty: "कृपया प्रश्नाचे उत्तर द्या.", wrong: "हे उत्तर बरोबर नाही." },
     name: {
       empty: "कृपया तुमचे पूर्ण नाव लिहा.",
       length: "नाव 2 ते 60 अक्षरांचे असावे.",
       chars: "फक्त अक्षरे वापरा, शब्दांमध्ये स्पेस, पूर्णविराम, अपॉस्ट्रॉफी किंवा हायफन चालेल.",
+      full: "कृपया तुमचे पहिले आणि आडनाव लिहा.",
+      fake: "कृपया तुमचे खरे नाव लिहा.",
     },
     mobileErr: {
       empty: "कृपया तुमचा मोबाइल नंबर लिहा.",

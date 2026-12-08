@@ -1,7 +1,7 @@
-import { Check, Coins, Crown, Gem, Gift, Headset, Landmark, Lock, PiggyBank, User, Wallet, Zap, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, Check, Clock, Coins, Crown, Gem, Gift, HandHeart, Headset, Landmark, Lock, PiggyBank, User, Wallet, Zap, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import Steps from "../components/Steps";
-import { Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
+import { Captcha, Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
 import { useFormSubmit } from "../components/useFormSubmit";
 import PageHero from "../components/PageHero";
 import Section from "../components/Section";
@@ -25,10 +25,20 @@ const BUDGETS: { icon: LucideIcon; label?: string; value: string }[] = [
 // Tells us which broker integrations to prioritise. Must match firestore.rules.
 const BROKERS = ["Zerodha", "Upstox", "Angel One", "Groww", "ICICI Direct", "HDFC Securities", "Kotak Securities", "Dhan", "5paisa", "Other", "No demat account yet"];
 
+// Stored values (must match firestore.rules); labels and notes come from content/waitlist.ts in the same order.
+const TYPES: { icon: LucideIcon; value: string }[] = [
+  { icon: User, value: "Individual" },
+  { icon: BriefcaseBusiness, value: "Business" },
+  { icon: HandHeart, value: "NGO" },
+];
+
 const PERK_ICONS = [Zap, Coins, Gift, Headset];
 
-type Key = "name" | "mobile" | "broker" | "budget";
-const EMPTY: Record<Key, string> = { name: "", mobile: "", broker: "", budget: "" };
+// After a failed submit, move focus to the first field showing an error (once React has rendered the errors).
+const focusInvalid = (form: HTMLFormElement) => setTimeout(() => form.querySelector<HTMLElement>('[aria-invalid="true"], fieldset[aria-describedby] input')?.focus());
+
+type Key = "name" | "mobile" | "accountType" | "broker" | "budget";
+const EMPTY: Record<Key, string> = { name: "", mobile: "", accountType: "", broker: "", budget: "" };
 
 export default function Waitlist() {
   const t = useT(TEXT);
@@ -36,16 +46,24 @@ export default function Waitlist() {
   const RULES: Record<Key, (v: string) => string | undefined> = {
     name: (v) => nameRule(v, common),
     mobile: (v) => mobileRule(v, common),
+    accountType: (v) => (TYPES.some((x) => x.value === v) ? undefined : t.err.type),
     broker: (v) => (BROKERS.includes(v) ? undefined : t.err.broker),
     budget: (v) => (BUDGETS.some((b) => b.value === v) ? undefined : t.err.budget),
   };
   const brokerLabel = (b: string) => (b === "Other" ? t.brokerOther : b === "No demat account yet" ? t.brokerNone : b);
-  const { status, onSubmit } = useFormSubmit("waitlist", (data) => data.set("mobile", `+91${data.get("mobile")}`));
+  // The mobile number is the entry ID, so the database refuses a second sign-up from the same number.
+  const { status, onSubmit, reset } = useFormSubmit(
+    "waitlist",
+    (data) => (data.set("mobile", `+91${data.get("mobile")}`), data.set("name", String(data.get("name")).replace(/\s+/g, " "))),
+    (data) => String(data.get("mobile")).slice(-10),
+  );
+  const [human, setHuman] = useState(false);
+  const [tried, setTried] = useState(false);
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
 
   const errors = Object.fromEntries((Object.keys(RULES) as Key[]).map((k) => [k, RULES[k](values[k].trim())])) as Record<Key, string | undefined>;
-  const ready = Object.values(errors).every((e) => !e);
+  const ready = Object.values(errors).every((e) => !e) && human;
   const shown = (k: Key) => (touched[k] ? errors[k] : undefined);
   const set = (k: Key, v: string) => setValues((s) => ({ ...s, [k]: v }));
 
@@ -68,6 +86,39 @@ export default function Waitlist() {
       <Icon className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-400" />
     );
   };
+
+  // Small selectable cards (radio group) for a one-of-a-few choice.
+  const cards = ({ k, legend, items, grid, item = "" }: { k: Key; legend: string; items: { icon: LucideIcon; value: string; label: string; note: string }[]; grid: string; item?: string }) => (
+    <fieldset aria-describedby={shown(k) ? `${k}-error` : undefined}>
+      <legend className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        {legend} <span className="text-zinc-400">*</span>
+      </legend>
+      <div className={`grid gap-2 sm:gap-3 ${grid}`}>
+        {items.map(({ icon: Icon, value, label, note }) => (
+          <label
+            key={value}
+            className={`group relative flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10 ${item}`}
+          >
+            <input
+              type="radio"
+              name={k}
+              value={value}
+              checked={values[k] === value}
+              onChange={() => (set(k, value), setTouched((t) => ({ ...t, [k]: true })))}
+              className="peer sr-only"
+            />
+            <span className="grid size-10 place-items-center rounded-xl bg-zinc-100 text-zinc-500 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
+              <Icon className="size-5" />
+            </span>
+            <span className="text-xs font-semibold whitespace-nowrap text-zinc-900 sm:text-sm dark:text-white">{label}</span>
+            <span className="text-xs text-zinc-500">{note}</span>
+            <Check className="absolute top-2.5 right-2.5 size-4 scale-0 rounded-full bg-brand p-0.5 text-white transition peer-checked:scale-100 dark:bg-indigo-500" />
+          </label>
+        ))}
+      </div>
+      {shown(k) && <p id={`${k}-error`} className="mt-1.5 text-xs text-red-600 dark:text-red-400">{shown(k)}</p>}
+    </fieldset>
+  );
 
   return (
     <>
@@ -99,8 +150,24 @@ export default function Waitlist() {
           <div className="p-8 md:p-10">
             {status === "done" ? (
               <Success title={t.doneTitle}>{t.doneText}</Success>
+            ) : status === "duplicate" ? (
+              <Success title={t.dupTitle} icon={Clock} tone="text-brand dark:text-indigo-400">
+                {t.dupText}
+                <button
+                  type="button"
+                  onClick={() => (reset(), set("mobile", ""), setTouched((s) => ({ ...s, mobile: false })))}
+                  className="mt-6 block w-full text-sm font-medium text-zinc-900 underline hover:text-brand dark:text-white"
+                >
+                  {t.dupOther}
+                </button>
+              </Success>
             ) : (
-              <form onSubmit={(e) => (ready ? onSubmit(e) : e.preventDefault())} noValidate className="space-y-5">
+              <form
+                onSubmit={(e) =>
+                  ready && status !== "sending"
+                    ? onSubmit(e)
+                    : (e.preventDefault(), setTouched({ name: true, mobile: true, accountType: true, broker: true, budget: true }), setTried(true), focusInvalid(e.currentTarget))
+                } noValidate className="space-y-5">
                 <Field label={common.fullName} htmlFor="name" error={shown("name")}>
                   <div className="relative">
                     <Lead k="name" icon={User} />
@@ -126,6 +193,8 @@ export default function Waitlist() {
                   </div>
                 </Field>
 
+                {cards({ k: "accountType", legend: t.type, items: TYPES.map((x, i) => ({ ...x, label: t.types[i][0], note: t.types[i][1] })), grid: "grid-cols-3" })}
+
                 <Field label={t.broker} htmlFor="broker" error={shown("broker")}>
                   <select {...field("broker")} onChange={(e) => (set("broker", e.target.value), setTouched((t) => ({ ...t, broker: true })))} className={inputClass}>
                     <option value="" disabled>{t.brokerPlaceholder}</option>
@@ -133,39 +202,19 @@ export default function Waitlist() {
                   </select>
                 </Field>
 
-                <fieldset aria-describedby={shown("budget") ? "budget-error" : undefined}>
-                  <legend className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    {t.budget} <span className="text-zinc-400">*</span>
-                  </legend>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-6 sm:gap-3">
-                    {BUDGETS.map(({ icon: Icon, label, value }, i) => (
-                      <label
-                        key={value}
-                        className="group relative flex cursor-pointer flex-col items-center gap-2 last:col-span-2 sm:col-span-2 sm:first:col-span-3 sm:nth-2:col-span-3 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10"
-                      >
-                        <input
-                          type="radio"
-                          name="budget"
-                          value={value}
-                          checked={values.budget === value}
-                          onChange={() => (set("budget", value), setTouched((t) => ({ ...t, budget: true })))}
-                          className="peer sr-only"
-                        />
-                        <span className="grid size-10 place-items-center rounded-xl bg-zinc-100 text-zinc-500 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
-                          <Icon className="size-5" />
-                        </span>
-                        <span className="text-xs font-semibold whitespace-nowrap text-zinc-900 sm:text-sm dark:text-white">{label ?? t.budgetAbove}</span>
-                        <span className="text-xs text-zinc-500">{t.budgetNotes[i]}</span>
-                        <Check className="absolute top-2.5 right-2.5 size-4 scale-0 rounded-full bg-brand p-0.5 text-white transition peer-checked:scale-100 dark:bg-indigo-500" />
-                      </label>
-                    ))}
-                  </div>
-                  {shown("budget") && <p id="budget-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400">{shown("budget")}</p>}
-                </fieldset>
+                {cards({
+                  k: "budget",
+                  legend: t.budget,
+                  items: BUDGETS.map((b, i) => ({ ...b, label: b.label ?? t.budgetAbove, note: t.budgetNotes[i] })),
+                  grid: "grid-cols-2 sm:grid-cols-6",
+                  item: "last:col-span-2 sm:col-span-2 sm:first:col-span-3 sm:nth-2:col-span-3",
+                })}
 
+
+                <Captcha onValid={setHuman} force={tried} />
                 <Honeypot />
                 <FormError status={status} />
-                <SubmitButton status={status} disabled={!ready}>{t.join}</SubmitButton>
+                <SubmitButton status={status}>{t.join}</SubmitButton>
                 {!ready && <p className="text-center text-xs text-zinc-400">{t.incomplete}</p>}
 
                 <div className="space-y-1 text-center">

@@ -1,7 +1,7 @@
-import { Bug, CircleCheck, CircleX, Handshake, Headset, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Bug, CircleCheck, CircleX, Handshake, Headset, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import Faq, { faqLd } from "../components/Faq";
-import { Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
+import { Captcha, Field, FormError, Honeypot, inputClass, mobileRule, nameRule, SubmitButton, Success } from "../components/FormField";
 import IconBox from "../components/IconBox";
 import PageHero from "../components/PageHero";
 import { CtaStrip, CtaTiles } from "../components/WaitlistCta";
@@ -17,21 +17,20 @@ export const meta = ({ location }: { location: { pathname: string } }) => [...se
 // Stored values (must match firestore.rules); labels come from content/contact.ts in the same order.
 const TOPICS = ["General question", "Account & app support", "Privacy & data request", "Partnership", "Security report", "Grievance"];
 
-type Key = "name" | "mobile" | "topic" | "message" | "captcha";
-const KEYS: Key[] = ["name", "mobile", "topic", "message", "captcha"];
-const ID: Record<Key, string> = { name: "name", mobile: "mobile", topic: "topic", message: "message-text", captcha: "captcha" };
+type Key = "name" | "mobile" | "topic" | "message";
+const KEYS: Key[] = ["name", "mobile", "topic", "message"];
+const ID: Record<Key, string> = { name: "name", mobile: "mobile", topic: "topic", message: "message-text" };
 
 const SIDE_ICONS = [Headset, ShieldCheck, Handshake];
 
-const digit = () => 1 + Math.floor(Math.random() * 9);
-const EMPTY: Record<Key, string> = { name: "", mobile: "", topic: "", message: "", captcha: "" };
+const EMPTY: Record<Key, string> = { name: "", mobile: "", topic: "", message: "" };
 
 export default function Contact() {
   const t = useT(TEXT);
   const f = t.form;
   const common = useT(COMMON).form;
   // Every field is mandatory. Firestore rules repeat the essential checks, so the database stays clean even if this is bypassed.
-  const RULES: Record<Exclude<Key, "captcha">, (v: string) => string | undefined> = {
+  const RULES: Record<Key, (v: string) => string | undefined> = {
     name: (v) => nameRule(v, common),
     mobile: (v) => mobileRule(v, common),
     topic: (v) => (TOPICS.includes(v) ? undefined : f.err.topic),
@@ -45,22 +44,14 @@ export default function Contact() {
   // The mobile number is the entry ID, so the database refuses a second message from the same number.
   const { status, onSubmit } = useFormSubmit(
     "contact",
-    (d) => {
-      d.delete("captcha"); // checked here only, never sent
-      d.set("mobile", `+91${d.get("mobile")}`);
-    },
+    (d) => d.set("mobile", `+91${d.get("mobile")}`),
     (d) => String(d.get("mobile")).slice(-10),
   );
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
-  const [sum, setSum] = useState<[number, number] | null>(null); // set after hydration (prerendered page)
+  const [human, setHuman] = useState(false);
+  const [tried, setTried] = useState(false);
   const [usedMobiles, setUsedMobiles] = useState<string[]>([]);
-
-  const newCaptcha = () => {
-    setSum([digit(), digit()]);
-    setValues((v) => ({ ...v, captcha: "" }));
-  };
-  useEffect(newCaptcha, []);
 
   // A number the database refused stays blocked in this form.
   useEffect(() => {
@@ -71,16 +62,10 @@ export default function Contact() {
   }, [status]);
 
   const errors = {} as Record<Key, string | undefined>;
-  for (const k of KEYS) {
-    const v = values[k].trim();
-    errors[k] =
-      k === "captcha"
-        ? !v ? f.err.captchaEmpty : sum && Number(v) === sum[0] + sum[1] ? undefined : f.err.captchaWrong
-        : RULES[k](v);
-  }
+  for (const k of KEYS) errors[k] = RULES[k](values[k].trim());
   if (!errors.mobile && usedMobiles.includes(values.mobile))
     errors.mobile = f.err.duplicate;
-  const ready = KEYS.every((k) => !errors[k]) && !!sum;
+  const ready = KEYS.every((k) => !errors[k]) && human;
 
   const field = (k: Key) => ({
     id: ID[k],
@@ -88,7 +73,7 @@ export default function Contact() {
     required: true,
     value: values[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      const v = k === "mobile" || k === "captcha" ? e.target.value.replace(/\D/g, "") : e.target.value;
+      const v = k === "mobile" ? e.target.value.replace(/\D/g, "") : e.target.value;
       setValues((s) => ({ ...s, [k]: v }));
       if (k === "topic") setTouched((t) => ({ ...t, topic: true }));
     },
@@ -103,6 +88,7 @@ export default function Contact() {
     if (!ready || status === "sending") {
       e.preventDefault(); // locked until every field is valid
       setTouched(Object.fromEntries(KEYS.map((k) => [k, true])));
+      setTried(true);
       return;
     }
     onSubmit(e);
@@ -158,19 +144,7 @@ export default function Contact() {
                     <span className="pointer-events-none absolute right-3 bottom-2.5 text-xs text-zinc-400">{values.message.length}/500</span>
                   </div>
                 </Field>
-                <Field htmlFor="captcha" error={shown("captcha")} label={f.captcha(sum ? `${sum[0]} + ${sum[1]}` : "…")}>
-                  <div className="flex gap-2">
-                    <input {...field("captcha")} className={`${inputClass} max-w-32`} inputMode="numeric" maxLength={2} autoComplete="off" placeholder={f.answer} />
-                    <button
-                      type="button"
-                      onClick={newCaptcha}
-                      aria-label={f.newQuestion}
-                      className="grid size-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-zinc-900 dark:border-zinc-800 dark:hover:text-white"
-                    >
-                      <RefreshCw className="size-4" />
-                    </button>
-                  </div>
-                </Field>
+                <Captcha onValid={setHuman} force={tried} />
                 <Honeypot />
                 <FormError status={status} />
                 <SubmitButton status={status} disabled={!ready}>{f.send}</SubmitButton>

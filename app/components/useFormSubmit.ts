@@ -60,5 +60,5 @@ export function useFormSubmit(form: string, prepare?: (data: FormData) => void, 
     }
   }
 
-  return { status, onSubmit };
+  return { status, onSubmit, reset: () => setStatus("idle") };
 }
