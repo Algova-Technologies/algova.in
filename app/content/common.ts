@@ -2,7 +2,7 @@
 // Firestore-stored values (topics, brokers, budgets) stay English in the pages; only their labels are here.
 
 const en = {
-  nav: { join: "Join Waitlist", language: "Language", openMenu: "Open menu", closeMenu: "Close menu", home: "Algova home", how: "How it Works?" },
+  nav: { join: "Join Waitlist", language: "Language", openMenu: "Open menu", closeMenu: "Close menu", home: "Algova home", how: "How It Works" },
   theme: { light: "Switch to light theme", dark: "Switch to dark theme" },
   backToTop: "Back to top",
   skip: "Skip to content",
@@ -24,19 +24,19 @@ const en = {
     split: {
       title: "Grab your free coins now",
       text: "Join the waitlist today. It takes less than a minute.",
-      perks: ["Early access when new spots open", "Free joining coins", "Joining coupon for a free introductory period", "Guided onboarding with our team"],
+      perks: ["Early access when new spots open", "Free joining coins", "Bonus coins when you connect your broker", "Guided onboarding with our team"],
     },
     tiles: {
       title: "Why join the waitlist?",
       items: [
         ["Get early access", "Be first in line when spots open."],
         ["Collect free coins", "Free joining coins for early members."],
-        ["Unlock your coupon", "A free introductory service period."],
+        ["Broker bonus", "Extra coins when you connect your broker."],
       ] as [string, string][],
     },
     marquee: {
       title: "Everything you get by joining early",
-      chips: ["Early access", "Free joining coins", "Joining coupon", "Guided onboarding", "Funds stay with your broker", "Daily, weekly & monthly reports", "No trading knowledge needed"],
+      chips: ["Early access", "Free joining coins", "Broker bonus coins", "Guided onboarding", "Funds stay with your broker", "Daily, weekly & monthly reports", "No trading knowledge needed"],
     },
     spotlight: {
       badge: "Your funds stay with your broker",
@@ -49,7 +49,7 @@ const en = {
     subtitle: "Have a question? Here to help.",
     cards: [
       ["Send a message", "Use our contact form"],
-      ["FAQ's", "Find quick answers"],
+      ["FAQs", "Find quick answers"],
       ["Join waitlist", "Get early access"],
     ] as [string, string][],
   },
@@ -114,19 +114,19 @@ const hi: typeof en = {
     split: {
       title: "अभी अपने फ्री कॉइन्स पाएँ",
       text: "आज ही वेटलिस्ट जॉइन करें। इसमें एक मिनट से भी कम समय लगता है।",
-      perks: ["नई जगहें खुलते ही अर्ली एक्सेस", "फ्री जॉइनिंग कॉइन्स", "फ्री शुरुआती अवधि के लिए जॉइनिंग कूपन", "हमारी टीम के साथ गाइडेड ऑनबोर्डिंग"],
+      perks: ["नई जगहें खुलते ही अर्ली एक्सेस", "फ्री जॉइनिंग कॉइन्स", "ब्रोकर जोड़ने पर बोनस कॉइन्स", "हमारी टीम के साथ गाइडेड ऑनबोर्डिंग"],
     },
     tiles: {
       title: "वेटलिस्ट क्यों जॉइन करें?",
       items: [
         ["अर्ली एक्सेस पाएँ", "जगहें खुलते ही सबसे आगे रहें।"],
         ["फ्री कॉइन्स पाएँ", "शुरुआती सदस्यों के लिए फ्री जॉइनिंग कॉइन्स।"],
-        ["अपना कूपन पाएँ", "फ्री शुरुआती सर्विस अवधि।"],
+        ["ब्रोकर बोनस", "ब्रोकर जोड़ने पर अतिरिक्त कॉइन्स।"],
       ],
     },
     marquee: {
       title: "जल्दी जॉइन करने पर आपको मिलता है",
-      chips: ["अर्ली एक्सेस", "फ्री जॉइनिंग कॉइन्स", "जॉइनिंग कूपन", "गाइडेड ऑनबोर्डिंग", "फंड आपके ब्रोकर के पास ही रहते हैं", "दैनिक, साप्ताहिक और मासिक रिपोर्ट", "ट्रेडिंग ज्ञान की ज़रूरत नहीं"],
+      chips: ["अर्ली एक्सेस", "फ्री जॉइनिंग कॉइन्स", "ब्रोकर बोनस कॉइन्स", "गाइडेड ऑनबोर्डिंग", "फंड आपके ब्रोकर के पास ही रहते हैं", "दैनिक, साप्ताहिक और मासिक रिपोर्ट", "ट्रेडिंग ज्ञान की ज़रूरत नहीं"],
     },
     spotlight: {
       badge: "आपके फंड आपके ब्रोकर के पास ही रहते हैं",
@@ -204,19 +204,19 @@ const mr: typeof en = {
     split: {
       title: "आताच तुमचे मोफत कॉइन्स मिळवा",
       text: "आजच वेटलिस्टमध्ये सामील व्हा. यासाठी एक मिनिटही लागत नाही.",
-      perks: ["नवीन जागा उघडताच अर्ली ॲक्सेस", "मोफत जॉइनिंग कॉइन्स", "मोफत सुरुवातीच्या कालावधीसाठी जॉइनिंग कूपन", "आमच्या टीमसोबत मार्गदर्शित ऑनबोर्डिंग"],
+      perks: ["नवीन जागा उघडताच अर्ली ॲक्सेस", "मोफत जॉइनिंग कॉइन्स", "ब्रोकर जोडल्यावर बोनस कॉइन्स", "आमच्या टीमसोबत मार्गदर्शित ऑनबोर्डिंग"],
     },
     tiles: {
       title: "वेटलिस्टमध्ये का सामील व्हावे?",
       items: [
         ["अर्ली ॲक्सेस मिळवा", "जागा उघडताच सर्वात पुढे राहा."],
         ["मोफत कॉइन्स मिळवा", "सुरुवातीच्या सदस्यांसाठी मोफत जॉइनिंग कॉइन्स."],
-        ["तुमचे कूपन मिळवा", "मोफत सुरुवातीचा सर्व्हिस कालावधी."],
+        ["ब्रोकर बोनस", "ब्रोकर जोडल्यावर अतिरिक्त कॉइन्स."],
       ],
     },
     marquee: {
       title: "लवकर सामील झाल्यावर तुम्हाला मिळते",
-      chips: ["अर्ली ॲक्सेस", "मोफत जॉइनिंग कॉइन्स", "जॉइनिंग कूपन", "मार्गदर्शित ऑनबोर्डिंग", "फंड तुमच्या ब्रोकरकडेच राहतात", "दैनिक, साप्ताहिक आणि मासिक रिपोर्ट", "ट्रेडिंगच्या ज्ञानाची गरज नाही"],
+      chips: ["अर्ली ॲक्सेस", "मोफत जॉइनिंग कॉइन्स", "ब्रोकर बोनस कॉइन्स", "मार्गदर्शित ऑनबोर्डिंग", "फंड तुमच्या ब्रोकरकडेच राहतात", "दैनिक, साप्ताहिक आणि मासिक रिपोर्ट", "ट्रेडिंगच्या ज्ञानाची गरज नाही"],
     },
     spotlight: {
       badge: "तुमचे फंड तुमच्या ब्रोकरकडेच राहतात",

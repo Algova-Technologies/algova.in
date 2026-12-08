@@ -1,16 +1,16 @@
 import type { QA } from "../components/Faq";
 
 const en = {
-  hero: { title: "How Algova Works?", subtitle: "Your hunt for buy/sell recommendations ends here." },
+  hero: { title: "How Algova Works", subtitle: "Algova trades for you while your money stays in your own broker account." },
   steps: {
-    title: "How it Works?",
+    title: "How It Works",
     subtitle: "Three steps from sign-up to stress-free trading",
     tablist: "Steps",
     of: (i: number, n: number) => `Step ${i} of ${n}`,
     items: [
       { title: "Connect", tagline: "Set up in a few minutes", items: ["Download the Algova Android app.", "Sign up and create your account.", "Connect your stock broker account to Algova securely."] },
       { title: "Invest", tagline: "Your money stays with your broker", items: ["Fill in your broker details after signing up.", "Add the amount you want to invest to your broker account.", "Your investment starts reflecting in the Algova app."] },
-      { title: "Relax", tagline: "Algorithms do the work", items: ["Algova takes care of your trades with research-backed algorithms.", "Enjoy 3 months of free service with the joining coupon.", "Follow every trade, report and result in the app."] },
+      { title: "Relax", tagline: "Algorithms do the work", items: ["Algova takes care of your trades with research-backed algorithms.", "Get welcome coins to cover your first trade fees.", "Follow every trade, report and result in the app."] },
     ],
   },
   visual: {
@@ -61,8 +61,8 @@ const en = {
     performance: {
       title: "High Performance Research",
       paras: [
-        "Obtaining research that is of exceptional quality and delivers outstanding results in terms of its performance and effectiveness.",
-        "It emphasizes the importance of acquiring studies or investigations that yield superior outcomes and meet rigorous standards.",
+        "Every strategy must meet strict standards before it trades: testing on historical data, shadow trading in live markets, and regular reviews.",
+        "Strategies that stop performing as expected are refined or retired.",
       ],
     },
     transparency: {
@@ -86,7 +86,7 @@ const en = {
 };
 
 const hi: typeof en = {
-  hero: { title: "Algova कैसे काम करता है?", subtitle: "खरीदने/बेचने की सलाह की आपकी तलाश यहीं खत्म होती है।" },
+  hero: { title: "Algova कैसे काम करता है?", subtitle: "आपका पैसा आपके अपने ब्रोकर अकाउंट में रहता है, और Algova आपके लिए ट्रेड करता है।" },
   steps: {
     title: "यह कैसे काम करता है?",
     subtitle: "साइन-अप से तनाव-मुक्त ट्रेडिंग तक तीन कदम",
@@ -95,7 +95,7 @@ const hi: typeof en = {
     items: [
       { title: "जुड़ें", tagline: "कुछ ही मिनटों में सेटअप", items: ["Algova का Android ऐप डाउनलोड करें।", "साइन अप करके अपना अकाउंट बनाएँ।", "अपना स्टॉक ब्रोकर अकाउंट Algova से सुरक्षित रूप से जोड़ें।"] },
       { title: "निवेश करें", tagline: "आपका पैसा आपके ब्रोकर के पास रहता है", items: ["साइन अप के बाद अपने ब्रोकर की जानकारी भरें।", "जितनी राशि निवेश करनी है, उसे अपने ब्रोकर अकाउंट में जोड़ें।", "आपका निवेश Algova ऐप में दिखने लगता है।"] },
-      { title: "आराम करें", tagline: "काम एल्गोरिदम करते हैं", items: ["Algova रिसर्च-आधारित एल्गोरिदम से आपके ट्रेड संभालता है।", "जॉइनिंग कूपन के साथ 3 महीने की फ्री सेवा का आनंद लें।", "ऐप में हर ट्रेड, रिपोर्ट और नतीजा देखें।"] },
+      { title: "आराम करें", tagline: "काम एल्गोरिदम करते हैं", items: ["Algova रिसर्च-आधारित एल्गोरिदम से आपके ट्रेड संभालता है।", "शुरुआती ट्रेड शुल्क के लिए वेलकम कॉइन पाएँ।", "ऐप में हर ट्रेड, रिपोर्ट और नतीजा देखें।"] },
     ],
   },
   visual: {
@@ -146,8 +146,8 @@ const hi: typeof en = {
     performance: {
       title: "हाई परफ़ॉर्मेंस रिसर्च",
       paras: [
-        "ऐसी रिसर्च जो बेहतरीन गुणवत्ता की हो और प्रदर्शन व प्रभावशीलता में शानदार नतीजे दे।",
-        "यह ऐसे अध्ययनों और जाँचों के महत्व पर ज़ोर देती है जो बेहतर नतीजे दें और कड़े मानकों पर खरे उतरें।",
+        "हर स्ट्रैटेजी को ट्रेड करने से पहले कड़े मानकों पर खरा उतरना होता है: पुराने डेटा पर टेस्ट, लाइव बाज़ार में शैडो ट्रेडिंग और नियमित समीक्षा।",
+        "जो स्ट्रैटेजी उम्मीद के मुताबिक प्रदर्शन नहीं करतीं, उन्हें सुधारा या बंद किया जाता है।",
       ],
     },
     transparency: {
@@ -171,7 +171,7 @@ const hi: typeof en = {
 };
 
 const mr: typeof en = {
-  hero: { title: "Algova कसे काम करते?", subtitle: "खरेदी/विक्रीच्या सल्ल्यांचा तुमचा शोध इथे संपतो." },
+  hero: { title: "Algova कसे काम करते?", subtitle: "तुमचे पैसे तुमच्याच ब्रोकर अकाउंटमध्ये राहतात, आणि Algova तुमच्यासाठी ट्रेड करते." },
   steps: {
     title: "हे कसे काम करते?",
     subtitle: "साइन-अपपासून तणावमुक्त ट्रेडिंगपर्यंत तीन टप्पे",
@@ -180,7 +180,7 @@ const mr: typeof en = {
     items: [
       { title: "जोडा", tagline: "काही मिनिटांत सेटअप", items: ["Algova चे Android ॲप डाउनलोड करा.", "साइन अप करून तुमचे अकाउंट तयार करा.", "तुमचे स्टॉक ब्रोकर अकाउंट Algova शी सुरक्षितपणे जोडा."] },
       { title: "गुंतवा", tagline: "तुमचे पैसे तुमच्या ब्रोकरकडेच राहतात", items: ["साइन अप केल्यानंतर तुमच्या ब्रोकरची माहिती भरा.", "जितकी रक्कम गुंतवायची आहे ती तुमच्या ब्रोकर अकाउंटमध्ये जमा करा.", "तुमची गुंतवणूक Algova ॲपमध्ये दिसू लागते."] },
-      { title: "निश्चिंत राहा", tagline: "काम अल्गोरिदम करतात", items: ["Algova संशोधनावर आधारित अल्गोरिदमने तुमचे ट्रेड सांभाळते.", "जॉइनिंग कूपनसह 3 महिने मोफत सेवेचा आनंद घ्या.", "ॲपमध्ये प्रत्येक ट्रेड, रिपोर्ट आणि निकाल पाहा."] },
+      { title: "निश्चिंत राहा", tagline: "काम अल्गोरिदम करतात", items: ["Algova संशोधनावर आधारित अल्गोरिदमने तुमचे ट्रेड सांभाळते.", "सुरुवातीच्या ट्रेड शुल्कासाठी वेलकम कॉइन मिळवा.", "ॲपमध्ये प्रत्येक ट्रेड, रिपोर्ट आणि निकाल पाहा."] },
     ],
   },
   visual: {
@@ -231,8 +231,8 @@ const mr: typeof en = {
     performance: {
       title: "हाय परफॉर्मन्स रिसर्च",
       paras: [
-        "उत्कृष्ट दर्जाचे आणि कामगिरी व परिणामकारकतेत उत्तम निकाल देणारे संशोधन.",
-        "उत्तम निकाल देणाऱ्या आणि काटेकोर मानकांवर खरे उतरणाऱ्या अभ्यासांचे आणि तपासण्यांचे महत्त्व यात अधोरेखित होते.",
+        "प्रत्येक स्ट्रॅटेजीला ट्रेड करण्यापूर्वी काटेकोर मानकांवर खरे उतरावे लागते: जुन्या डेटावर चाचणी, लाइव्ह बाजारात शॅडो ट्रेडिंग आणि नियमित आढावा.",
+        "अपेक्षेप्रमाणे कामगिरी न करणाऱ्या स्ट्रॅटेजी सुधारल्या जातात किंवा बंद केल्या जातात.",
       ],
     },
     transparency: {

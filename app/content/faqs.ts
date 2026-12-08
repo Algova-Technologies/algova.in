@@ -3,9 +3,9 @@ import type { QA } from "../components/Faq";
 type Group = { group: string; items: QA[] };
 
 const en = {
-  hero: { title: "FAQ's", subtitle: "Clear your doubts, let us help you with FAQ's." },
+  hero: { title: "FAQs", subtitle: "Quick, clear answers to common questions about Algova." },
   strip: { text: "Skip the questions, join the waitlist.", sub: "Early members get free joining coins." },
-  title: "F.A.Q",
+  title: "FAQ",
   subtitle: "Frequently Asked Questions",
   topics: "FAQ topics",
   pricing: "See full pricing and how coins work →",
@@ -27,13 +27,13 @@ const en = {
       group: "Pricing & Coins",
       items: [
         ["What are coins?", "Coins are how you pay for trades on Algova. You only pay for profitable trades: losing trades are always free. How many coins a profitable trade costs depends on your account type."],
-        ["What does a User Account cost?", "1 coin for every full ₹100 of net profit on a profitable trade. A trade with less than ₹100 profit, or a loss, costs nothing."],
+        ["What does an Individual Account cost?", "1 coin for every full ₹100 of net profit on a profitable trade. A trade with less than ₹100 profit, or a loss, costs nothing."],
         ["What does a Business Account cost?", "A flat fee per profitable trade, by the trade's investment (entry price × quantity): 10 coins up to ₹25,000, 20 coins up to ₹50,000 and 50 coins above ₹50,000. NGO accounts pay 4 coins per profitable trade, whatever the investment."],
-        ["How do I get free coins?", "Join the waitlist. Waitlist members are first in line for our free joining coins and joining coupon."],
+        ["How do I get free coins?", "Every new account gets welcome coins: 200 for individuals and 50 for businesses, plus 50 more for connecting your broker. You can also claim 5 coins a day with check-in and earn coins through referrals."],
       ],
     },
     {
-      group: "AlgoTrading FAQs",
+      group: "Algo Trading FAQs",
       items: [
         ["What is algo trading?", "Algo trading is using computer programs to trade automatically based on predefined criteria."],
         ["How does algo trading work?", "It works by programming computers to follow a specific set of instructions for placing trades, aiming to achieve speed and efficiency."],
@@ -44,7 +44,7 @@ const en = {
         ["Can algo trading guarantee profits?", "No, it cannot guarantee profits; there's always a risk in trading."],
         ["What's the difference between algo trading and manual trading?", "Algo trading uses computers to trade automatically, while manual trading involves human decision-making."],
         ["How fast is algo trading?", "It can execute orders in fractions of a second, much faster than manual trading."],
-        ["Is algo trading legal?", "Yes, it's legal, but it must comply with financial regulations."],
+        ["Is algo trading legal?", "Yes. In India, algo trading is legal and regulated by SEBI. Orders must be placed through a SEBI-registered stock broker."],
       ],
     },
     {
@@ -55,8 +55,8 @@ const en = {
         ["What is an API in algo trading?", "An API allows algo trading systems to communicate directly with trading platforms for executing trades."],
         ["How do I choose a stock broker?", "Consider fees, trading platforms, customer service, and available investments when choosing a broker."],
         ["Can I trade stocks without a broker?", "In India, trading on stock exchanges requires a registered broker and a demat account."],
-        ["What is the best time to trade stocks?", "Market openings and closings are typically the most volatile times, often considered the best for trading."],
-        ["How much money do I need to start trading stocks?", "It varies by broker and strategy. With Algova's User Account, you can start with a small investment."],
+        ["What is the best time to trade stocks?", "Many traders focus on the first and last hour of the session, when price moves are largest. Bigger moves also mean bigger risk, which is why Algova's algorithms follow fixed rules for timing and risk."],
+        ["How much money do I need to start trading stocks?", "It varies by broker and strategy. With Algova's Individual Account, you can start with a small investment."],
         ["Are online stock brokers safe?", "Yes, if they are regulated by reputable financial authorities and have strong security measures."],
         ["Can algo trading be used by day traders?", "Yes, algo trading can be highly effective for day trading, executing rapid trades based on technical analysis."],
         ["What risks are involved in stock trading?", "Risks include losing money due to market volatility, lack of knowledge, or poor investment decisions."],
@@ -74,7 +74,7 @@ const en = {
 };
 
 const hi: typeof en = {
-  hero: { title: "सामान्य प्रश्न", subtitle: "अपनी शंकाएँ दूर करें, सामान्य प्रश्नों से हम आपकी मदद करेंगे।" },
+  hero: { title: "सामान्य प्रश्न", subtitle: "Algova के बारे में आम सवालों के साफ़ और त्वरित जवाब।" },
   strip: { text: "सवाल छोड़ें, वेटलिस्ट जॉइन करें।", sub: "शुरुआती सदस्यों को फ्री जॉइनिंग कॉइन्स मिलते हैं।" },
   title: "सामान्य प्रश्न",
   subtitle: "अक्सर पूछे जाने वाले प्रश्न",
@@ -98,9 +98,9 @@ const hi: typeof en = {
       group: "प्राइसिंग और कॉइन्स",
       items: [
         ["कॉइन्स क्या हैं?", "Algova पर ट्रेड का भुगतान कॉइन्स से होता है। आप सिर्फ़ मुनाफ़े वाले ट्रेड के लिए भुगतान करते हैं: घाटे वाले ट्रेड हमेशा मुफ़्त हैं। मुनाफ़े वाले ट्रेड पर कितने कॉइन्स लगेंगे, यह आपके अकाउंट के प्रकार पर निर्भर करता है।"],
-        ["यूज़र अकाउंट की कीमत क्या है?", "मुनाफ़े वाले ट्रेड पर हर पूरे ₹100 शुद्ध मुनाफ़े के लिए 1 कॉइन। ₹100 से कम मुनाफ़े वाला ट्रेड या घाटे वाला ट्रेड मुफ़्त है।"],
+        ["व्यक्तिगत अकाउंट की कीमत क्या है?", "मुनाफ़े वाले ट्रेड पर हर पूरे ₹100 शुद्ध मुनाफ़े के लिए 1 कॉइन। ₹100 से कम मुनाफ़े वाला ट्रेड या घाटे वाला ट्रेड मुफ़्त है।"],
         ["बिज़नेस अकाउंट की कीमत क्या है?", "हर मुनाफ़े वाले ट्रेड पर ट्रेड के निवेश (एंट्री कीमत × मात्रा) के अनुसार तय शुल्क: ₹25,000 तक 10 कॉइन्स, ₹50,000 तक 20 कॉइन्स और ₹50,000 से ज़्यादा पर 50 कॉइन्स। NGO अकाउंट हर मुनाफ़े वाले ट्रेड पर 4 कॉइन्स देते हैं, निवेश चाहे जितना हो।"],
-        ["फ्री कॉइन्स कैसे मिलेंगे?", "वेटलिस्ट जॉइन करें। हमारे फ्री जॉइनिंग कॉइन्स और जॉइनिंग कूपन के लिए वेटलिस्ट सदस्य सबसे आगे होते हैं।"],
+        ["फ्री कॉइन्स कैसे मिलेंगे?", "हर नए अकाउंट को वेलकम कॉइन मिलते हैं: व्यक्तियों को 200 और व्यवसायों को 50, साथ में ब्रोकर जोड़ने पर 50 और। आप चेक-इन से हर दिन 5 कॉइन ले सकते हैं और रेफ़रल से भी कॉइन कमा सकते हैं।"],
       ],
     },
     {
@@ -115,7 +115,7 @@ const hi: typeof en = {
         ["क्या एल्गो ट्रेडिंग मुनाफ़े की गारंटी दे सकती है?", "नहीं, यह मुनाफ़े की गारंटी नहीं दे सकती; ट्रेडिंग में हमेशा जोखिम रहता है।"],
         ["एल्गो ट्रेडिंग और मैन्युअल ट्रेडिंग में क्या फ़र्क है?", "एल्गो ट्रेडिंग में कंप्यूटर अपने-आप ट्रेड करते हैं, जबकि मैन्युअल ट्रेडिंग में फ़ैसले इंसान लेते हैं।"],
         ["एल्गो ट्रेडिंग कितनी तेज़ होती है?", "यह सेकंड के छोटे हिस्से में ऑर्डर कर सकती है, जो मैन्युअल ट्रेडिंग से कहीं तेज़ है।"],
-        ["क्या एल्गो ट्रेडिंग कानूनी है?", "हाँ, यह कानूनी है, लेकिन इसे वित्तीय नियमों का पालन करना होता है।"],
+        ["क्या एल्गो ट्रेडिंग कानूनी है?", "हाँ। भारत में एल्गो ट्रेडिंग कानूनी है और SEBI इसे नियंत्रित करता है। ऑर्डर SEBI-रजिस्टर्ड स्टॉक ब्रोकर के ज़रिए ही दिए जाने चाहिए।"],
       ],
     },
     {
@@ -126,8 +126,8 @@ const hi: typeof en = {
         ["एल्गो ट्रेडिंग में API क्या है?", "API की मदद से एल्गो ट्रेडिंग सिस्टम ट्रेड करने के लिए सीधे ट्रेडिंग प्लेटफ़ॉर्म से बात कर पाते हैं।"],
         ["स्टॉक ब्रोकर कैसे चुनें?", "ब्रोकर चुनते समय फ़ीस, ट्रेडिंग प्लेटफ़ॉर्म, कस्टमर सर्विस और उपलब्ध निवेश विकल्पों पर ध्यान दें।"],
         ["क्या मैं बिना ब्रोकर के शेयरों में ट्रेड कर सकता हूँ?", "भारत में स्टॉक एक्सचेंज पर ट्रेड करने के लिए एक रजिस्टर्ड ब्रोकर और डीमैट अकाउंट ज़रूरी है।"],
-        ["शेयरों में ट्रेड करने का सबसे अच्छा समय कौन-सा है?", "बाज़ार खुलने और बंद होने का समय आमतौर पर सबसे ज़्यादा उतार-चढ़ाव वाला होता है, जिसे अक्सर ट्रेडिंग के लिए सबसे अच्छा माना जाता है।"],
-        ["शेयरों में ट्रेडिंग शुरू करने के लिए कितने पैसे चाहिए?", "यह ब्रोकर और स्ट्रैटेजी पर निर्भर करता है। Algova के यूज़र अकाउंट से आप छोटे निवेश से शुरुआत कर सकते हैं।"],
+        ["शेयरों में ट्रेड करने का सबसे अच्छा समय कौन-सा है?", "कई ट्रेडर सत्र के पहले और आखिरी घंटे पर ध्यान देते हैं, जब कीमतों में सबसे ज़्यादा उतार-चढ़ाव होता है। ज़्यादा उतार-चढ़ाव का मतलब ज़्यादा जोखिम भी है, इसलिए Algova के एल्गोरिदम समय और जोखिम के लिए तय नियमों का पालन करते हैं।"],
+        ["शेयरों में ट्रेडिंग शुरू करने के लिए कितने पैसे चाहिए?", "यह ब्रोकर और स्ट्रैटेजी पर निर्भर करता है। Algova के व्यक्तिगत अकाउंट से आप छोटे निवेश से शुरुआत कर सकते हैं।"],
         ["क्या ऑनलाइन स्टॉक ब्रोकर सुरक्षित हैं?", "हाँ, अगर वे प्रतिष्ठित वित्तीय नियामकों के अधीन हों और उनके सुरक्षा उपाय मज़बूत हों।"],
         ["क्या डे ट्रेडर्स एल्गो ट्रेडिंग का इस्तेमाल कर सकते हैं?", "हाँ, टेक्निकल एनालिसिस के आधार पर तेज़ ट्रेड करके एल्गो ट्रेडिंग डे ट्रेडिंग में बहुत असरदार हो सकती है।"],
         ["स्टॉक ट्रेडिंग में क्या जोखिम हैं?", "बाज़ार के उतार-चढ़ाव, जानकारी की कमी या गलत निवेश फ़ैसलों से पैसे का नुकसान हो सकता है।"],
@@ -145,7 +145,7 @@ const hi: typeof en = {
 };
 
 const mr: typeof en = {
-  hero: { title: "वारंवार विचारले जाणारे प्रश्न", subtitle: "तुमच्या शंका दूर करा, या प्रश्नोत्तरांतून आम्ही तुम्हाला मदत करू." },
+  hero: { title: "वारंवार विचारले जाणारे प्रश्न", subtitle: "Algova बद्दलच्या सामान्य प्रश्नांची स्पष्ट आणि झटपट उत्तरे." },
   strip: { text: "प्रश्न राहू द्या, वेटलिस्टमध्ये सामील व्हा.", sub: "सुरुवातीच्या सदस्यांना मोफत जॉइनिंग कॉइन्स मिळतात." },
   title: "प्रश्नोत्तरे",
   subtitle: "वारंवार विचारले जाणारे प्रश्न",
@@ -169,9 +169,9 @@ const mr: typeof en = {
       group: "प्राइसिंग आणि कॉइन्स",
       items: [
         ["कॉइन्स म्हणजे काय?", "Algova वर ट्रेडसाठी पैसे कॉइन्सच्या स्वरूपात दिले जातात. तुम्ही फक्त नफ्याच्या ट्रेडसाठी पैसे देता: तोट्याचे ट्रेड नेहमी मोफत आहेत. नफ्याच्या ट्रेडसाठी किती कॉइन्स लागतील हे तुमच्या अकाउंटच्या प्रकारावर अवलंबून असते."],
-        ["युजर अकाउंटसाठी किती खर्च येतो?", "नफ्याच्या ट्रेडवर प्रत्येक पूर्ण ₹100 निव्वळ नफ्यासाठी 1 कॉइन. ₹100 पेक्षा कमी नफ्याचा ट्रेड किंवा तोट्याचा ट्रेड मोफत आहे."],
+        ["वैयक्तिक अकाउंटसाठी किती खर्च येतो?", "नफ्याच्या ट्रेडवर प्रत्येक पूर्ण ₹100 निव्वळ नफ्यासाठी 1 कॉइन. ₹100 पेक्षा कमी नफ्याचा ट्रेड किंवा तोट्याचा ट्रेड मोफत आहे."],
         ["बिझनेस अकाउंटसाठी किती खर्च येतो?", "प्रत्येक नफ्याच्या ट्रेडवर ट्रेडच्या गुंतवणुकीनुसार (एंट्री किंमत × संख्या) ठराविक शुल्क: ₹25,000 पर्यंत 10 कॉइन्स, ₹50,000 पर्यंत 20 कॉइन्स आणि ₹50,000 पेक्षा जास्त असल्यास 50 कॉइन्स. NGO अकाउंट प्रत्येक नफ्याच्या ट्रेडसाठी 4 कॉइन्स देतात, गुंतवणूक कितीही असो."],
-        ["मोफत कॉइन्स कसे मिळतील?", "वेटलिस्टमध्ये सामील व्हा. आमच्या मोफत जॉइनिंग कॉइन्स आणि जॉइनिंग कूपनसाठी वेटलिस्ट सदस्य सर्वात पुढे असतात."],
+        ["मोफत कॉइन्स कसे मिळतील?", "प्रत्येक नवीन अकाउंटला वेलकम कॉइन मिळतात: व्यक्तींना 200 आणि व्यवसायांना 50, सोबत ब्रोकर जोडल्यावर आणखी 50. तुम्ही चेक-इनने दररोज 5 कॉइन घेऊ शकता आणि रेफरलमधूनही कॉइन कमवू शकता."],
       ],
     },
     {
@@ -186,7 +186,7 @@ const mr: typeof en = {
         ["अल्गो ट्रेडिंग नफ्याची हमी देऊ शकते का?", "नाही, ते नफ्याची हमी देऊ शकत नाही; ट्रेडिंगमध्ये नेहमीच जोखीम असते."],
         ["अल्गो ट्रेडिंग आणि मॅन्युअल ट्रेडिंगमध्ये काय फरक आहे?", "अल्गो ट्रेडिंगमध्ये कॉम्प्युटर आपोआप ट्रेड करतात, तर मॅन्युअल ट्रेडिंगमध्ये निर्णय माणूस घेतो."],
         ["अल्गो ट्रेडिंग किती वेगवान असते?", "ते सेकंदाच्या अंशात ऑर्डर करू शकते, जे मॅन्युअल ट्रेडिंगपेक्षा कितीतरी वेगवान आहे."],
-        ["अल्गो ट्रेडिंग कायदेशीर आहे का?", "हो, ते कायदेशीर आहे, पण त्यासाठी आर्थिक नियमांचे पालन करावे लागते."],
+        ["अल्गो ट्रेडिंग कायदेशीर आहे का?", "हो. भारतात अल्गो ट्रेडिंग कायदेशीर आहे आणि त्यावर SEBI चे नियमन आहे. ऑर्डर SEBI-नोंदणीकृत स्टॉक ब्रोकरमार्फतच द्याव्या लागतात."],
       ],
     },
     {
@@ -197,8 +197,8 @@ const mr: typeof en = {
         ["अल्गो ट्रेडिंगमध्ये API म्हणजे काय?", "API मुळे अल्गो ट्रेडिंग सिस्टीम ट्रेड करण्यासाठी थेट ट्रेडिंग प्लॅटफॉर्मशी संवाद साधू शकतात."],
         ["स्टॉक ब्रोकर कसा निवडावा?", "ब्रोकर निवडताना फी, ट्रेडिंग प्लॅटफॉर्म, ग्राहक सेवा आणि उपलब्ध गुंतवणूक पर्यायांचा विचार करा."],
         ["ब्रोकरशिवाय शेअर्समध्ये ट्रेड करता येते का?", "भारतात स्टॉक एक्सचेंजवर ट्रेड करण्यासाठी नोंदणीकृत ब्रोकर आणि डीमॅट अकाउंट आवश्यक आहे."],
-        ["शेअर्समध्ये ट्रेड करण्याची सर्वोत्तम वेळ कोणती?", "बाजार उघडण्याची आणि बंद होण्याची वेळ सहसा सर्वाधिक चढ-उताराची असते, जी अनेकदा ट्रेडिंगसाठी सर्वोत्तम मानली जाते."],
-        ["शेअर ट्रेडिंग सुरू करण्यासाठी किती पैसे लागतात?", "हे ब्रोकर आणि स्ट्रॅटेजीवर अवलंबून असते. Algova च्या युजर अकाउंटसह तुम्ही छोट्या गुंतवणुकीने सुरुवात करू शकता."],
+        ["शेअर्समध्ये ट्रेड करण्याची सर्वोत्तम वेळ कोणती?", "अनेक ट्रेडर सत्राच्या पहिल्या आणि शेवटच्या तासावर लक्ष देतात, जेव्हा किमतींमध्ये सर्वाधिक चढ-उतार असतो. जास्त चढ-उतार म्हणजे जास्त जोखीमही, म्हणूनच Algova चे अल्गोरिदम वेळ आणि जोखमीसाठी ठरलेले नियम पाळतात."],
+        ["शेअर ट्रेडिंग सुरू करण्यासाठी किती पैसे लागतात?", "हे ब्रोकर आणि स्ट्रॅटेजीवर अवलंबून असते. Algova च्या वैयक्तिक अकाउंटसह तुम्ही छोट्या गुंतवणुकीने सुरुवात करू शकता."],
         ["ऑनलाइन स्टॉक ब्रोकर सुरक्षित आहेत का?", "हो, जर ते प्रतिष्ठित आर्थिक नियामकांच्या अधीन असतील आणि त्यांचे सुरक्षा उपाय मजबूत असतील तर."],
         ["डे ट्रेडर्स अल्गो ट्रेडिंग वापरू शकतात का?", "हो, टेक्निकल ॲनालिसिसवर आधारित झटपट ट्रेड करून अल्गो ट्रेडिंग डे ट्रेडिंगसाठी खूप प्रभावी ठरू शकते."],
         ["स्टॉक ट्रेडिंगमध्ये कोणत्या जोखमी आहेत?", "बाजारातील चढ-उतार, माहितीचा अभाव किंवा चुकीचे गुंतवणूक निर्णय यामुळे पैसे गमावण्याची जोखीम असते."],

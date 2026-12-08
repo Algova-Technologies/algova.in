@@ -282,7 +282,7 @@ const clauses: Clause[] = [
       <>
         <p>
           The security of your account depends in part on the measures you take. Risks include unauthorised access arising from
-          compromised credentials, devices or email accounts, phishing attempts by persons impersonating Algova, and social
+          compromised credentials, devices or SIM cards (including SIM-swap fraud), phishing attempts by persons impersonating Algova, and social
           engineering.
         </p>
         <ul>
@@ -336,7 +336,7 @@ const clauses: Clause[] = [
         <p>In using the Platform, you agree that you shall:</p>
         <ol>
           <li>Maintain a valid trading and demat account in your own name, with KYC duly completed;</li>
-          <li>Keep your login credentials, devices and connected email accounts secure and confidential;</li>
+          <li>Keep your login credentials, OTPs, devices and registered mobile number secure and confidential;</li>
           <li>Ensure that sufficient funds or margin are available in your broker account as required;</li>
           <li>Review your trades, contract notes, statements and Platform reports regularly;</li>
           <li>Promptly notify Algova and your broker of any unauthorised activity or discrepancy; and</li>

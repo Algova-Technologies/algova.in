@@ -4,24 +4,6 @@
 const en = {
   hero: { title: "Pricing", subtitle: "Clear, coin-based pricing for individuals and businesses." },
   plans: { title: "Trade Fees", subtitle: "Paid in coins: 1 coin = ₹1" },
-  individual: {
-    title: "Individual Account",
-    rate: "1 coin for every ₹100 of net profit on a trade",
-    example: "Example: ₹750 net profit = 7 coins.",
-    note: "Net profit is the trade's profit after brokerage and charges.",
-  },
-  business: {
-    title: "Business Account",
-    intro: "A flat fee per profitable trade, by the trade's investment:",
-    tiers: [["Up to ₹25,000", "10 coins"], ["₹25,001 to ₹50,000", "20 coins"], ["Above ₹50,000", "50 coins"]] as [string, string][],
-    ngo: ["NGO accounts, any investment", "4 coins"] as [string, string],
-    note: "Investment = the trade's entry price × quantity.",
-    advantagesTitle: "Business advantages",
-    advantages: [
-      ["Losing trades are never charged", "A business pays only for its profitable trades."],
-      ["Business referrals", "Bring your employees and other individuals on board with your business's referral code. Your business earns up to 365 coins for each person who joins and trades."],
-    ] as [string, string][],
-  },
   coins: {
     title: "How Coins Work",
     subtitle: "What coins are for, and every way to get them",
@@ -44,24 +26,6 @@ const en = {
 const hi: typeof en = {
   hero: { title: "कीमतें", subtitle: "व्यक्तियों और व्यवसायों के लिए साफ़, कॉइन-आधारित कीमतें।" },
   plans: { title: "ट्रेड शुल्क", subtitle: "कॉइन में भुगतान: 1 कॉइन = ₹1" },
-  individual: {
-    title: "व्यक्तिगत खाता",
-    rate: "ट्रेड के हर ₹100 शुद्ध मुनाफ़े पर 1 कॉइन",
-    example: "उदाहरण: ₹750 शुद्ध मुनाफ़ा = 7 कॉइन।",
-    note: "शुद्ध मुनाफ़ा यानी ब्रोकरेज और चार्ज के बाद ट्रेड का मुनाफ़ा।",
-  },
-  business: {
-    title: "व्यवसाय खाता",
-    intro: "हर मुनाफ़े वाले ट्रेड पर, ट्रेड के निवेश के अनुसार तय शुल्क:",
-    tiers: [["₹25,000 तक", "10 कॉइन"], ["₹25,001 से ₹50,000", "20 कॉइन"], ["₹50,000 से ज़्यादा", "50 कॉइन"]],
-    ngo: ["NGO खाते, कोई भी निवेश", "4 कॉइन"],
-    note: "निवेश = ट्रेड की एंट्री कीमत × मात्रा।",
-    advantagesTitle: "व्यवसाय खाते के फ़ायदे",
-    advantages: [
-      ["घाटे वाले ट्रेड पर कभी शुल्क नहीं", "व्यवसाय सिर्फ़ अपने मुनाफ़े वाले ट्रेड के लिए भुगतान करता है।"],
-      ["व्यवसाय रेफ़रल", "अपने व्यवसाय के रेफ़रल कोड से अपने कर्मचारियों और दूसरे लोगों को जोड़ें। जुड़कर ट्रेड करने वाले हर व्यक्ति पर आपका व्यवसाय 365 कॉइन तक कमाता है।"],
-    ],
-  },
   coins: {
     title: "कॉइन कैसे काम करते हैं",
     subtitle: "कॉइन किस काम आते हैं, और उन्हें पाने के सभी तरीके",
@@ -84,24 +48,6 @@ const hi: typeof en = {
 const mr: typeof en = {
   hero: { title: "किंमती", subtitle: "व्यक्ती आणि व्यवसायांसाठी स्पष्ट, कॉइनवर आधारित किंमती." },
   plans: { title: "ट्रेड शुल्क", subtitle: "कॉइनमध्ये पेमेंट: 1 कॉइन = ₹1" },
-  individual: {
-    title: "वैयक्तिक खाते",
-    rate: "ट्रेडच्या प्रत्येक ₹100 निव्वळ नफ्यावर 1 कॉइन",
-    example: "उदाहरण: ₹750 निव्वळ नफा = 7 कॉइन.",
-    note: "निव्वळ नफा म्हणजे ब्रोकरेज आणि शुल्कानंतरचा ट्रेडचा नफा.",
-  },
-  business: {
-    title: "व्यवसाय खाते",
-    intro: "प्रत्येक नफ्याच्या ट्रेडवर, ट्रेडच्या गुंतवणुकीनुसार ठराविक शुल्क:",
-    tiers: [["₹25,000 पर्यंत", "10 कॉइन"], ["₹25,001 ते ₹50,000", "20 कॉइन"], ["₹50,000 पेक्षा जास्त", "50 कॉइन"]],
-    ngo: ["NGO खाती, कोणतीही गुंतवणूक", "4 कॉइन"],
-    note: "गुंतवणूक = ट्रेडची एंट्री किंमत × संख्या.",
-    advantagesTitle: "व्यवसाय खात्याचे फायदे",
-    advantages: [
-      ["तोट्याच्या ट्रेडवर कधीही शुल्क नाही", "व्यवसाय फक्त त्याच्या नफ्याच्या ट्रेडसाठी पैसे देतो."],
-      ["व्यवसाय रेफरल", "तुमच्या व्यवसायाच्या रेफरल कोडने तुमचे कर्मचारी आणि इतर लोक जोडा. सामील होऊन ट्रेड करणाऱ्या प्रत्येक व्यक्तीमागे तुमचा व्यवसाय 365 कॉइनपर्यंत कमावतो."],
-    ],
-  },
   coins: {
     title: "कॉइन कसे काम करतात",
     subtitle: "कॉइन कशासाठी आहेत, आणि ते मिळवण्याचे सर्व मार्ग",

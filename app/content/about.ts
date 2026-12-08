@@ -56,7 +56,7 @@ const en = {
   glow: { title: "Like what you see?", text: "Reserve your spot on the waitlist and we'll reach out when it opens." },
   mv: {
     title: "Our Mission & Vision",
-    subtitle: "Insights of our DNA",
+    subtitle: "A look at our DNA",
     mission: "Our Mission",
     vision: "Our Vision",
     missionItems: [
@@ -65,7 +65,7 @@ const en = {
       { title: "Hassle-Free Earnings:", text: "Offer a seamless, effort-free way to earn extra money." },
       { title: "Responsible Risk Management:", text: "Apply disciplined strategies and safeguards designed to manage market risk and protect your capital." },
       { title: "Trust First:", text: "Build a foundation of trust with all our clients, prioritizing their financial security." },
-      { title: "Precision in Every Penny:", text: "Treat every single cent of our clients with the utmost importance and accuracy." },
+      { title: "Precision in Every Penny:", text: "Treat every single rupee of our clients with the utmost importance and accuracy." },
       { title: "Accessibility for All:", text: "Democratize the benefits of technological advancements in finance for individuals and businesses alike." },
       { title: "Sustainable Growth:", text: "Support sustainable financial growth for our clients through innovative solutions." },
       { title: "Empower Through Earnings:", text: "Empower individuals and businesses by providing them with additional sources of income." },

@@ -77,7 +77,7 @@ const en = {
     items: [
       ["What is the best way to reach Algova?", "Send us a message using the contact form on this page. Choose the topic that fits your question so it reaches the right team."],
       ["Will Algova ever ask for my password or OTP?", "Never. Algova will never ask for your broker password, OTP, PIN or bank details. Report any such request to us through the contact form."],
-      ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget, and we'll reach out when your spot opens."],
+      ["I want to join Algova. Where do I start?", "Join the waitlist with your name, mobile number, account type, stock broker and approximate investment budget, and we'll reach out when your spot opens."],
     ] as QA[],
   },
 };
@@ -158,7 +158,7 @@ const hi: typeof en = {
     items: [
       ["Algova से संपर्क करने का सबसे अच्छा तरीका क्या है?", "इस पेज पर दिए संपर्क फ़ॉर्म से हमें संदेश भेजें। अपने सवाल के अनुसार विषय चुनें ताकि वह सही टीम तक पहुँचे।"],
       ["क्या Algova कभी मेरा पासवर्ड या OTP माँगेगा?", "कभी नहीं। Algova कभी भी आपका ब्रोकर पासवर्ड, OTP, PIN या बैंक विवरण नहीं माँगेगा। ऐसे किसी भी अनुरोध की रिपोर्ट संपर्क फ़ॉर्म से हमें करें।"],
-      ["मैं Algova से जुड़ना चाहता हूँ। कहाँ से शुरू करूँ?", "अपने नाम, मोबाइल नंबर, स्टॉक ब्रोकर और अनुमानित निवेश बजट के साथ वेटलिस्ट जॉइन करें, आपकी जगह खुलते ही हम संपर्क करेंगे।"],
+      ["मैं Algova से जुड़ना चाहता हूँ। कहाँ से शुरू करूँ?", "अपने नाम, मोबाइल नंबर, अकाउंट का प्रकार, स्टॉक ब्रोकर और अनुमानित निवेश बजट के साथ वेटलिस्ट जॉइन करें, आपकी जगह खुलते ही हम संपर्क करेंगे।"],
     ],
   },
 };
@@ -239,7 +239,7 @@ const mr: typeof en = {
     items: [
       ["Algova शी संपर्क साधण्याचा सर्वोत्तम मार्ग कोणता?", "या पेजवरील संपर्क फॉर्मद्वारे आम्हाला संदेश पाठवा. तुमच्या प्रश्नाला साजेसा विषय निवडा, म्हणजे तो योग्य टीमपर्यंत पोहोचेल."],
       ["Algova कधी माझा पासवर्ड किंवा OTP मागेल का?", "कधीच नाही. Algova कधीही तुमचा ब्रोकर पासवर्ड, OTP, PIN किंवा बँक तपशील मागणार नाही. अशी कोणतीही विनंती संपर्क फॉर्मद्वारे आम्हाला कळवा."],
-      ["मला Algova मध्ये सामील व्हायचे आहे. सुरुवात कुठून करू?", "तुमचे नाव, मोबाइल नंबर, स्टॉक ब्रोकर आणि अंदाजे गुंतवणूक बजेटसह वेटलिस्टमध्ये सामील व्हा, तुमची जागा उघडताच आम्ही संपर्क करू."],
+      ["मला Algova मध्ये सामील व्हायचे आहे. सुरुवात कुठून करू?", "तुमचे नाव, मोबाइल नंबर, खात्याचा प्रकार, स्टॉक ब्रोकर आणि अंदाजे गुंतवणूक बजेटसह वेटलिस्टमध्ये सामील व्हा, तुमची जागा उघडताच आम्ही संपर्क करू."],
     ],
   },
 };

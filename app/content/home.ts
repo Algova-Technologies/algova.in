@@ -22,7 +22,7 @@ const en = {
     title: "What is Algova?",
     subtitle: "Algova is a modern path to your financial freedom",
     paras: [
-      "We at Algova are dedicated to helping you earn consistently and generate a substantial income using the stock exchange.",
+      "We at Algova are dedicated to helping you earn consistently and generate a substantial income through the stock market.",
       "Consider Algova an earning solution for your side income or even a daily livelihood. We work tirelessly to ensure that you get the opportunity to grow your wealth and enjoy a steady and reliable income.",
       "Achieve financial success with minimal investment and no stock trading knowledge.",
     ],
@@ -36,7 +36,7 @@ const en = {
     ] as [string, string][],
   },
   how: {
-    title: "How it Works",
+    title: "How It Works",
     subtitle: "Start in three simple steps",
     steps: [
       ["Connect", "Download the Algova app, sign up, and securely link your existing stock broker account."],
@@ -48,7 +48,7 @@ const en = {
   trust: {
     title: "Why Trust Algova?",
     subtitle: "People trust Algova, find out why you should too!",
-    why: ["Trust and Transparency Environment", "Fully Automated Platform", "Award Winning Research Team", "Dedicated RM Support", "Paperless Account Opening", "Prompt Support"],
+    why: ["Trust and Transparency Environment", "Fully Automated Platform", "Expert Research Team", "Dedicated RM Support", "Paperless Sign-up", "Prompt Support"],
     cards: [
       ["Empowering Your Financial Journey with Algova", "Algova trades for you using research-backed strategies, whether you are new to investing or experienced."],
       ["A Reliable Partner for Steady Income", "Our team keeps strategies tuned to changing market conditions, with risk controls built in."],
@@ -86,22 +86,9 @@ const en = {
   },
   pricing: {
     title: "Pricing",
-    subtitle: "Algova is here for you and everyone around you",
-    user: {
-      title: "User Account",
-      free: "Profit-based fee",
-      upTo: "(1 coin per ₹100)",
-      items: ["Daily, Weekly, Monthly Reports", "Details about current strategy", "Chat Support"],
-      rates: ["1 Coin = every ₹100 of net profit"],
-    },
-    business: {
-      title: "Business Account",
-      min: "Flat fee by trade investment",
-      items: ["Only pay for profitable trades", "Daily, Weekly, Monthly Reports", "Details about current strategy", "Live Chat Support"],
-      rates: ["10 Coins = 1 Profitable Trade (up to ₹25,000)", "20 Coins = 1 Profitable Trade (up to ₹50,000)", "50 Coins = 1 Profitable Trade (above ₹50,000)"],
-    },
+    subtitle: "Simple coin-based fees. Losing trades are always free.",
     all: "See full pricing and how coins work →",
-    strip: { text: "Pick your plan when your spot opens.", sub: "User and Business accounts are both available to waitlist members." },
+    strip: { text: "Pick your plan when your spot opens.", sub: "Individual and Business accounts are both available to waitlist members." },
   },
   faq: {
     title: "FAQ",
@@ -112,7 +99,7 @@ const en = {
       ["Do I need stock market knowledge to use Algova?", "No. Strategy research, selection and execution are handled by Algova. You choose how much to invest in your own broker account, and you can follow every trade in the app."],
       ["Where is my money kept?", "Your funds stay in your own broker account. Algova connects to your broker to place trades on your behalf; it does not hold your money."],
       ["Are returns guaranteed?", "No. All stock market investments carry risk and no trading system can guarantee profits. Algova uses disciplined risk management to manage, not eliminate, that risk."],
-      ["How do I get early access?", "Join the waitlist with your name, mobile number, stock broker and approximate investment budget. We'll contact you as soon as your spot opens."],
+      ["How do I get early access?", "Join the waitlist with your name, mobile number, account type, stock broker and approximate investment budget. We'll contact you as soon as your spot opens."],
     ] as QA[],
   },
 };
@@ -165,7 +152,7 @@ const hi: typeof en = {
   trust: {
     title: "Algova पर भरोसा क्यों करें?",
     subtitle: "लोग Algova पर भरोसा करते हैं, जानिए आपको भी क्यों करना चाहिए!",
-    why: ["भरोसे और पारदर्शिता का माहौल", "पूरी तरह ऑटोमेटेड प्लेटफ़ॉर्म", "पुरस्कार विजेता रिसर्च टीम", "समर्पित RM सपोर्ट", "पेपरलेस अकाउंट ओपनिंग", "तुरंत सहायता"],
+    why: ["भरोसे और पारदर्शिता का माहौल", "पूरी तरह ऑटोमेटेड प्लेटफ़ॉर्म", "विशेषज्ञ रिसर्च टीम", "समर्पित RM सपोर्ट", "पेपरलेस साइन-अप", "तुरंत सहायता"],
     cards: [
       ["Algova के साथ आपकी आर्थिक यात्रा को मज़बूती", "चाहे आप निवेश में नए हों या अनुभवी, Algova रिसर्च-आधारित स्ट्रैटेजी से आपके लिए ट्रेड करता है।"],
       ["नियमित आय के लिए भरोसेमंद साथी", "हमारी टीम बदलते बाज़ार के अनुसार स्ट्रैटेजी को ट्यून रखती है, जिनमें जोखिम नियंत्रण पहले से शामिल है।"],
@@ -203,22 +190,9 @@ const hi: typeof en = {
   },
   pricing: {
     title: "प्राइसिंग",
-    subtitle: "Algova आपके और आपके आसपास सभी के लिए है",
-    user: {
-      title: "यूज़र अकाउंट",
-      free: "मुनाफ़े पर आधारित शुल्क",
-      upTo: "(हर ₹100 पर 1 कॉइन)",
-      items: ["दैनिक, साप्ताहिक, मासिक रिपोर्ट", "मौजूदा स्ट्रैटेजी की जानकारी", "चैट सपोर्ट"],
-      rates: ["1 कॉइन = हर ₹100 शुद्ध मुनाफ़ा"],
-    },
-    business: {
-      title: "बिज़नेस अकाउंट",
-      min: "ट्रेड के निवेश के अनुसार तय शुल्क",
-      items: ["सिर्फ़ मुनाफ़े वाले ट्रेड के लिए भुगतान", "दैनिक, साप्ताहिक, मासिक रिपोर्ट", "मौजूदा स्ट्रैटेजी की जानकारी", "लाइव चैट सपोर्ट"],
-      rates: ["10 कॉइन्स = 1 मुनाफ़े वाला ट्रेड (₹25,000 तक)", "20 कॉइन्स = 1 मुनाफ़े वाला ट्रेड (₹50,000 तक)", "50 कॉइन्स = 1 मुनाफ़े वाला ट्रेड (₹50,000 से ज़्यादा)"],
-    },
+    subtitle: "आसान कॉइन-आधारित शुल्क। घाटे वाले ट्रेड हमेशा मुफ़्त।",
     all: "पूरी कीमतें और कॉइन कैसे काम करते हैं, देखें →",
-    strip: { text: "जगह खुलने पर अपना प्लान चुनें।", sub: "वेटलिस्ट सदस्यों के लिए यूज़र और बिज़नेस दोनों अकाउंट उपलब्ध हैं।" },
+    strip: { text: "जगह खुलने पर अपना प्लान चुनें।", sub: "वेटलिस्ट सदस्यों के लिए व्यक्तिगत और व्यवसाय, दोनों अकाउंट उपलब्ध हैं।" },
   },
   faq: {
     title: "सामान्य प्रश्न",
@@ -229,7 +203,7 @@ const hi: typeof en = {
       ["क्या Algova इस्तेमाल करने के लिए शेयर बाज़ार का ज्ञान ज़रूरी है?", "नहीं। स्ट्रैटेजी की रिसर्च, चुनाव और एक्ज़ीक्यूशन Algova करता है। आप तय करते हैं कि अपने ब्रोकर अकाउंट में कितना निवेश करना है, और ऐप में हर ट्रेड देख सकते हैं।"],
       ["मेरा पैसा कहाँ रहता है?", "आपके फंड आपके अपने ब्रोकर अकाउंट में रहते हैं। Algova आपकी ओर से ट्रेड करने के लिए आपके ब्रोकर से जुड़ता है; वह आपका पैसा अपने पास नहीं रखता।"],
       ["क्या रिटर्न की गारंटी है?", "नहीं। शेयर बाज़ार के हर निवेश में जोखिम होता है और कोई भी ट्रेडिंग सिस्टम मुनाफ़े की गारंटी नहीं दे सकता। Algova अनुशासित जोखिम प्रबंधन से इस जोखिम को संभालता है, खत्म नहीं करता।"],
-      ["अर्ली एक्सेस कैसे पाएँ?", "अपने नाम, मोबाइल नंबर, स्टॉक ब्रोकर और अनुमानित निवेश बजट के साथ वेटलिस्ट जॉइन करें। आपकी जगह खुलते ही हम आपसे संपर्क करेंगे।"],
+      ["अर्ली एक्सेस कैसे पाएँ?", "अपने नाम, मोबाइल नंबर, अकाउंट का प्रकार, स्टॉक ब्रोकर और अनुमानित निवेश बजट के साथ वेटलिस्ट जॉइन करें। आपकी जगह खुलते ही हम आपसे संपर्क करेंगे।"],
     ],
   },
 };
@@ -282,7 +256,7 @@ const mr: typeof en = {
   trust: {
     title: "Algova वर विश्वास का ठेवावा?",
     subtitle: "लोक Algova वर विश्वास ठेवतात, तुम्हीही का ठेवावा ते जाणून घ्या!",
-    why: ["विश्वास आणि पारदर्शकतेचे वातावरण", "पूर्णपणे ऑटोमेटेड प्लॅटफॉर्म", "पुरस्कारप्राप्त रिसर्च टीम", "समर्पित RM सपोर्ट", "पेपरलेस अकाउंट ओपनिंग", "तत्पर सहाय्य"],
+    why: ["विश्वास आणि पारदर्शकतेचे वातावरण", "पूर्णपणे ऑटोमेटेड प्लॅटफॉर्म", "तज्ज्ञ रिसर्च टीम", "समर्पित RM सपोर्ट", "पेपरलेस साइन-अप", "तत्पर सहाय्य"],
     cards: [
       ["Algova सोबत तुमच्या आर्थिक प्रवासाला बळ", "तुम्ही गुंतवणुकीत नवीन असा किंवा अनुभवी, Algova संशोधनावर आधारित स्ट्रॅटेजी वापरून तुमच्यासाठी ट्रेड करते."],
       ["नियमित उत्पन्नासाठी विश्वासार्ह साथीदार", "आमची टीम बदलत्या बाजारानुसार स्ट्रॅटेजी ट्यून ठेवते, ज्यात जोखीम नियंत्रण आधीच समाविष्ट आहे."],
@@ -320,22 +294,9 @@ const mr: typeof en = {
   },
   pricing: {
     title: "प्राइसिंग",
-    subtitle: "Algova तुमच्यासाठी आणि तुमच्या आजूबाजूच्या सर्वांसाठी आहे",
-    user: {
-      title: "युजर अकाउंट",
-      free: "नफ्यावर आधारित शुल्क",
-      upTo: "(प्रत्येक ₹100 वर 1 कॉइन)",
-      items: ["दैनिक, साप्ताहिक, मासिक रिपोर्ट", "सध्याच्या स्ट्रॅटेजीची माहिती", "चॅट सपोर्ट"],
-      rates: ["1 कॉइन = प्रत्येक ₹100 निव्वळ नफा"],
-    },
-    business: {
-      title: "बिझनेस अकाउंट",
-      min: "ट्रेडच्या गुंतवणुकीनुसार ठराविक शुल्क",
-      items: ["फक्त नफ्याच्या ट्रेडसाठी पैसे द्या", "दैनिक, साप्ताहिक, मासिक रिपोर्ट", "सध्याच्या स्ट्रॅटेजीची माहिती", "लाइव्ह चॅट सपोर्ट"],
-      rates: ["10 कॉइन्स = 1 नफ्याचा ट्रेड (₹25,000 पर्यंत)", "20 कॉइन्स = 1 नफ्याचा ट्रेड (₹50,000 पर्यंत)", "50 कॉइन्स = 1 नफ्याचा ट्रेड (₹50,000 पेक्षा जास्त)"],
-    },
+    subtitle: "सोपे कॉइनवर आधारित शुल्क. तोट्याचे ट्रेड नेहमी मोफत.",
     all: "संपूर्ण किंमती आणि कॉइन कसे काम करतात ते पाहा →",
-    strip: { text: "जागा उघडल्यावर तुमचा प्लॅन निवडा.", sub: "वेटलिस्ट सदस्यांसाठी युजर आणि बिझनेस दोन्ही अकाउंट उपलब्ध आहेत." },
+    strip: { text: "जागा उघडल्यावर तुमचा प्लॅन निवडा.", sub: "वेटलिस्ट सदस्यांसाठी वैयक्तिक आणि व्यवसाय दोन्ही अकाउंट उपलब्ध आहेत." },
   },
   faq: {
     title: "वारंवार विचारले जाणारे प्रश्न",
@@ -346,7 +307,7 @@ const mr: typeof en = {
       ["Algova वापरण्यासाठी शेअर बाजाराचे ज्ञान आवश्यक आहे का?", "नाही. स्ट्रॅटेजीचे संशोधन, निवड आणि अंमलबजावणी Algova करते. तुमच्या ब्रोकर अकाउंटमध्ये किती गुंतवायचे ते तुम्ही ठरवता आणि ॲपमध्ये प्रत्येक ट्रेड पाहू शकता."],
       ["माझे पैसे कुठे ठेवले जातात?", "तुमचे फंड तुमच्याच ब्रोकर अकाउंटमध्ये राहतात. तुमच्या वतीने ट्रेड करण्यासाठी Algova तुमच्या ब्रोकरशी जोडले जाते; ते तुमचे पैसे स्वतःकडे ठेवत नाही."],
       ["परताव्याची हमी आहे का?", "नाही. शेअर बाजारातील प्रत्येक गुंतवणुकीत जोखीम असते आणि कोणतीही ट्रेडिंग सिस्टीम नफ्याची हमी देऊ शकत नाही. Algova शिस्तबद्ध जोखीम व्यवस्थापनाने ही जोखीम सांभाळते, संपवत नाही."],
-      ["अर्ली ॲक्सेस कसा मिळेल?", "तुमचे नाव, मोबाइल नंबर, स्टॉक ब्रोकर आणि अंदाजे गुंतवणूक बजेटसह वेटलिस्टमध्ये सामील व्हा. तुमची जागा उघडताच आम्ही तुमच्याशी संपर्क करू."],
+      ["अर्ली ॲक्सेस कसा मिळेल?", "तुमचे नाव, मोबाइल नंबर, खात्याचा प्रकार, स्टॉक ब्रोकर आणि अंदाजे गुंतवणूक बजेटसह वेटलिस्टमध्ये सामील व्हा. तुमची जागा उघडताच आम्ही तुमच्याशी संपर्क करू."],
     ],
   },
 };

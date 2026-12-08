@@ -5,7 +5,7 @@ const en = {
   perks: [
     ["Early access", "Be among the first to use Algova when new spots open."],
     ["Free coins", "Waitlist members are first in line for free joining coins."],
-    ["Joining coupon", "A coupon for our free introductory service period."],
+    ["Broker bonus", "Extra coins when you connect your broker."],
     ["Guided onboarding", "Our team helps you connect your broker and get set up."],
   ] as [string, string][],
   privacy: "Your details are used only to contact you about Algova.",
@@ -49,7 +49,7 @@ const hi: typeof en = {
   perks: [
     ["अर्ली एक्सेस", "नई जगहें खुलते ही Algova इस्तेमाल करने वाले पहले लोगों में शामिल हों।"],
     ["फ्री कॉइन्स", "फ्री जॉइनिंग कॉइन्स के लिए वेटलिस्ट सदस्य सबसे आगे होते हैं।"],
-    ["जॉइनिंग कूपन", "हमारी फ्री शुरुआती सर्विस अवधि के लिए एक कूपन।"],
+    ["ब्रोकर बोनस", "ब्रोकर जोड़ने पर अतिरिक्त कॉइन्स।"],
     ["गाइडेड ऑनबोर्डिंग", "ब्रोकर जोड़ने और सेटअप करने में हमारी टीम आपकी मदद करती है।"],
   ],
   privacy: "आपकी जानकारी का उपयोग सिर्फ़ Algova के बारे में आपसे संपर्क करने के लिए होता है।",
@@ -90,7 +90,7 @@ const mr: typeof en = {
   perks: [
     ["अर्ली ॲक्सेस", "नवीन जागा उघडताच Algova वापरणाऱ्या पहिल्या लोकांपैकी एक व्हा."],
     ["मोफत कॉइन्स", "मोफत जॉइनिंग कॉइन्ससाठी वेटलिस्ट सदस्य सर्वात पुढे असतात."],
-    ["जॉइनिंग कूपन", "आमच्या मोफत सुरुवातीच्या सर्व्हिस कालावधीसाठी कूपन."],
+    ["ब्रोकर बोनस", "ब्रोकर जोडल्यावर अतिरिक्त कॉइन्स."],
     ["मार्गदर्शित ऑनबोर्डिंग", "ब्रोकर जोडण्यासाठी आणि सेटअपसाठी आमची टीम तुम्हाला मदत करते."],
   ],
   privacy: "तुमची माहिती फक्त Algova बद्दल तुमच्याशी संपर्क साधण्यासाठी वापरली जाते.",

@@ -1,9 +1,10 @@
-import { Atom, BadgeCheck, BriefcaseBusiness, ChartColumn, Check, Crosshair, FileText, Gem, GraduationCap, HeartHandshake, ShieldCheck, ShieldHalf, Headset, LifeBuoy, Plug, Rocket, Send, Sparkles, Sprout, Wallet, WandSparkles, Workflow, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
+import { Atom, BadgeCheck, ChartColumn, Check, Crosshair, FileText, Gem, GraduationCap, HeartHandshake, ShieldCheck, ShieldHalf, Headset, LifeBuoy, Plug, Rocket, Send, Sparkles, Wallet, WandSparkles, Workflow, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
 import Button from "../components/Button";
 import Faq, { faqLd } from "../components/Faq";
 import Steps from "../components/Steps";
 import SmartLink from "../components/SmartLink";
 import Card from "../components/Card";
+import PlanCards from "../components/PlanCards";
 import FeatureBox from "../components/FeatureBox";
 import { CtaGlow, CtaMarquee, CtaSpotlight, CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import Section from "../components/Section";
@@ -173,26 +174,7 @@ export default function Home() {
       <CtaSpotlight />
 
       <Section id="pricing" title={t.pricing.title} subtitle={t.pricing.subtitle}>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card title={t.pricing.user.title} icon={Sprout}>
-            <PriceList
-              color="text-brand dark:text-indigo-400"
-              items={[
-                <>{t.pricing.user.free} <span className="text-zinc-400">{t.pricing.user.upTo}</span></>,
-                null,
-                ...t.pricing.user.items,
-              ]}
-              rates={t.pricing.user.rates}
-            />
-          </Card>
-          <Card title={t.pricing.business.title} icon={BriefcaseBusiness} className="border-brand/40 ring-4 ring-brand/5 dark:border-indigo-500/40">
-            <PriceList
-              color="text-brand dark:text-indigo-400"
-              items={[t.pricing.business.min, null, ...t.pricing.business.items]}
-              rates={t.pricing.business.rates}
-            />
-          </Card>
-        </div>
+        <PlanCards />
         <p className="mt-8 text-center">
           <SmartLink to="/pricing/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">{t.pricing.all}</SmartLink>
         </p>
@@ -209,24 +191,5 @@ export default function Home() {
         </div>
       </Section>
     </>
-  );
-}
-
-// `null` in items marks where the coin rates go.
-function PriceList({ items, rates, color }: { items: (React.ReactNode | null)[]; rates: string[]; color: string }) {
-  return (
-    <ul className="mt-4 space-y-2.5 text-sm">
-      {items.map((it, i) =>
-        it === null ? (
-          <li key={i} className="rounded-xl bg-zinc-50 px-3 py-2.5 font-medium text-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-200">
-            {rates.map((r) => <p key={r}>{r}</p>)}
-          </li>
-        ) : (
-          <li key={i} className="flex items-center gap-2">
-            <Check className={`size-4 shrink-0 ${color}`} /> <span>{it}</span>
-          </li>
-        ),
-      )}
-    </ul>
   );
 }
