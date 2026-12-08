@@ -193,6 +193,9 @@ export default function Home() {
             />
           </Card>
         </div>
+        <p className="mt-8 text-center">
+          <SmartLink to="/pricing/" className="text-sm font-medium text-zinc-900 hover:underline dark:text-white">{t.pricing.all}</SmartLink>
+        </p>
       </Section>
 
       <CtaStrip text={t.pricing.strip.text} sub={t.pricing.strip.sub} />

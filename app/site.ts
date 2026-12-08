@@ -50,6 +50,10 @@ export const PAGES: Page[] = [
     title: "How Algova Works | Connect, Invest, Relax | Algova",
     description: "Connect your broker, invest, and relax while Algova's algorithms trade for you. See our research philosophy and work ethics.",
     t: { hi: {label: "यह कैसे काम करता है", title: "Algova कैसे काम करता है | जुड़ें, निवेश करें, आराम करें | Algova", description: "अपना ब्रोकर जोड़ें, निवेश करें और आराम करें, Algova के एल्गोरिदम आपके लिए ट्रेड करते हैं। हमारी रिसर्च फ़िलॉसफ़ी और कार्य-नीति देखें।"}, mr: {label: "हे कसे काम करते", title: "Algova कसे काम करते | जोडा, गुंतवा, निश्चिंत राहा | Algova", description: "तुमचा ब्रोकर जोडा, गुंतवणूक करा आणि निश्चिंत राहा, Algova चे अल्गोरिदम तुमच्यासाठी ट्रेड करतात. आमचे रिसर्च तत्त्वज्ञान आणि कार्यनीती पाहा."} } },
+  { path: "/pricing", file: "routes/pricing.tsx", label: "Pricing",
+    title: "Pricing | Coin-Based Trade Fees for Individuals & Businesses | Algova",
+    description: "Algova pricing: individuals pay 1 coin per ₹100 of net profit; businesses pay a flat fee per profitable trade by investment. How coins, coupons, referrals and transfers work.",
+    t: { hi: {label: "कीमतें", title: "कीमतें | व्यक्तियों और व्यवसायों के लिए कॉइन-आधारित ट्रेड शुल्क | Algova", description: "Algova की कीमतें: व्यक्ति हर ₹100 शुद्ध मुनाफ़े पर 1 कॉइन देते हैं; व्यवसाय निवेश के अनुसार हर मुनाफ़े वाले ट्रेड पर तय शुल्क देते हैं। कॉइन, कूपन, रेफ़रल और ट्रांसफ़र कैसे काम करते हैं।"}, mr: {label: "किंमती", title: "किंमती | व्यक्ती आणि व्यवसायांसाठी कॉइनवर आधारित ट्रेड शुल्क | Algova", description: "Algova च्या किंमती: व्यक्ती प्रत्येक ₹100 निव्वळ नफ्यावर 1 कॉइन देतात; व्यवसाय गुंतवणुकीनुसार प्रत्येक नफ्याच्या ट्रेडवर ठराविक शुल्क देतात. कॉइन, कूपन, रेफरल आणि ट्रान्सफर कसे काम करतात."} } },
   { path: "/about", file: "routes/about.tsx", legacy: "about.html", label: "About",
     title: "About Algova | Algo Trading for Everyone",
     description: "Algova empowers people to earn financial freedom hassle-free through research-backed, transparent algo trading.",
@@ -165,10 +169,10 @@ export function seo(pathname: string) {
 }
 
 // Paths are English; components add the language prefix (see withLang).
-export const NAV = ["/", "/about", "/how-it-works", "/contact"];
+export const NAV = ["/", "/about", "/how-it-works", "/pricing", "/contact"];
 
 export const LINK_GROUPS = [
-  { key: "company", paths: ["/", "/about", "/how-it-works", "/waitlist"] },
+  { key: "company", paths: ["/", "/about", "/how-it-works", "/pricing", "/waitlist"] },
   { key: "assistance", paths: ["/faqs", "/contact"] },
   { key: "policy", paths: ["/privacy-policy", "/terms-and-conditions", "/risk-disclosure", "/disclaimer"] },
 ] as const;

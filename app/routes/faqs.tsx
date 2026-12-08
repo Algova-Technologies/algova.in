@@ -30,6 +30,9 @@ export default function Faqs() {
           {t.groups.map((g, i) => (
             <div key={g.group} id={IDS[i]} className="scroll-mt-28">
               <Faq title={g.group} items={g.items} />
+              {IDS[i] === "pricing-coins" && (
+                <SmartLink to="/pricing/" className="mt-4 inline-block text-sm font-medium text-zinc-900 hover:underline dark:text-white">{t.pricing}</SmartLink>
+              )}
             </div>
           ))}
         </div>
