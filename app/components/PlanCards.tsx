@@ -15,7 +15,7 @@ const SLAB_PICK = [10_000, 40_000, 75_000]; // investment to show when a slab ro
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const shell = "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/5 dark:bg-zinc-900/40";
-const slider = "mt-3 w-full cursor-pointer accent-brand dark:accent-indigo-400";
+const slider = "range mt-3 w-full cursor-pointer";
 
 function Head({ icon, title, tag, price, per }: { icon: LucideIcon; title: string; tag: string; price: string; per: string }) {
   return (

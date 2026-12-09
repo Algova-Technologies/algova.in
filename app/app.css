@@ -90,3 +90,11 @@ select.appearance-none {
 .dark .hero-bg::after {
   background: radial-gradient(50% 45% at 50% 0%, rgb(99 102 241 / 0.25), transparent 75%);
 }
+
+/* Plan calculator sliders: bigger thumb than the native one. */
+.range { appearance: none; height: 0.5rem; border-radius: 9999px; background: #e0e7ff; }
+.dark .range { background: #312e81; }
+.range::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: var(--color-brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+.range::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border-radius: 9999px; background: var(--color-brand); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+.dark .range::-webkit-slider-thumb { background: var(--color-brand-light); }
+.dark .range::-moz-range-thumb { background: var(--color-brand-light); }
