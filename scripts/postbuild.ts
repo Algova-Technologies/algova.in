@@ -24,7 +24,7 @@ ${urls.join("\n")}
 
 writeFileSync(`${out}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-// Static hosts (GitHub Pages, plain Apache) can't send 301s from config we control here,
+// Static hosts (Netlify without redirect rules, plain Apache) can't send 301s from config we control here,
 // so each old URL gets a tiny page: canonical + meta refresh, which Google treats as a redirect.
 const stub = (file: string, path: string, title: string) => {
   const to = canonical(path);
@@ -43,7 +43,7 @@ for (const r of REMOVED) {
   if (r.legacy) stub(`${out}/${r.legacy}`, r.to, "Moved");
 }
 
-// GitHub Pages serves 404.html for unknown paths.
+// Netlify serves 404.html for unknown paths.
 const fallback = `${out}/__spa-fallback.html`;
 if (existsSync(fallback)) copyFileSync(fallback, `${out}/404.html`);
 
