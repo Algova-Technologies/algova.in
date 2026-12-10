@@ -7,8 +7,9 @@
   --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif;
   --font-mono: Poppins, ui-sans-serif, system-ui, sans-serif;
   --font-serif: Poppins, ui-sans-serif, system-ui, sans-serif;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-bar: bar 2.4s ease-in-out infinite;
+  /* Decorative motion plays once, never loops: no constant repaints on low-end phones. */
+  --animate-float: float 1.2s ease-in-out 1;
+  --animate-bar: bar 1.2s ease-in-out 1;
   --color-brand: #4f46e5;
   --color-brand-light: #6366f1;
 }
@@ -28,9 +29,7 @@
 @keyframes bar { 50% { transform: scaleY(0.55); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-@keyframes turn { to { transform: rotate(1turn); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes flow { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

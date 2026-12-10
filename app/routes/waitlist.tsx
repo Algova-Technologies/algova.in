@@ -97,7 +97,7 @@ export default function Waitlist() {
         {items.map(({ icon: Icon, value, label, note }) => (
           <label
             key={value}
-            className={`group relative flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10 ${item}`}
+            className={`group relative flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-zinc-200 px-2 py-4 sm:p-4 text-center transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 has-checked:border-brand has-checked:bg-brand/5 has-checked:ring-4 has-checked:ring-brand/10 has-focus-visible:ring-4 has-focus-visible:ring-brand/20 dark:border-zinc-800 dark:has-checked:border-indigo-400 dark:has-checked:bg-indigo-500/10 ${item}`}
           >
             <input
               type="radio"
@@ -107,7 +107,7 @@ export default function Waitlist() {
               onChange={() => (set(k, value), setTouched((t) => ({ ...t, [k]: true })))}
               className="peer sr-only"
             />
-            <span className="grid size-10 place-items-center rounded-xl bg-zinc-100 text-zinc-500 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
+            <span className="grid size-10 place-items-center rounded-xl bg-zinc-100 text-zinc-500 transition group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
               <Icon className="size-5" />
             </span>
             <span className="text-xs font-semibold whitespace-nowrap text-zinc-900 sm:text-sm dark:text-white">{label}</span>
@@ -132,7 +132,7 @@ export default function Waitlist() {
             <ul className="mt-8 space-y-5">
               {t.perks.map(([title, text], i) => [PERK_ICONS[i], title, text] as const).map(([Icon, title, text]) => (
                 <li key={title} className="group flex gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 transition duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 transition group-hover:scale-110 group-hover:-rotate-6">
                     <Icon className="size-5" />
                   </span>
                   <span>

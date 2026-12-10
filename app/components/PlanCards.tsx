@@ -14,13 +14,13 @@ const SLABS = [[25_000, 10], [50_000, 20], [Infinity, 50]] as const;
 const SLAB_PICK = [10_000, 40_000, 75_000]; // investment to show when a slab row is clicked
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-const shell = "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/5 dark:bg-zinc-900/40";
+const shell = "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/5 dark:bg-zinc-900/40";
 const slider = "range mt-3 w-full cursor-pointer";
 
 function Head({ icon, title, tag, price, per }: { icon: LucideIcon; title: string; tag: string; price: string; per: string }) {
   return (
     <>
-      <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 size-48 rounded-full bg-brand/10 opacity-0 blur-3xl transition duration-500 group-hover:opacity-100 dark:bg-indigo-500/20" />
+      <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 size-48 rounded-full bg-brand/10 opacity-0 blur-3xl transition group-hover:opacity-100 dark:bg-indigo-500/20" />
       <IconTile icon={icon} />
       <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{title}</h3>
       <p className="text-sm text-zinc-500 dark:text-zinc-400">{tag}</p>
@@ -39,7 +39,7 @@ function Features({ items, icons }: { items: string[]; icons: LucideIcon[] }) {
         const Icon = icons[i];
         return (
           <li key={text} className="group/f flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm text-zinc-700 transition hover:bg-brand/5 dark:text-zinc-300 dark:hover:bg-indigo-500/10">
-            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 transition duration-300 group-hover/f:scale-110 group-hover/f:-rotate-6 dark:text-emerald-400">
+            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 transition group-hover/f:scale-110 group-hover/f:-rotate-6 dark:text-emerald-400">
               <Icon className="size-4" />
             </span>
             {text}

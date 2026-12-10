@@ -17,7 +17,7 @@ export default function BackToTop() {
       type="button"
       aria-label={t.backToTop}
       onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-      className={`fixed right-5 bottom-5 z-40 grid size-10 place-items-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 shadow-sm backdrop-blur transition hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 ${
+      className={`fixed right-5 bottom-5 z-40 grid size-10 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 ${
         show ? "opacity-100" : "pointer-events-none invisible opacity-0"
       }`}
     >

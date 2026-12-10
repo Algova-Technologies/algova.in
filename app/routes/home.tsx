@@ -30,7 +30,7 @@ function HeroPreview() {
   return (
     <div className="relative mx-auto w-full max-w-md">
       <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-linear-to-br from-brand/25 via-indigo-400/10 to-emerald-400/20 blur-2xl" />
-      <div className="rounded-3xl border border-zinc-200 bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90">
+      <div className="rounded-3xl border border-zinc-200 bg-white/90 p-6 shadow-2xl shadow-brand/10 dark:border-zinc-800 dark:bg-zinc-900/90">
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-zinc-900 dark:text-white">{t.title}</span>
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
@@ -104,7 +104,7 @@ export default function Home() {
           </div>
           <ul className="grid gap-3 rounded-3xl bg-linear-to-br from-brand to-indigo-400 p-6 text-white shadow-xl shadow-brand/20">
             {t.about.glance.map((g, i) => [GLANCE_ICONS[i], g] as const).map(([Icon, t]) => (
-              <li key={t} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-medium backdrop-blur transition hover:bg-white/20">
+              <li key={t} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-medium transition hover:bg-white/20">
                 <Icon className="size-5 shrink-0" /> {t}
               </li>
             ))}

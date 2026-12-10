@@ -58,7 +58,7 @@ export default function HowItWorks() {
       <Section title={t.steps.title} subtitle={t.steps.subtitle} className="pt-4 md:pt-6">
         <div role="tablist" aria-label={t.steps.tablist} onKeyDown={onKey} className="relative mx-auto mb-10 grid max-w-3xl grid-cols-3 gap-3">
           <span aria-hidden className="absolute top-7 right-[16.66%] left-[16.66%] -z-10 h-0.5 bg-zinc-200 dark:bg-zinc-800">
-            <span className="block h-full bg-brand transition-all duration-500 dark:bg-indigo-400" style={{ width: `${(active / (STEPS.length - 1)) * 100}%` }} />
+            <span className="block h-full bg-brand transition-all dark:bg-indigo-400" style={{ width: `${(active / (STEPS.length - 1)) * 100}%` }} />
           </span>
           {STEPS.map(({ icon: Icon, title }, i) => {
             const on = i === active;
@@ -75,7 +75,7 @@ export default function HowItWorks() {
                 className="group flex flex-col items-center gap-3 rounded-2xl p-2 outline-none focus-visible:ring-4 focus-visible:ring-brand/20"
               >
                 <span
-                  className={`relative grid size-14 place-items-center rounded-2xl border-2 transition duration-300 group-hover:scale-110 ${
+                  className={`relative grid size-14 place-items-center rounded-2xl border-2 transition group-hover:scale-110 ${
                     on ? "border-brand bg-brand text-white shadow-lg shadow-brand/30 dark:border-indigo-400 dark:bg-indigo-500"
                     : i < active ? "border-brand bg-white text-brand dark:border-indigo-400 dark:bg-zinc-950 dark:text-indigo-400"
                     : "border-zinc-200 bg-white text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950"
@@ -130,11 +130,11 @@ export default function HowItWorks() {
       <Section title={t.pipeline.title} subtitle={t.pipeline.subtitle}>
         <ol className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <span aria-hidden className="absolute top-8 right-[12.5%] left-[12.5%] hidden h-0.5 overflow-hidden bg-zinc-200 lg:block dark:bg-zinc-800">
-            <span className="block h-full w-1/3 animate-[flow_2.5s_linear_infinite] bg-linear-to-r from-transparent via-brand to-transparent" />
+            <span className="block h-full w-1/3 bg-linear-to-r from-transparent via-brand to-transparent" />
           </span>
           {t.pipeline.items.map(([title, text], i) => [PIPELINE_ICONS[i], title, text] as const).map(([Icon, title, text], i) => (
             <li key={title} className="group relative text-center">
-              <span className="relative mx-auto grid size-16 place-items-center rounded-2xl border border-zinc-200 bg-white text-brand shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-brand/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-400">
+              <span className="relative mx-auto grid size-16 place-items-center rounded-2xl border border-zinc-200 bg-white text-brand shadow-sm transition group-hover:-translate-y-1 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-brand/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-indigo-400">
                 <Icon className="size-7" />
                 <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-brand text-xs font-semibold text-white dark:bg-indigo-500">{i + 1}</span>
               </span>
@@ -198,7 +198,7 @@ function StepVisual({ step }: { step: number }) {
           <div className="space-y-2">
             <p className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{t.connect}</p>
             {t.connectRows.map((r, i) => (
-              <div key={r} className={`${row} animate-[rise_.5s_ease-out_both]`} style={{ animationDelay: `${0.3 + i * 0.4}s` }}>
+              <div key={r} className={`${row} animate-[rise_.5s_ease-out_both]`} style={{ animationDelay: `${i * 0.1}s` }}>
                 <Check className="size-4 text-emerald-500" /> {r}
               </div>
             ))}

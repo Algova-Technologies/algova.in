@@ -36,10 +36,9 @@ export function CtaStrip({ text, sub }: { text?: string; sub?: string }) {
     <Wrap>
       <SmartLink
         to={TO}
-        className="group flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-brand/5 p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10 sm:flex-row sm:text-left dark:border-indigo-500/20 dark:bg-indigo-500/10"
+        className="group flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-brand/5 p-4 text-center transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10 sm:flex-row sm:text-left dark:border-indigo-500/20 dark:bg-indigo-500/10"
       >
         <span className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white dark:bg-indigo-500">
-          <span className="absolute inset-0 animate-ping rounded-xl bg-brand/40 [animation-duration:2s]" />
           <BellRing className="relative size-5 transition group-hover:rotate-12" />
         </span>
         <span className="flex-1">
@@ -58,9 +57,9 @@ export function CtaGlow({ title, text }: { title?: string; text?: string }) {
   return (
     <Wrap>
       <SmartLink to={TO} className="group relative block overflow-hidden rounded-3xl p-px">
-        <span aria-hidden className="absolute -inset-[150%] animate-[turn_6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_70%,var(--color-brand)_85%,#34d399_95%,transparent)]" />
+        <span aria-hidden className="absolute -inset-[150%] bg-[conic-gradient(from_0deg,transparent_0_70%,var(--color-brand)_85%,#34d399_95%,transparent)]" />
         <span className="relative flex flex-col items-center gap-6 rounded-[calc(1.5rem-1px)] bg-white px-6 py-10 text-center md:flex-row md:px-10 md:text-left dark:bg-zinc-950">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-brand to-indigo-400 text-white shadow-lg shadow-brand/30 transition duration-300 group-hover:scale-110 group-hover:rotate-6">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-brand to-indigo-400 text-white shadow-lg shadow-brand/30 transition group-hover:scale-110 group-hover:rotate-6">
             <Rocket className="size-7" />
           </span>
           <span className="flex-1">
@@ -81,7 +80,7 @@ export function CtaSplit() {
   const t = cta.split;
   return (
     <Wrap wide>
-      <div className="grid overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-brand/5 transition duration-300 hover:shadow-2xl hover:shadow-brand/10 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="grid overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl shadow-brand/5 transition hover:shadow-2xl hover:shadow-brand/10 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900/60">
         <div className="relative overflow-hidden bg-linear-to-br from-brand to-indigo-400 p-8 text-white md:p-10">
           <span aria-hidden className="absolute -right-16 -bottom-16 size-56 animate-float rounded-full bg-white/10 blur-xl" />
           <Sparkles className="mb-4 size-8" />
@@ -117,9 +116,9 @@ export function CtaTiles({ title }: { title?: string }) {
           <SmartLink
             key={t}
             to={TO}
-            className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-brand hover:shadow-xl hover:shadow-brand/25 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:bg-indigo-500"
+            className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:border-transparent hover:bg-brand hover:shadow-xl hover:shadow-brand/25 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:bg-indigo-500"
           >
-            <span className="mb-4 grid size-11 place-items-center rounded-xl bg-brand/10 text-brand transition duration-500 group-hover:bg-white/20 group-hover:text-white group-hover:[transform:rotateY(180deg)] dark:bg-indigo-500/15 dark:text-indigo-400">
+            <span className="mb-4 grid size-11 place-items-center rounded-xl bg-brand/10 text-brand transition group-hover:bg-white/20 group-hover:text-white group-hover:[transform:rotateY(180deg)] dark:bg-indigo-500/15 dark:text-indigo-400">
               <Icon className="size-5" />
             </span>
             <span className="block font-semibold text-zinc-900 transition group-hover:text-white dark:text-white">{t}</span>
@@ -168,7 +167,7 @@ export function CtaSpotlight({ title, text }: { title?: string; text?: string })
   return (
     <Wrap wide>
       <SmartLinkSpot onPointerMove={move}>
-        <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100 [background:radial-gradient(400px_circle_at_var(--x,50%)_var(--y,50%),rgb(99_102_241/0.35),transparent_60%)]" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100 [background:radial-gradient(400px_circle_at_var(--x,50%)_var(--y,50%),rgb(99_102_241/0.35),transparent_60%)]" />
         <span aria-hidden className="pointer-events-none absolute inset-0 [background:radial-gradient(60%_120%_at_50%_0%,rgb(99_102_241/0.3),transparent_70%)]" />
         <span className="relative mx-auto flex max-w-2xl flex-col items-center text-center">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300">

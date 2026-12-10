@@ -57,9 +57,9 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
         scrolled || open
-          ? "border-zinc-200/70 bg-white/80 backdrop-blur-xl dark:border-zinc-800/70 dark:bg-zinc-950/80"
+          ? "border-zinc-200/70 bg-white/95 dark:border-zinc-800/70 dark:bg-zinc-950/95"
           : "border-transparent"
       }`}
     >
