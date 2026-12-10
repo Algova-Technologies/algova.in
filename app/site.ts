@@ -35,7 +35,7 @@ export type Page = {
   legal?: boolean; // legal pages are never translated: same English text in every language
   t?: Partial<Record<Lang, Text>>;
   file: string; // route module, relative to app/
-  legacy?: string; // old .html URL, redirected by scripts/postbuild.ts
+  legacy?: string; // old .html URL, 301-redirected via _redirects (scripts/postbuild.ts)
   label: string;
   title: string;
   description: string;
@@ -85,7 +85,7 @@ export const PAGES: Page[] = [
     t: { hi: {label: "अस्वीकरण"}, mr: {label: "अस्वीकरण"} } },
 ];
 
-// Pages removed on 2026-12-03. Old URLs (clean and legacy .html) get redirect stubs from scripts/postbuild.ts.
+// Pages removed on 2026-12-03. Old URLs (clean and legacy .html) get 301s in _redirects from scripts/postbuild.ts.
 export const REMOVED = [
   { path: "/what-is-algova", legacy: "what_is_algova.html", to: "/about" },
   { path: "/csr", legacy: "csr.html", to: "/about" },

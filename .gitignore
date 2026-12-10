@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build output (deployed to the gh-pages branch by `npm run deploy`)
+# Build output (Netlify builds and publishes build/client)
 build/
 .react-router/
 
