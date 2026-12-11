@@ -1,5 +1,5 @@
 // Individual and Business plan cards, shared by the home and pricing pages. Numbers match the app
-// (algova_webapp_api coins.py: fee(), BUSINESS_FEES, NGO_FEE, welcome / broker coupons, check-in, referrals); change them there first.
+// (algova_webapp_api coins.py: fee(), BUSINESS_FEES, NONPROFIT_FEE, welcome / broker coupons, check-in, referrals); change them there first.
 // Features: same order as the icons in components/PlanCards.tsx.
 
 const en = {
@@ -24,18 +24,18 @@ const en = {
   },
   business: {
     title: "Business",
-    tag: "For companies, firms & NGOs",
+    tag: "For companies, firms & non-profits",
     price: "10–50 coins",
     per: "per profitable trade",
     calc: "Try it: investment in a trade",
     tiers: ["Up to ₹25,000", "₹25,001 – ₹50,000", "Above ₹50,000"],
     coins: (n: number) => `${n} coins`,
-    ngo: "NGO, any investment",
+    ngo: "Non-profits (NGO, trust, temple, school, college), any investment",
     note: "Investment = entry price × quantity.",
     features: [
       "Losing trades are free",
       "Flat, predictable fee per trade",
-      "NGOs pay just 4 coins per trade",
+      "Non-profits pay just 4 coins per trade",
       "50 welcome coins + 50 for connecting your broker",
       "Earn up to 365 coins per employee you refer",
       "Daily, weekly & monthly reports",
@@ -66,18 +66,18 @@ const hi: typeof en = {
   },
   business: {
     title: "व्यवसाय",
-    tag: "कंपनियों, फ़र्म और NGO के लिए",
+    tag: "कंपनियों, फ़र्म और गैर-लाभकारी संस्थाओं के लिए",
     price: "10–50 कॉइन",
     per: "हर मुनाफ़े वाले ट्रेड पर",
     calc: "आज़माएँ: एक ट्रेड में निवेश",
     tiers: ["₹25,000 तक", "₹25,001 – ₹50,000", "₹50,000 से ज़्यादा"],
     coins: (n: number) => `${n} कॉइन`,
-    ngo: "NGO, कोई भी निवेश",
+    ngo: "गैर-लाभकारी (NGO, ट्रस्ट, मंदिर, स्कूल, कॉलेज), कोई भी निवेश",
     note: "निवेश = एंट्री कीमत × मात्रा।",
     features: [
       "घाटे वाले ट्रेड मुफ़्त",
       "हर ट्रेड पर तय, पहले से पता शुल्क",
-      "NGO हर ट्रेड पर सिर्फ़ 4 कॉइन देते हैं",
+      "गैर-लाभकारी संस्थाएं हर ट्रेड पर सिर्फ़ 4 कॉइन देती हैं",
       "50 वेलकम कॉइन + ब्रोकर जोड़ने पर 50",
       "हर रेफ़र किए कर्मचारी पर 365 कॉइन तक कमाएँ",
       "दैनिक, साप्ताहिक और मासिक रिपोर्ट",
@@ -108,18 +108,18 @@ const mr: typeof en = {
   },
   business: {
     title: "व्यवसाय",
-    tag: "कंपन्या, फर्म आणि NGO साठी",
+    tag: "कंपन्या, फर्म आणि ना-नफा संस्थांसाठी",
     price: "10–50 कॉइन",
     per: "प्रत्येक नफ्याच्या ट्रेडवर",
     calc: "करून पाहा: एका ट्रेडमधील गुंतवणूक",
     tiers: ["₹25,000 पर्यंत", "₹25,001 – ₹50,000", "₹50,000 पेक्षा जास्त"],
     coins: (n: number) => `${n} कॉइन`,
-    ngo: "NGO, कोणतीही गुंतवणूक",
+    ngo: "ना-नफा संस्था (NGO, ट्रस्ट, मंदिर, शाळा, महाविद्यालय), कोणतीही गुंतवणूक",
     note: "गुंतवणूक = एंट्री किंमत × प्रमाण.",
     features: [
       "तोट्याचे ट्रेड मोफत",
       "प्रत्येक ट्रेडवर ठराविक, आधीच माहीत शुल्क",
-      "NGO प्रत्येक ट्रेडवर फक्त 4 कॉइन देतात",
+      "ना-नफा संस्था प्रत्येक ट्रेडवर फक्त 4 कॉइन देतात",
       "50 वेलकम कॉइन + ब्रोकर जोडल्यावर 50",
       "प्रत्येक रेफर केलेल्या कर्मचाऱ्यामागे 365 कॉइनपर्यंत कमवा",
       "दैनिक, साप्ताहिक आणि मासिक रिपोर्ट",
