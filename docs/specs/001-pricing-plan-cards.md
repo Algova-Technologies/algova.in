@@ -3,10 +3,13 @@
 Shared by the home and pricing pages: `app/components/PlanCards.tsx`, text in `app/content/plans.ts` (en / hi / mr).
 
 ## Layout
-- Tabs: **Individual** (one featured card) and **Organisations** (Business featured, MSME & Education with a "New" banner, Non-profit).
-- Each card, top to bottom: plan name, headline, one-line pitch, "Join the waitlist" button (filled when featured, outlined
-  otherwise), price, optional rate box, features with one icon each, grey hints pinned to the bottom.
-- Rate boxes: Business lists its three investment slabs; MSME & Education lists both types at their per-₹100 rate.
+- Tabs: **Individual** (one featured card) and **Organisations** (Business, MSME & Education, Non-profit).
+- Only the featured card (Business; Individual on its tab) is shaded blue, with a filled button and a blue "Popular" tag.
+  Others are white with an outlined button; MSME & Education carries a neutral "New" tag.
+- Symmetry: every card has the same six sections (header, button, price, rate box, features, hints) on shared CSS subgrid
+  rows, so each section starts at the same height across cards; hints sit at the bottom.
+- Rate boxes have three rows each and stretch to the same height: Business and Non-profit list the three investment slabs
+  (Non-profit at 4 coins in each); MSME & Education lists MSME, Education and "Wins under ₹100: Free".
 - Below the cards: "1 coin = ₹1 · Losing trades are always free". Interactive sliders live only in `FeeCalculator.tsx`.
 
 ## Numbers

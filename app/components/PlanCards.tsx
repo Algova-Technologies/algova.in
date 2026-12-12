@@ -24,52 +24,57 @@ const ICONS: Record<"individual" | "business" | "msme" | "nonprofit", LucideIcon
 
 type Plan = { name: string; title: string; sub: string; price: string; per: string; features: string[]; hints: string[] };
 
-/** One plan: name, headline, call to action, price, an optional rate box, features with icons, grey hints at the bottom. */
-function Card({ plan, icons, featured, banner, box }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; banner?: string; box?: React.ReactNode }) {
+/** One plan, as six stacked sections: header, call to action, price, rate box, features, grey hints. In a grid of cards the
+ * sections sit on shared subgrid rows, so every header, button, price, box and list starts at the same height. */
+function Card({ plan, icons, featured, tag, box }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; tag?: string; box?: React.ReactNode }) {
   const t = useT(TEXT);
   return (
-    <div className={`flex h-full flex-col overflow-hidden rounded-3xl border ${featured
+    <div className={`row-span-6 grid grid-rows-subgrid gap-y-0 rounded-3xl border p-6 ${featured
       ? "border-brand/40 bg-brand/[0.04] ring-4 ring-brand/5 dark:border-indigo-500/40 dark:bg-indigo-500/10"
       : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40"}`}>
-      {banner && <p className="bg-brand px-4 py-2 text-center text-xs font-medium text-white dark:bg-indigo-500">{banner}</p>}
-      <div className="flex flex-1 flex-col p-6">
-        <p className="text-sm font-semibold text-zinc-900 dark:text-white">{plan.name}</p>
+      <div>
+        <p className="flex min-h-6 items-center justify-between gap-2 text-sm font-semibold text-zinc-900 dark:text-white">
+          {plan.name}
+          {tag && <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${featured
+            ? "bg-brand text-white dark:bg-indigo-500" : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"}`}>{tag}</span>}
+        </p>
         <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">{plan.title}</h3>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{plan.sub}</p>
-        <SmartLink to={GET_STARTED_URL} className={`mt-5 rounded-full px-5 py-2.5 text-center text-sm font-medium transition ${featured
-          ? "bg-brand text-white shadow-sm hover:bg-brand-light"
-          : "border border-zinc-300 text-zinc-900 hover:border-brand/50 hover:text-brand dark:border-zinc-700 dark:text-white dark:hover:text-indigo-300"}`}>
-          {t.cta}
-        </SmartLink>
-        <p className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
-          <span className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{plan.price}</span>
-          <span className="text-sm text-zinc-500 dark:text-zinc-400">{plan.per}</span>
-        </p>
-        {box}
-        <ul className="mt-6 space-y-3">
-          {plan.features.map((f, i) => {
-            const Icon = icons[i];
-            return (
-              <li key={f} className="flex items-start gap-3 text-sm text-zinc-700 dark:text-zinc-300">
-                <Icon className="mt-0.5 size-4 shrink-0 text-brand dark:text-indigo-400" />{f}
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-auto space-y-1 pt-8 text-xs text-zinc-400 dark:text-zinc-500">
-          {plan.hints.map((h) => <p key={h}>{h}</p>)}
-        </div>
+      </div>
+      <SmartLink to={GET_STARTED_URL} className={`mt-5 self-start w-full rounded-full px-5 py-2.5 text-center text-sm font-medium transition ${featured
+        ? "bg-brand text-white shadow-sm hover:bg-brand-light"
+        : "border border-zinc-300 text-zinc-900 hover:border-brand/50 hover:text-brand dark:border-zinc-700 dark:text-white dark:hover:text-indigo-300"}`}>
+        {t.cta}
+      </SmartLink>
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
+        <span className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{plan.price}</span>
+        <span className="text-sm text-zinc-500 dark:text-zinc-400">{plan.per}</span>
+      </p>
+      <div className="mt-4">{box}</div>
+      <ul className="mt-6 space-y-3">
+        {plan.features.map((f, i) => {
+          const Icon = icons[i];
+          return (
+            <li key={f} className="flex items-start gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+              <Icon className="mt-0.5 size-4 shrink-0 text-brand dark:text-indigo-400" />{f}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="space-y-1 self-end pt-8 text-xs text-zinc-400 dark:text-zinc-500">
+        {plan.hints.map((h) => <p key={h}>{h}</p>)}
       </div>
     </div>
   );
 }
 
-/** The rates inside a card: one row per slab or per organisation type. */
-function RateBox({ rows }: { rows: [label: string, sub: string, price: string, per: string][] }) {
+/** The rates inside a card: one row per slab or per organisation type. Fills its row, so boxes are the same height side by side. */
+type Row = [label: string, sub: string, price: string, per: string];
+function RateBox({ rows }: { rows: Row[] }) {
   return (
-    <div className="mt-4 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+    <div className="flex h-full flex-col divide-y divide-zinc-200 rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
       {rows.map(([label, sub, price, per]) => (
-        <div key={label} className="flex items-center justify-between gap-3 px-4 py-2.5">
+        <div key={label} className="flex flex-1 items-center justify-between gap-3 px-4 py-2.5">
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-zinc-900 dark:text-white">{label}</span>
             <span className="block text-xs text-zinc-500 dark:text-zinc-400">{sub}</span>
@@ -98,16 +103,17 @@ export default function PlanCards() {
       </div>
 
       {tab === 0 ? (
-        <div className="mx-auto max-w-md">
+        <div className="mx-auto grid max-w-md">
           <Card plan={i} icons={ICONS.individual} featured />
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card plan={b} icons={ICONS.business} featured
+          <Card plan={b} icons={ICONS.business} featured tag={b.tag}
             box={<RateBox rows={b.tiers.map(([label, sub], k) => [label, sub, t.coins(SLABS[k][1]), t.perTrade])} />} />
-          <Card plan={m} icons={ICONS.msme} banner={m.banner}
-            box={<RateBox rows={m.rows.map(([label, sub], k) => [label, sub, t.coins(k ? EDUCATION_PER_100 : MSME_PER_100), t.per100])} />} />
-          <Card plan={np} icons={ICONS.nonprofit} />
+          <Card plan={m} icons={ICONS.msme} tag={m.tag}
+            box={<RateBox rows={[...m.rows.map(([label, sub], k): Row => [label, sub, t.coins(k ? EDUCATION_PER_100 : MSME_PER_100), t.per100]), [m.small[0], m.small[1], m.small[2], ""]]} />} />
+          <Card plan={np} icons={ICONS.nonprofit}
+            box={<RateBox rows={b.tiers.map(([label, sub]) => [label, sub, t.coins(NONPROFIT_FEE), t.perTrade])} />} />
         </div>
       )}
 

@@ -27,6 +27,7 @@ const en = {
     hints: ["Net profit = profit after brokerage and charges. Under ₹100 is free.", "Coins unlock once your broker is connected."],
   },
   business: {
+    tag: "Popular",
     name: "Business",
     title: "For established businesses",
     sub: "A flat, predictable fee per profitable trade.",
@@ -44,13 +45,14 @@ const en = {
     hints: ["Investment = the trade's entry price × quantity.", "For proprietorships, partnerships and companies."],
   },
   msme: {
-    banner: "New · a helping hand for growing organisations",
+    tag: "New",
     name: "MSME & Education",
     title: "Pay only on profit",
-    sub: "The individual-style fee, for organisations.",
+    sub: "A helping hand for growing organisations.",
     price: "1 coin",
     per: "/ ₹100 net profit",
     rows: [["MSME", "Udyam-registered businesses of any size"], ["Education", "Coaching classes, schools, colleges, universities"]],
+    small: ["Wins under ₹100", "Net profit after charges", "Free"],
     features: [
       "Losing trades are free",
       "Under ₹100 net profit is free",
@@ -59,9 +61,10 @@ const en = {
       "Earn up to 365 coins per person you refer",
       "Live chat support",
     ],
-    hints: ["MSME plan applies once support verifies your Udyam certificate.", "Rates can change; the app always shows your current rate."],
+    hints: ["The same per-₹100 fee as individuals.", "MSME plan applies once support verifies your Udyam certificate.", "Rates can change; the app always shows your current rate."],
   },
   nonprofit: {
+    tag: "",
     name: "Non-profit",
     title: "For causes that give back",
     sub: "A flat low fee, whatever you invest.",
@@ -75,7 +78,7 @@ const en = {
       "Earn up to 365 coins per person you refer",
       "Live chat support",
     ],
-    hints: ["For NGOs, trusts, temples, societies and clubs."],
+    hints: ["For NGOs, trusts, temples, societies and clubs.", "The organisation type is fixed once the account is created."],
   },
 };
 
@@ -104,6 +107,7 @@ const hi: typeof en = {
     hints: ["शुद्ध मुनाफ़ा = ब्रोकरेज और चार्ज के बाद का मुनाफ़ा। ₹100 से कम पर शुल्क नहीं।", "ब्रोकर जुड़ने के बाद कॉइन अनलॉक होते हैं।"],
   },
   business: {
+    tag: "लोकप्रिय",
     name: "व्यवसाय",
     title: "स्थापित व्यवसायों के लिए",
     sub: "हर मुनाफ़े वाले ट्रेड पर तय, पहले से पता शुल्क।",
@@ -121,13 +125,14 @@ const hi: typeof en = {
     hints: ["निवेश = ट्रेड की एंट्री कीमत × मात्रा।", "प्रोप्राइटरशिप, पार्टनरशिप और कंपनियों के लिए।"],
   },
   msme: {
-    banner: "नया · बढ़ती संस्थाओं के लिए मदद का हाथ",
+    tag: "नया",
     name: "MSME और शिक्षा",
     title: "शुल्क सिर्फ़ मुनाफ़े पर",
-    sub: "व्यक्तिगत जैसा शुल्क, संस्थाओं के लिए।",
+    sub: "बढ़ती संस्थाओं के लिए मदद का हाथ।",
     price: "1 कॉइन",
     per: "/ ₹100 शुद्ध मुनाफ़ा",
     rows: [["MSME", "किसी भी आकार के उद्यम-पंजीकृत व्यवसाय"], ["शिक्षा", "कोचिंग क्लास, स्कूल, कॉलेज, विश्वविद्यालय"]],
+    small: ["₹100 से कम मुनाफ़ा", "चार्ज के बाद शुद्ध मुनाफ़ा", "मुफ़्त"],
     features: [
       "घाटे वाले ट्रेड मुफ़्त",
       "₹100 से कम शुद्ध मुनाफ़े पर शुल्क नहीं",
@@ -136,9 +141,10 @@ const hi: typeof en = {
       "हर रेफ़र किए व्यक्ति पर 365 कॉइन तक कमाएँ",
       "लाइव चैट सपोर्ट",
     ],
-    hints: ["सपोर्ट द्वारा उद्यम प्रमाणपत्र सत्यापित होने पर MSME प्लान लागू होता है।", "दरें बदल सकती हैं; ऐप में हमेशा आपकी मौजूदा दर दिखती है।"],
+    hints: ["व्यक्तियों जैसा ही प्रति ₹100 शुल्क।", "सपोर्ट द्वारा उद्यम प्रमाणपत्र सत्यापित होने पर MSME प्लान लागू होता है।", "दरें बदल सकती हैं; ऐप में हमेशा आपकी मौजूदा दर दिखती है।"],
   },
   nonprofit: {
+    tag: "",
     name: "गैर-लाभकारी",
     title: "समाज को लौटाने वाले कामों के लिए",
     sub: "कम, तय शुल्क, निवेश चाहे जितना हो।",
@@ -152,7 +158,7 @@ const hi: typeof en = {
       "हर रेफ़र किए व्यक्ति पर 365 कॉइन तक कमाएँ",
       "लाइव चैट सपोर्ट",
     ],
-    hints: ["NGO, ट्रस्ट, मंदिर, सोसायटी और क्लब के लिए।"],
+    hints: ["NGO, ट्रस्ट, मंदिर, सोसायटी और क्लब के लिए।", "अकाउंट बनने के बाद संस्था का प्रकार बदला नहीं जा सकता।"],
   },
 };
 
@@ -181,6 +187,7 @@ const mr: typeof en = {
     hints: ["निव्वळ नफा = ब्रोकरेज आणि चार्जेसनंतरचा नफा. ₹100 पेक्षा कमी असल्यास शुल्क नाही.", "ब्रोकर जोडल्यानंतर कॉइन अनलॉक होतात."],
   },
   business: {
+    tag: "लोकप्रिय",
     name: "व्यवसाय",
     title: "प्रस्थापित व्यवसायांसाठी",
     sub: "प्रत्येक नफ्याच्या ट्रेडवर ठराविक, आधीच माहीत शुल्क.",
@@ -198,13 +205,14 @@ const mr: typeof en = {
     hints: ["गुंतवणूक = ट्रेडची एंट्री किंमत × प्रमाण.", "प्रोप्रायटरशिप, भागीदारी आणि कंपन्यांसाठी."],
   },
   msme: {
-    banner: "नवीन · वाढणाऱ्या संस्थांना मदतीचा हात",
+    tag: "नवीन",
     name: "MSME आणि शिक्षण",
     title: "शुल्क फक्त नफ्यावर",
-    sub: "वैयक्तिकसारखे शुल्क, संस्थांसाठी.",
+    sub: "वाढणाऱ्या संस्थांना मदतीचा हात.",
     price: "1 कॉइन",
     per: "/ ₹100 निव्वळ नफा",
     rows: [["MSME", "कोणत्याही आकाराचे उद्यम-नोंदणीकृत व्यवसाय"], ["शिक्षण", "कोचिंग क्लास, शाळा, महाविद्यालये, विद्यापीठे"]],
+    small: ["₹100 पेक्षा कमी नफा", "चार्जेसनंतरचा निव्वळ नफा", "मोफत"],
     features: [
       "तोट्याचे ट्रेड मोफत",
       "₹100 पेक्षा कमी निव्वळ नफ्यावर शुल्क नाही",
@@ -213,9 +221,10 @@ const mr: typeof en = {
       "प्रत्येक रेफर केलेल्या व्यक्तीमागे 365 कॉइनपर्यंत कमवा",
       "लाइव्ह चॅट सपोर्ट",
     ],
-    hints: ["सपोर्टने उद्यम प्रमाणपत्र पडताळल्यावर MSME प्लॅन लागू होतो.", "दर बदलू शकतात; ॲपमध्ये नेहमी तुमचा सध्याचा दर दिसतो."],
+    hints: ["व्यक्तींसारखेच प्रति ₹100 शुल्क.", "सपोर्टने उद्यम प्रमाणपत्र पडताळल्यावर MSME प्लॅन लागू होतो.", "दर बदलू शकतात; ॲपमध्ये नेहमी तुमचा सध्याचा दर दिसतो."],
   },
   nonprofit: {
+    tag: "",
     name: "ना-नफा",
     title: "समाजाला परत देणाऱ्या कामांसाठी",
     sub: "कमी, ठराविक शुल्क, गुंतवणूक कितीही असो.",
@@ -229,7 +238,7 @@ const mr: typeof en = {
       "प्रत्येक रेफर केलेल्या व्यक्तीमागे 365 कॉइनपर्यंत कमवा",
       "लाइव्ह चॅट सपोर्ट",
     ],
-    hints: ["NGO, ट्रस्ट, मंदिर, संस्था आणि क्लबसाठी."],
+    hints: ["NGO, ट्रस्ट, मंदिर, संस्था आणि क्लबसाठी.", "अकाउंट तयार झाल्यावर संस्थेचा प्रकार बदलता येत नाही."],
   },
 };
 
