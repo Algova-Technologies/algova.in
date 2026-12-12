@@ -1,5 +1,6 @@
 import { Coins, CreditCard, Gift, Info, Receipt, Send, Ticket, Users } from "lucide-react";
 import Card from "../components/Card";
+import FeeCalculator from "../components/FeeCalculator";
 import PlanCards from "../components/PlanCards";
 import PageHero from "../components/PageHero";
 import Section from "../components/Section";
@@ -7,6 +8,7 @@ import { CtaStrip, CtaTiles } from "../components/WaitlistCta";
 import { seo } from "../site";
 import { useT } from "../i18n";
 import TEXT from "../content/pricing";
+import CALC from "../content/calculator";
 
 export const meta = ({ location }: { location: { pathname: string } }) => seo(location.pathname);
 
@@ -15,12 +17,17 @@ const COIN_ICONS = [Coins, Receipt, Gift, Users, Ticket, Send, CreditCard];
 // The slabs come first and stand out; how coins work follows as cards.
 export default function Pricing() {
   const t = useT(TEXT);
+  const c = useT(CALC);
   return (
     <>
       <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />
 
       <Section id="plans" title={t.plans.title} subtitle={t.plans.subtitle}>
         <PlanCards />
+      </Section>
+
+      <Section id="calculator" title={c.title} subtitle={c.subtitle} className="pt-0 md:pt-0">
+        <FeeCalculator />
       </Section>
 
       <Section id="coins" title={t.coins.title} subtitle={t.coins.subtitle}>

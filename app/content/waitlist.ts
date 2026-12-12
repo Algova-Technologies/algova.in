@@ -21,7 +21,7 @@ const en = {
   brokerNone: "No demat account yet",
   type: "Account Type",
   // Same order as TYPES in routes/waitlist.tsx.
-  types: [["Individual", "Personal trading"], ["Business", "Company or firm"], ["Non-profit", "NGO, trust, temple, school"]] as [string, string][],
+  types: [["Individual", "Personal trading"], ["Business", "Company, firm, school or college"], ["Non-profit", "NGO, trust, temple, society"]] as [string, string][],
   budget: "Approximate Investment Budget",
   budgetAbove: "Above ₹10L",
   // Same order as BUDGETS in routes/waitlist.tsx.

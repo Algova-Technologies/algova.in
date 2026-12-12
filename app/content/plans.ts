@@ -1,5 +1,5 @@
 // Individual and Business plan cards, shared by the home and pricing pages. Numbers match the app
-// (algova_webapp_api coins.py: fee(), BUSINESS_FEES, NONPROFIT_FEE, welcome / broker coupons, check-in, referrals); change them there first.
+// (algova_webapp_api coins.py: fee(), BUSINESS_FEES, NONPROFIT_FEE, the default fee_msme / fee_education rates (ADR 0016), welcome / broker coupons, check-in, referrals); change them there first.
 // Features: same order as the icons in components/PlanCards.tsx.
 
 const en = {
@@ -24,13 +24,16 @@ const en = {
   },
   business: {
     title: "Business",
-    tag: "For companies, firms & non-profits",
+    tag: "For companies, MSMEs, education & non-profits",
     price: "10–50 coins",
     per: "per profitable trade",
     calc: "Try it: investment in a trade",
     tiers: ["Up to ₹25,000", "₹25,001 – ₹50,000", "Above ₹50,000"],
     coins: (n: number) => `${n} coins`,
-    ngo: "Non-profits (NGO, trust, temple, school, college), any investment",
+    ngo: "Non-profits (NGO, trust, temple, society, club), any investment",
+    msme: "MSMEs (verified Udyam registration)",
+    edu: "Education (coaching classes, schools, colleges)",
+    per100: (n: number) => `${n} coin / ₹100 profit`,
     note: "Investment = entry price × quantity.",
     features: [
       "Losing trades are free",
@@ -66,13 +69,16 @@ const hi: typeof en = {
   },
   business: {
     title: "व्यवसाय",
-    tag: "कंपनियों, फ़र्म और गैर-लाभकारी संस्थाओं के लिए",
+    tag: "कंपनियों, MSME, शिक्षा और गैर-लाभकारी संस्थाओं के लिए",
     price: "10–50 कॉइन",
     per: "हर मुनाफ़े वाले ट्रेड पर",
     calc: "आज़माएँ: एक ट्रेड में निवेश",
     tiers: ["₹25,000 तक", "₹25,001 – ₹50,000", "₹50,000 से ज़्यादा"],
     coins: (n: number) => `${n} कॉइन`,
-    ngo: "गैर-लाभकारी (NGO, ट्रस्ट, मंदिर, स्कूल, कॉलेज), कोई भी निवेश",
+    ngo: "गैर-लाभकारी (NGO, ट्रस्ट, मंदिर, सोसायटी, क्लब), कोई भी निवेश",
+    msme: "MSME (सत्यापित उद्यम पंजीकरण)",
+    edu: "शिक्षा (कोचिंग क्लास, स्कूल, कॉलेज)",
+    per100: (n: number) => `₹100 मुनाफ़े पर ${n} कॉइन`,
     note: "निवेश = एंट्री कीमत × मात्रा।",
     features: [
       "घाटे वाले ट्रेड मुफ़्त",
@@ -108,13 +114,16 @@ const mr: typeof en = {
   },
   business: {
     title: "व्यवसाय",
-    tag: "कंपन्या, फर्म आणि ना-नफा संस्थांसाठी",
+    tag: "कंपन्या, MSME, शिक्षण आणि ना-नफा संस्थांसाठी",
     price: "10–50 कॉइन",
     per: "प्रत्येक नफ्याच्या ट्रेडवर",
     calc: "करून पाहा: एका ट्रेडमधील गुंतवणूक",
     tiers: ["₹25,000 पर्यंत", "₹25,001 – ₹50,000", "₹50,000 पेक्षा जास्त"],
     coins: (n: number) => `${n} कॉइन`,
-    ngo: "ना-नफा संस्था (NGO, ट्रस्ट, मंदिर, शाळा, महाविद्यालय), कोणतीही गुंतवणूक",
+    ngo: "ना-नफा संस्था (NGO, ट्रस्ट, मंदिर, संस्था, क्लब), कोणतीही गुंतवणूक",
+    msme: "MSME (पडताळलेली उद्यम नोंदणी)",
+    edu: "शिक्षण (कोचिंग क्लास, शाळा, महाविद्यालये)",
+    per100: (n: number) => `₹100 नफ्यावर ${n} कॉइन`,
     note: "गुंतवणूक = एंट्री किंमत × प्रमाण.",
     features: [
       "तोट्याचे ट्रेड मोफत",

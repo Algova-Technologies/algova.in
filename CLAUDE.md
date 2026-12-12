@@ -9,5 +9,5 @@ Docs: `docs/README.md`, `docs/specs/`, `CHANGELOG.md`.
 - Type check: `npm run typecheck`
 - Build: `npm run build`
 
-## Known issues
-- `app/content/faqs.ts` quotes trade fees that differ from the real plans (see algova_webapp_api ADR 0008).
+## Pricing
+- Fee numbers mirror `algova_webapp_api` (ADR 0008, 0016); MSME / education show the admin rate's default (1 per ₹100). Change the app first.
