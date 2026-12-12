@@ -1,8 +1,33 @@
 import { ArrowLeftRight, Info } from "lucide-react";
 import { useState } from "react";
-import { EDUCATION_PER_100, INVEST, MSME_PER_100, NONPROFIT_FEE, PROFIT, SLABS, Slider, n } from "./PlanCards";
+import { EDUCATION_PER_100, MSME_PER_100, NONPROFIT_FEE, SLABS, n } from "./PlanCards";
 import { useT } from "../i18n";
 import TEXT from "../content/calculator";
+
+// Stops the sliders snap to (₹): profit spans "under ₹100 is free" to large wins; investment straddles each business slab.
+const PROFIT = [50, 100, 250, 500, 1_000, 2_500, 5_000, 10_000];
+const INVEST = [10_000, 25_000, 40_000, 50_000, 75_000, 1_00_000];
+const short = (x: number) => `₹${new Intl.NumberFormat("en-IN", { notation: "compact", maximumFractionDigits: 1 }).format(x)}`;
+
+/** Snaps to `stops`; ticks under the track, the current one highlighted and clickable. */
+function Slider({ label, stops, value, onChange }: { label: string; stops: number[]; value: number; onChange: (i: number) => void }) {
+  const at = (i: number) => `${(i / (stops.length - 1)) * 100}%`;
+  return (
+    <div>
+      <p className="flex justify-between text-sm text-zinc-600 dark:text-zinc-300">{label}<b className="text-zinc-900 dark:text-white">₹{n(stops[value])}</b></p>
+      <input type="range" min={0} max={stops.length - 1} step={1} value={value} onChange={(e) => onChange(+e.target.value)} aria-label={label}
+        aria-valuetext={`₹${n(stops[value])}`} className="range mt-3 w-full cursor-pointer" />
+      <div className="relative mx-[0.875rem] mt-1 h-7">
+        {stops.map((v, i) => (
+          <button key={v} type="button" tabIndex={-1} onClick={() => onChange(i)} style={{ left: at(i) }}
+            className={`absolute top-0 flex -translate-x-1/2 flex-col items-center gap-1 text-[11px] tabular-nums transition ${i === value ? "font-bold text-brand dark:text-indigo-300" : "text-zinc-400 hover:text-zinc-600 dark:text-zinc-500"}`}>
+            <span className={`h-1.5 w-px ${i <= value ? "bg-brand dark:bg-indigo-400" : "bg-current"}`} />{short(v)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // Mirrors algova_webapp_api coins.py: fee() per plan, and welcome + broker coupons per account type (organisations get NEWBUSINESS).
 // Per plan, in content/calculator.ts order: how it's charged (coins per ₹100 of profit, by investment slab, or flat) and free coins.

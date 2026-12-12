@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 
 ## [Unreleased]
 
+### Changed
+- Plan cards redesigned: Individual / Organisations tabs; Business, MSME & Education and Non-profit cards with a call to action, rate box, icon per feature and grey hints at the bottom. Sliders now live only in the fee calculator.
+
 ### Added
 - MSME and Education plans on the plan cards, fee calculator and FAQs (1 coin per ₹100 of net profit); non-profit lists no longer name schools and colleges.
 
