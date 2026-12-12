@@ -2,7 +2,7 @@
 // Plain TS (no JSX) so scripts/postbuild.ts can import it with Node directly.
 
 export const SITE_URL = "https://algova.in";
-export const SITE_NAME = "Algova";
+const SITE_NAME = "Algova";
 
 export const GET_STARTED_URL = "/waitlist/";
 
@@ -30,7 +30,7 @@ export const withLang = (to: string, lang: Lang) => (lang === "en" || !to.starts
 
 type Text = { label: string; title?: string; description?: string };
 
-export type Page = {
+type Page = {
   path: string;
   legal?: boolean; // legal pages are never translated: same English text in every language
   t?: Partial<Record<Lang, Text>>;
