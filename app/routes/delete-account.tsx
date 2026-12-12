@@ -41,6 +41,7 @@ const clauses: Clause[] = [
         <li>Your connected broker login details.</li>
         <li>Business details: PAN, address, contact person and contact mobile.</li>
         <li>All login sessions and push-notification tokens.</li>
+        <li>Phone contacts you synced, except for any number that another user has also synced.</li>
       </ul>
     ),
   },

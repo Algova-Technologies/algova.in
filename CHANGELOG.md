@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 - `/delete-account/` page (en / hi / mr routes, English text like other legal pages): how to delete an Algova account and what is deleted or kept, for the Google Play data-safety form.
 
 ### Changed
+- Privacy Policy and Delete Account pages: optional Android contact sync (what is uploaded, analytics only, never shared or messaged, deleted when turned off or on account deletion; API ADR 0019).
 - Responsive pass over every page at 360 / 390 / landscape / tablet / desktop (spec 002, report 2026-12-12): calculator, rate boxes, waitlist account types, early-access card border, hero badge inset, opaque mobile menu, centred lone plan card on tablet.
 - Non-profit plan card: subtle green "care" tone with a hand-and-heart mark.
 - Plan cards made symmetric: sections aligned across cards, three-row rate box on each, only the popular Business card shaded blue (tags replace the MSME banner).
