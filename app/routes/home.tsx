@@ -55,10 +55,10 @@ function HeroPreview() {
           ))}
         </div>
       </div>
-      <div className="absolute -bottom-5 -left-4 flex animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="absolute -bottom-5 -left-2 flex sm:-left-4 animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
         <FileText className="size-4 text-brand dark:text-indigo-400" /> <span className="text-zinc-700 dark:text-zinc-200">{t.report}</span>
       </div>
-      <div className="absolute -top-4 -right-3 flex animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg [animation-delay:-3s] dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="absolute -top-4 -right-2 flex sm:-right-3 animate-float items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg [animation-delay:-3s] dark:border-zinc-800 dark:bg-zinc-900">
         <ShieldCheck className="size-4 text-emerald-500" /> <span className="text-zinc-700 dark:text-zinc-200">{t.funds}</span>
       </div>
     </div>

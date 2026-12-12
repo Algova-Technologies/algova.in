@@ -27,10 +27,10 @@ type Plan = { name: string; title: string; sub: string; price: string; per: stri
 /** One plan, as six stacked sections: header, call to action, price, rate box, features, grey hints. In a grid of cards the
  * sections sit on shared subgrid rows, so every header, button, price, box and list starts at the same height. */
 // `care`: the non-profit card's quiet tone: a soft green wash and border, green icons, a hand-and-heart mark top right.
-function Card({ plan, icons, featured, care, tag, box }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; care?: boolean; tag?: string; box?: React.ReactNode }) {
+function Card({ plan, icons, featured, care, tag, box, className = "" }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; care?: boolean; tag?: string; box?: React.ReactNode; className?: string }) {
   const t = useT(TEXT);
   return (
-    <div className={`row-span-6 grid grid-rows-subgrid gap-y-0 rounded-3xl border p-6 ${featured
+    <div className={`row-span-6 grid grid-rows-subgrid gap-y-0 rounded-3xl border p-6 ${className} ${featured
       ? "border-brand/40 bg-brand/[0.04] ring-4 ring-brand/5 dark:border-indigo-500/40 dark:bg-indigo-500/10"
       : care ? "border-emerald-300/60 bg-emerald-50/50 dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
       : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40"}`}>
@@ -80,10 +80,13 @@ function RateBox({ rows }: { rows: Row[] }) {
       {rows.map(([label, sub, price, per]) => (
         <div key={label} className="flex flex-1 items-center justify-between gap-3 px-4 py-2.5">
           <span className="min-w-0">
-            <span className="block text-sm font-semibold text-zinc-900 dark:text-white">{label}</span>
+            <span className="block text-sm font-semibold whitespace-nowrap text-zinc-900 dark:text-white">{label}</span>
             <span className="block text-xs text-zinc-500 dark:text-zinc-400">{sub}</span>
           </span>
-          <span className="shrink-0 text-sm whitespace-nowrap text-zinc-500 dark:text-zinc-400"><b className="text-zinc-900 dark:text-white">{price}</b> {per}</span>
+          <span className="flex shrink-0 flex-col items-end whitespace-nowrap">
+            <b className="text-sm text-zinc-900 dark:text-white">{price}</b>
+            {per && <span className="text-xs text-zinc-500 dark:text-zinc-400">{per}</span>}
+          </span>
         </div>
       ))}
     </div>
@@ -116,7 +119,8 @@ export default function PlanCards() {
             box={<RateBox rows={b.tiers.map(([label, sub], k) => [label, sub, t.coins(SLABS[k][1]), t.perTrade])} />} />
           <Card plan={m} icons={ICONS.msme} tag={m.tag}
             box={<RateBox rows={[...m.rows.map(([label, sub], k): Row => [label, sub, t.coins(k ? EDUCATION_PER_100 : MSME_PER_100), t.per100]), [m.small[0], m.small[1], m.small[2], ""]]} />} />
-          <Card plan={np} icons={ICONS.nonprofit} care
+          {/* Tablet (two columns): the third card is centred on its own row instead of hugging the left. */}
+          <Card plan={np} icons={ICONS.nonprofit} care className="md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:w-auto"
             box={<RateBox rows={b.tiers.map(([label, sub]) => [label, sub, t.coins(NONPROFIT_FEE), t.perTrade])} />} />
         </div>
       )}

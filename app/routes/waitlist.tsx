@@ -107,11 +107,11 @@ export default function Waitlist() {
               onChange={() => (set(k, value), setTouched((t) => ({ ...t, [k]: true })))}
               className="peer sr-only"
             />
-            <span className="grid size-10 place-items-center rounded-xl bg-zinc-100 text-zinc-500 transition group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
+            <span className="grid size-10 place-items-center rounded-xl max-[439px]:group-[.row]:row-span-2 bg-zinc-100 text-zinc-500 transition group-hover:scale-110 group-hover:-rotate-6 group-hover:text-brand peer-checked:scale-110 peer-checked:bg-brand peer-checked:text-white dark:bg-zinc-800 dark:text-zinc-400 dark:peer-checked:bg-indigo-500">
               <Icon className="size-5" />
             </span>
-            <span className="text-xs font-semibold whitespace-nowrap text-zinc-900 sm:text-sm dark:text-white">{label}</span>
-            <span className="text-xs text-zinc-500">{note}</span>
+            <span className="text-xs font-semibold whitespace-nowrap text-zinc-900 sm:text-sm max-[439px]:group-[.row]:self-end dark:text-white">{label}</span>
+            <span className="text-xs text-zinc-500 max-[439px]:group-[.row]:col-start-2 max-[439px]:group-[.row]:self-start">{note}</span>
             <Check className="absolute top-2.5 right-2.5 size-4 scale-0 rounded-full bg-brand p-0.5 text-white transition peer-checked:scale-100 dark:bg-indigo-500" />
           </label>
         ))}
@@ -193,7 +193,8 @@ export default function Waitlist() {
                   </div>
                 </Field>
 
-                {cards({ k: "accountType", legend: t.type, items: TYPES.map((x, i) => ({ ...x, label: t.types[i][0], note: t.types[i][1] })), grid: "grid-cols-3" })}
+                {cards({ k: "accountType", legend: t.type, items: TYPES.map((x, i) => ({ ...x, label: t.types[i][0], note: t.types[i][1] })), grid: "grid-cols-1 min-[440px]:grid-cols-3",
+                  item: "row max-[439px]:grid max-[439px]:grid-cols-[auto_1fr] max-[439px]:gap-x-3 max-[439px]:gap-y-0 max-[439px]:px-4 max-[439px]:py-3 max-[439px]:text-left" })}
 
                 <Field label={t.broker} htmlFor="broker" error={shown("broker")}>
                   <select {...field("broker")} onChange={(e) => (set("broker", e.target.value), setTouched((t) => ({ ...t, broker: true })))} className={inputClass}>

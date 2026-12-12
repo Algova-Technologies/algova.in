@@ -21,7 +21,7 @@ const en = {
   brokerNone: "No demat account yet",
   type: "Account Type",
   // Same order as TYPES in routes/waitlist.tsx.
-  types: [["Individual", "Personal trading"], ["Business", "Company, firm, school or college"], ["Non-profit", "NGO, trust, temple, society"]] as [string, string][],
+  types: [["Individual", "Personal trading"], ["Business", "Company, MSME or institute"], ["Non-profit", "NGO, trust, temple, society"]] as [string, string][],
   budget: "Approximate Investment Budget",
   budgetAbove: "Above ₹10L",
   // Same order as BUDGETS in routes/waitlist.tsx.
@@ -63,7 +63,7 @@ const hi: typeof en = {
   brokerOther: "अन्य",
   brokerNone: "अभी डीमैट अकाउंट नहीं है",
   type: "अकाउंट का प्रकार",
-  types: [["व्यक्तिगत", "निजी ट्रेडिंग"], ["व्यवसाय", "कंपनी या फ़र्म"], ["गैर-लाभकारी", "NGO, ट्रस्ट, मंदिर, स्कूल"]] as [string, string][],
+  types: [["व्यक्तिगत", "निजी ट्रेडिंग"], ["व्यवसाय", "कंपनी, MSME या संस्थान"], ["गैर-लाभकारी", "NGO, ट्रस्ट, मंदिर, सोसायटी"]] as [string, string][],
   budget: "अनुमानित निवेश बजट",
   budgetAbove: "₹10L से ज़्यादा",
   budgetNotes: ["शुरुआत", "बढ़ते हुए", "स्थापित", "एडवांस्ड", "प्रीमियम"],
@@ -104,7 +104,7 @@ const mr: typeof en = {
   brokerOther: "इतर",
   brokerNone: "अजून डीमॅट अकाउंट नाही",
   type: "खात्याचा प्रकार",
-  types: [["वैयक्तिक", "स्वतःचे ट्रेडिंग"], ["व्यवसाय", "कंपनी किंवा फर्म"], ["ना-नफा", "NGO, ट्रस्ट, मंदिर, शाळा"]] as [string, string][],
+  types: [["वैयक्तिक", "स्वतःचे ट्रेडिंग"], ["व्यवसाय", "कंपनी, MSME किंवा संस्था"], ["ना-नफा", "NGO, ट्रस्ट, मंदिर, संस्था"]] as [string, string][],
   budget: "अंदाजे गुंतवणूक बजेट",
   budgetAbove: "₹10L पेक्षा जास्त",
   budgetNotes: ["सुरुवात", "वाढते", "स्थिर", "ॲडव्हान्स्ड", "प्रीमियम"],

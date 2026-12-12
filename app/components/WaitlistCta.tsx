@@ -56,7 +56,7 @@ export function CtaGlow({ title, text }: { title?: string; text?: string }) {
   const t = useCta().glow;
   return (
     <Wrap>
-      <SmartLink to={TO} className="group relative block overflow-hidden rounded-3xl p-px">
+      <SmartLink to={TO} className="group relative block overflow-hidden rounded-3xl bg-zinc-200 p-px dark:bg-zinc-800">
         <span aria-hidden className="absolute -inset-[150%] bg-[conic-gradient(from_0deg,transparent_0_70%,var(--color-brand)_85%,#34d399_95%,transparent)]" />
         <span className="relative flex flex-col items-center gap-6 rounded-[calc(1.5rem-1px)] bg-white px-6 py-10 text-center md:flex-row md:px-10 md:text-left dark:bg-zinc-950">
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-brand to-indigo-400 text-white shadow-lg shadow-brand/30 transition group-hover:scale-110 group-hover:rotate-6">

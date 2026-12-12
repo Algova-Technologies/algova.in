@@ -48,10 +48,10 @@ export default function FeeCalculator() {
 
   return (
     <div className="mx-auto max-w-2xl rounded-2xl border border-zinc-200 bg-white p-6 md:p-8 dark:border-zinc-800 dark:bg-zinc-900/40">
-      <div role="radiogroup" className="grid grid-cols-3 gap-1 rounded-xl sm:grid-cols-5 bg-zinc-100 p-1 dark:bg-zinc-800">
+      <div role="radiogroup" className="flex flex-wrap gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
         {t.plans.map((p, i) => (
           <button key={p} type="button" role="radio" aria-checked={plan === i} onClick={() => setPlan(i)}
-            className={`rounded-lg px-2 py-2 text-sm font-medium transition ${plan === i ? "bg-white text-brand shadow dark:bg-zinc-900 dark:text-indigo-300" : "text-zinc-600 dark:text-zinc-300"}`}>
+            className={`flex-auto rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition ${plan === i ? "bg-white text-brand shadow dark:bg-zinc-900 dark:text-indigo-300" : "text-zinc-600 dark:text-zinc-300"}`}>
             {p}
           </button>
         ))}
@@ -65,11 +65,11 @@ export default function FeeCalculator() {
       )}
 
       {/* One grid for both rows: the coins and ₹ columns line up and never wrap, whatever the numbers. */}
-      <div aria-live="polite" className="mt-6 grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-3 rounded-2xl bg-gradient-to-br from-brand to-violet-600 px-6 text-white shadow-lg shadow-brand/20">
+      <div aria-live="polite" className="mt-6 grid grid-cols-[auto_auto_1fr] items-center gap-x-3 rounded-2xl sm:grid-cols-[1fr_auto_auto_auto] bg-gradient-to-br from-brand to-violet-600 px-6 text-white shadow-lg shadow-brand/20">
         {rows.map(([label, coins, sub], i) => (
-          <div key={label} className={`col-span-4 grid grid-cols-subgrid items-center py-4 ${i ? "border-t border-white/20" : ""}`}>
-            <span className="min-w-0 text-sm opacity-90">{label}{sub && <span className="block text-xs opacity-75">{sub}</span>}</span>
-            <span className="text-right text-lg font-bold whitespace-nowrap tabular-nums md:text-2xl">{t.coins(n(coins))}</span>
+          <div key={label} className={`col-span-3 grid grid-cols-subgrid items-center gap-y-1 py-4 sm:col-span-4 ${i ? "border-t border-white/20" : ""}`}>
+            <span className="col-span-3 min-w-0 text-sm opacity-90 sm:col-span-1">{label}{sub && <span className="block text-xs opacity-75">{sub}</span>}</span>
+            <span className="text-lg font-bold whitespace-nowrap tabular-nums sm:text-right md:text-2xl">{t.coins(n(coins))}</span>
             <ArrowLeftRight className="size-4 opacity-60" />
             <span className="text-lg font-bold whitespace-nowrap tabular-nums md:text-2xl">₹{n(coins)}</span>
           </div>
