@@ -178,7 +178,8 @@ const clauses: Clause[] = [
         <p>
           Orders may be executed at prices different from those displayed or anticipated ("slippage"), may be partially
           executed, or may not be executed. Market orders in particular may be filled at unfavourable prices in fast-moving or
-          illiquid markets. Algova shall not be responsible for losses arising from system failures, delays or execution
+          illiquid markets. Orders for all users of a Strategy are placed in sequence, so users trading the same signal may
+          receive different fill prices and, as a result, different profits or losses. Algova shall not be responsible for losses arising from system failures, delays or execution
           outcomes that are beyond its reasonable control.
         </p>
       </>
