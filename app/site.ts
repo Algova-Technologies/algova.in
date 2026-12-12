@@ -83,6 +83,9 @@ export const PAGES: Page[] = [
   { path: "/disclaimer", legal: true, file: "routes/disclaimer.tsx", legacy: "disclaimer.html", label: "Disclaimers",
     title: "Disclaimer | Not Investment Advice | Algova", description: "Algova website disclaimer: general information only, not investment advice, no guarantee of returns, and external links.",
     t: { hi: {label: "अस्वीकरण"}, mr: {label: "अस्वीकरण"} } },
+  { path: "/delete-account", legal: true, file: "routes/delete-account.tsx", label: "Delete Account",
+    title: "Delete Your Account | Algova", description: "How to delete your Algova account and data, what is deleted and what is kept.",
+    t: { hi: {label: "अकाउंट डिलीट करें"}, mr: {label: "अकाउंट डिलीट करा"} } },
 ];
 
 // Pages removed on 2026-12-03. Old URLs (clean and legacy .html) get 301s in _redirects from scripts/postbuild.ts.
