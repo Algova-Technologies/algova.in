@@ -1,5 +1,5 @@
 import {
-  ArrowLeftRight, Ban, CalendarCheck, Coins, FileText, Gift, Headset, MessageCircle, Scale, Send, ShieldCheck, Users, Wallet, type LucideIcon,
+  ArrowLeftRight, Ban, CalendarCheck, Coins, FileText, Gift, HandHeart, Headset, MessageCircle, Scale, Send, ShieldCheck, Users, Wallet, type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
 import SmartLink from "./SmartLink";
@@ -26,23 +26,27 @@ type Plan = { name: string; title: string; sub: string; price: string; per: stri
 
 /** One plan, as six stacked sections: header, call to action, price, rate box, features, grey hints. In a grid of cards the
  * sections sit on shared subgrid rows, so every header, button, price, box and list starts at the same height. */
-function Card({ plan, icons, featured, tag, box }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; tag?: string; box?: React.ReactNode }) {
+// `care`: the non-profit card's quiet tone: a soft green wash and border, green icons, a hand-and-heart mark top right.
+function Card({ plan, icons, featured, care, tag, box }: { plan: Plan; icons: LucideIcon[]; featured?: boolean; care?: boolean; tag?: string; box?: React.ReactNode }) {
   const t = useT(TEXT);
   return (
     <div className={`row-span-6 grid grid-rows-subgrid gap-y-0 rounded-3xl border p-6 ${featured
       ? "border-brand/40 bg-brand/[0.04] ring-4 ring-brand/5 dark:border-indigo-500/40 dark:bg-indigo-500/10"
+      : care ? "border-emerald-300/60 bg-emerald-50/50 dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
       : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40"}`}>
       <div>
         <p className="flex min-h-6 items-center justify-between gap-2 text-sm font-semibold text-zinc-900 dark:text-white">
           {plan.name}
           {tag && <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${featured
             ? "bg-brand text-white dark:bg-indigo-500" : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"}`}>{tag}</span>}
+          {care && <span aria-hidden className="grid size-6 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"><HandHeart className="size-3.5" /></span>}
         </p>
         <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">{plan.title}</h3>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{plan.sub}</p>
       </div>
       <SmartLink to={GET_STARTED_URL} className={`mt-5 self-start w-full rounded-full px-5 py-2.5 text-center text-sm font-medium transition ${featured
         ? "bg-brand text-white shadow-sm hover:bg-brand-light"
+        : care ? "border border-emerald-300 text-emerald-800 hover:bg-emerald-50 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
         : "border border-zinc-300 text-zinc-900 hover:border-brand/50 hover:text-brand dark:border-zinc-700 dark:text-white dark:hover:text-indigo-300"}`}>
         {t.cta}
       </SmartLink>
@@ -56,7 +60,7 @@ function Card({ plan, icons, featured, tag, box }: { plan: Plan; icons: LucideIc
           const Icon = icons[i];
           return (
             <li key={f} className="flex items-start gap-3 text-sm text-zinc-700 dark:text-zinc-300">
-              <Icon className="mt-0.5 size-4 shrink-0 text-brand dark:text-indigo-400" />{f}
+              <Icon className={`mt-0.5 size-4 shrink-0 ${care ? "text-emerald-600 dark:text-emerald-400" : "text-brand dark:text-indigo-400"}`} />{f}
             </li>
           );
         })}
@@ -112,7 +116,7 @@ export default function PlanCards() {
             box={<RateBox rows={b.tiers.map(([label, sub], k) => [label, sub, t.coins(SLABS[k][1]), t.perTrade])} />} />
           <Card plan={m} icons={ICONS.msme} tag={m.tag}
             box={<RateBox rows={[...m.rows.map(([label, sub], k): Row => [label, sub, t.coins(k ? EDUCATION_PER_100 : MSME_PER_100), t.per100]), [m.small[0], m.small[1], m.small[2], ""]]} />} />
-          <Card plan={np} icons={ICONS.nonprofit}
+          <Card plan={np} icons={ICONS.nonprofit} care
             box={<RateBox rows={b.tiers.map(([label, sub]) => [label, sub, t.coins(NONPROFIT_FEE), t.perTrade])} />} />
         </div>
       )}

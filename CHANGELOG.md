@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 ## [Unreleased]
 
 ### Changed
+- Non-profit plan card: subtle green "care" tone with a hand-and-heart mark.
 - Plan cards made symmetric: sections aligned across cards, three-row rate box on each, only the popular Business card shaded blue (tags replace the MSME banner).
 - Plan cards redesigned: Individual / Organisations tabs; Business, MSME & Education and Non-profit cards with a call to action, rate box, icon per feature and grey hints at the bottom. Sliders now live only in the fee calculator.
 

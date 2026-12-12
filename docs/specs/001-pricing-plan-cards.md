@@ -5,7 +5,9 @@ Shared by the home and pricing pages: `app/components/PlanCards.tsx`, text in `a
 ## Layout
 - Tabs: **Individual** (one featured card) and **Organisations** (Business, MSME & Education, Non-profit).
 - Only the featured card (Business; Individual on its tab) is shaded blue, with a filled button and a blue "Popular" tag.
-  Others are white with an outlined button; MSME & Education carries a neutral "New" tag.
+  MSME & Education is white with an outlined button and a neutral "New" tag. Non-profit has a quiet "care" tone: a soft
+  green wash and border, green icons and button outline, and a small hand-and-heart mark top right (sized to the name row
+  so alignment holds).
 - Symmetry: every card has the same six sections (header, button, price, rate box, features, hints) on shared CSS subgrid
   rows, so each section starts at the same height across cards; hints sit at the bottom.
 - Rate boxes have three rows each and stretch to the same height: Business and Non-profit list the three investment slabs
