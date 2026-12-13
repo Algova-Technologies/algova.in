@@ -14,7 +14,7 @@ const clauses: Clause[] = [
           <li>Open the Algova app and log in with your mobile number.</li>
           <li>Go to <strong>Profile → Settings</strong>.</li>
           <li>Scroll to <strong>Delete Account</strong> and tap <strong>Delete Account</strong>.</li>
-          <li>Tap <strong>Send OTP</strong>, enter the OTP sent to your login mobile and tap <strong>Delete</strong>.</li>
+          <li>Tap <strong>Continue</strong>, enter your 4-digit login PIN and tap <strong>Delete</strong>.</li>
         </ol>
         <p>
           Your account is deleted at once and you are logged out on every device. If you own business accounts, delete those

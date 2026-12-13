@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 
 ## [Unreleased]
 
+### Changed
+- Delete Account steps: confirm with the login PIN instead of an OTP (API ADR 0020).
+
 ### Added
 - `/delete-account/` page (en / hi / mr routes, English text like other legal pages): how to delete an Algova account and what is deleted or kept, for the Google Play data-safety form.
 
