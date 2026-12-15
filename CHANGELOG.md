@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+Deployed to production 2026-12-16 01:46 IST (Netlify).
+
 ### Changed
 - Delete Account steps: confirm with the login PIN instead of an OTP (API ADR 0020).
 
