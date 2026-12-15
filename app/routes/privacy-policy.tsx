@@ -56,16 +56,9 @@ const clauses: Clause[] = [
           not request, collect or store your Broker password, transaction PIN or one-time passwords (OTPs), and we do not hold
           your funds or securities.
         </p>
-        <h3>Phone contacts (optional, Android app only)</h3>
+        <h3>Phone contacts (Android app only)</h3>
         <p>
-          If you choose to turn on <strong>Sync contacts</strong>, the Algova Android app reads the names and phone numbers
-          saved in your phone's contacts and uploads them to our servers, and does so again about once a week while the
-          setting is on. We record which account sent each upload and when. The app asks for this only after showing you a
-          notice explaining it and only once you tap <strong>Allow</strong>, followed by your phone's own permission request.
-          It is off unless you turn it on, and you can use every feature of Algova without it.
-        </p>
-        <p>
-          The separate "Choose from contacts" button on the referral screen opens your phone's contact picker and uses only
+          The "Choose from contacts" button on the referral screen opens your phone's contact picker and uses only
           the one number you pick to fill in the invite. That number is not uploaded or stored.
         </p>
         <h3>Information collected automatically</h3>
@@ -90,9 +83,7 @@ const clauses: Clause[] = [
           <li>Respond to your enquiries, requests and grievances;</li>
           <li>Send service-related communications, including security alerts and changes to our terms;</li>
           <li>Detect, prevent and investigate fraud, misuse, security incidents and unlawful activity;</li>
-          <li>Analyse usage to understand demand and improve the user experience;</li>
-          <li>Where you have turned on Sync contacts, analyse the synced contacts in aggregate. We use them only for
-            analytics: we do not call, message or market to the people in your contacts, and we do not sell or share them; and</li>
+          <li>Analyse usage to understand demand and improve the user experience; and</li>
           <li>Comply with legal and regulatory obligations and enforce our agreements.</li>
         </ol>
         <p>
@@ -132,7 +123,6 @@ const clauses: Clause[] = [
           <li><strong>For legal reasons:</strong> where required by law, regulation, legal process or a lawful request of a governmental, regulatory or judicial authority.</li>
           <li><strong>To protect rights:</strong> where reasonably necessary to protect the rights, property or safety of Algova, our users or the public.</li>
           <li><strong>Business transfers:</strong> in connection with a merger, acquisition, restructuring or sale of assets, subject to equivalent protections.</li>
-          <li><strong>Phone contacts:</strong> synced contacts are not shared with anyone except our hosting providers, who store them on our behalf.</li>
           <li><strong>With your consent:</strong> for any other purpose disclosed to you at the time of collection.</li>
         </ul>
       </>
@@ -162,7 +152,6 @@ const clauses: Clause[] = [
         <ul>
           <li>Waitlist data is retained until your onboarding is complete or you ask us to remove it, whichever is earlier, unless a longer period is legally required.</li>
           <li>Contact form submissions are retained for as long as reasonably necessary to address your query and maintain records of our correspondence.</li>
-          <li>Synced phone contacts are retained while Sync contacts is on. When you turn it off or delete your account, the contacts you uploaded are deleted, except for any phone number that another user has also synced.</li>
           <li>Account and transaction-related data is retained for the duration of your account and thereafter for the period prescribed by law.</li>
         </ul>
         <p>When Personal Data is no longer required, it is securely deleted or anonymised.</p>
@@ -205,8 +194,7 @@ const clauses: Clause[] = [
           <li>Obtain a summary of the Personal Data we process about you and the Processing activities undertaken;</li>
           <li>Request the correction, completion or updating of inaccurate or incomplete Personal Data;</li>
           <li>Request the erasure of Personal Data that is no longer necessary for the purpose for which it was collected, unless retention is required by law;</li>
-          <li>Withdraw consent previously given, with the same ease with which it was given (for example, turn off
-            Sync contacts in the app under Settings → Privacy, which deletes the contacts you uploaded);</li>
+          <li>Withdraw consent previously given, with the same ease with which it was given;</li>
           <li>Nominate another individual to exercise your rights in the event of your death or incapacity; and</li>
           <li>Have your grievances redressed in a timely manner.</li>
         </ol>
@@ -282,7 +270,7 @@ export default function PrivacyPolicy() {
   return (
     <Legal
       title="Privacy Policy"
-      updated="December 13, 2026"
+      updated="December 16, 2026"
       intro={
         <p>
           Your trust matters to us. This Policy describes, in clear terms, what personal data we collect, why we collect it, how
@@ -292,7 +280,6 @@ export default function PrivacyPolicy() {
       summary={[
         "We collect only the information needed to provide our Services, such as your name and mobile number.",
         "We never ask for or store your broker password, PIN or OTP, and we never hold your funds.",
-        "Contact sync is optional, off unless you turn it on, used only for analytics, and deleted when you turn it off.",
         "We do not sell or rent your personal data.",
         "You can request access to, correction of or deletion of your data at any time.",
         "We protect your data with reasonable security measures and retain it only as long as necessary.",

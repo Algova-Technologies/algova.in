@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+Deployed to production 2026-12-16 (Netlify, website only).
+
+### Removed
+- Privacy Policy and Delete Account pages: every Sync contacts passage (the app no longer has contact sync, API ADR 0021). The "Choose from contacts" referral picker paragraph stays (nothing uploaded). Policy dated December 16, 2026.
+
 ## [0.2.0] - 2026-12-16
 Deployed to production 2026-12-16 01:46 IST (Netlify).
 
