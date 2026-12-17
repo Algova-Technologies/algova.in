@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). One line per u
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-17
+Deployed to production 2026-12-17 (Netlify env vars set, rebuilt from git).
+
 ### Fixed
 - Waitlist and contact forms always failed ("Sorry, we couldn't send your details") since the 2026-12-16 01:51 IST build: Netlify's git builds had no Firebase settings (they were only in the local `.env`). Set in Netlify on 2026-12-17 and rebuilt.
 
